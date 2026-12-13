@@ -1,0 +1,3779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="sticker">
+  <title>MATH CLASS IN ENGLISH — Grade 9 Math Vocabulary Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&subset=vietnamese&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (Warm Red & Gold Theme) */
+      --background: #fffbeb;
+      --surface-container-low: #ffffff;
+      --surface-container: #fef3c7;
+      --surface-container-high: #fde68a;
+      /* Ink */
+      --on-surface: #451a03;
+      --on-surface-variant: #78350f;
+      /* Rules */
+      --outline: #b45309;
+      --outline-variant: #fcd34d;
+      /* Accents */
+      --primary: #dc2626;
+      --on-primary: #ffffff;
+      --primary-container: #fee2e2;
+      --primary-soft: #fef2f2;
+      --on-primary-container: #7f1d1d;
+      --secondary: #d97706;
+      --on-secondary: #ffffff;
+      --secondary-soft: #fef3c7;
+      --accent-gold: #f59e0b;
+      --tertiary: #f59e0b;
+      --tertiary-soft: #fef3c7;
+      --error: #991b1b;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+      --on-error-container: #7f1d1d;
+
+      /* Data series */
+      --data-1: #dc2626;
+      --data-2: #d97706;
+      --data-3: #f59e0b;
+      --data-4: #b91c1c;
+      --data-context: #f59e0b;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --on-positive-container: #14532d;
+      --warning: #b45309;
+      --warning-container: #fef3c7;
+      --on-warning-container: #78350f;
+      --focus: #dc2626;
+
+      /* Fonts */
+      --font-headline: 'DM Sans', 'Be Vietnam Pro', sans-serif;
+      --font-body: 'DM Sans', 'Be Vietnam Pro', sans-serif;
+      --font-label: 'DM Sans', 'Be Vietnam Pro', sans-serif;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 1rem;
+      --rounded-lg: 2rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Style effects */
+      --shadow-pink: 0 4px 16px rgb(220 38 38 / 0.18);
+      --shadow-pink-deep: 0 10px 28px rgb(220 38 38 / 0.28);
+      --shadow-grape: 0 4px 16px rgb(217 119 6 / 0.18);
+      --shadow-grape-deep: 0 10px 28px rgb(217 119 6 / 0.28);
+      --shadow-sky: 0 4px 16px rgb(245 158 11 / 0.2);
+      --shadow-positive: 0 4px 16px rgb(21 128 61 / 0.2);
+      --shadow-error: 0 4px 16px rgb(153 27 27 / 0.2);
+      --border-outline-inset: 0 0 0 2px var(--outline-variant) inset;
+      --pop-scale: scale(1.03);
+      --press-scale: scale(0.97);
+      --lift: translateY(-4px);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow: hidden;
+      position: relative;
+    }
+    .page-grid * { min-width: 0; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+
+    .label-voice {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--on-surface-variant);
+    }
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: var(--display-size);
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .display-title em { font-style: normal; color: var(--primary); }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--headline-size);
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    /* Persistent Header & Status Bar */
+    .app-header {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+      z-index: 2;
+    }
+    .header-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .brand-block {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      background: var(--primary);
+      color: var(--on-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-pink);
+      flex-shrink: 0;
+    }
+    .brand-title {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.15rem, 1rem + 0.8vw, 1.5rem);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .brand-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .header-right-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .author-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      min-height: 44px;
+    }
+    .audio-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out);
+    }
+    .audio-toggle-btn:hover { transform: var(--pop-scale); border-color: var(--primary); }
+    .audio-toggle-btn.is-on {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .status-bar {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-sm);
+      border-radius: var(--rounded);
+    }
+    .stat-pill {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-full);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 44px;
+    }
+    .stat-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface-variant);
+      white-space: nowrap;
+    }
+    .stat-value {
+      font-weight: 800;
+      color: var(--on-surface);
+      font-variant-numeric: tabular-nums;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .stat-value.is-primary { color: var(--primary); }
+    .stat-value.is-secondary { color: var(--secondary); }
+    .hearts-row { display: inline-flex; align-items: center; gap: var(--space-xs); color: var(--primary); }
+    .heart-svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .bonus-chip {
+      background: var(--positive-container);
+      color: var(--on-positive-container);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      margin-left: var(--space-xs);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border: none;
+      border-radius: var(--rounded-full);
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform var(--dur-short) var(--ease-bounce),
+        box-shadow var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out);
+    }
+    .btn:hover:not(:disabled) { transform: var(--pop-scale); }
+    .btn:active:not(:disabled) { transform: var(--press-scale); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn-primary { background: var(--primary); color: var(--on-primary); box-shadow: var(--shadow-pink); }
+    .btn-primary:hover:not(:disabled) { box-shadow: var(--shadow-pink-deep); }
+    .btn-secondary { background: var(--secondary); color: var(--on-secondary); box-shadow: var(--shadow-grape); }
+    .btn-secondary:hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .btn-positive { background: var(--positive); color: #ffffff; box-shadow: var(--shadow-positive); }
+    .btn-positive:hover:not(:disabled) { filter: brightness(1.06); }
+    .btn-quiet { background: var(--surface-container); color: var(--on-surface); }
+    .btn-quiet:hover:not(:disabled) { background: var(--surface-container-high); }
+    .btn-outline-danger {
+      background: var(--surface-container-low);
+      color: var(--error);
+      box-shadow: var(--border-outline-inset);
+    }
+    .btn-outline-danger:hover:not(:disabled) {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+    .btn-sm-pill {
+      min-height: 36px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    /* Screens visibility */
+    .screen { display: none; animation: screenIn var(--dur-long) var(--ease-out) both; position: relative; z-index: 2; }
+    .screen.is-active { display: grid; gap: var(--space-lg); }
+    @keyframes screenIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Screen 1: Welcome */
+    .hero-panel {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .hero-lead { max-width: 64ch; color: var(--on-surface-variant); margin: 0; }
+    .name-form-row { display: flex; flex-wrap: wrap; align-items: end; gap: var(--space-md); max-width: 820px; }
+    .field-group { flex: 1 1 240px; display: grid; gap: var(--space-xs); }
+    .field-group.is-class { flex: 0 1 170px; }
+    .field-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--on-surface);
+      padding-left: var(--space-md);
+    }
+    .pill-input {
+      min-height: 48px;
+      width: 100%;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 600;
+      transition: border-color var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out);
+    }
+    .pill-input:focus {
+      outline: none;
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+      box-shadow: var(--shadow-pink);
+    }
+    .inline-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+      border-radius: var(--rounded-full);
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: none;
+      width: fit-content;
+      margin-top: var(--space-sm);
+    }
+    .inline-error.is-visible { display: inline-flex; align-items: center; gap: var(--space-xs); }
+
+    /* Difficulty selector */
+    .difficulty-panel {
+      display: grid;
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+    }
+    .difficulty-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .diff-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out),
+        box-shadow var(--dur-short) var(--ease-out);
+    }
+    .diff-btn:hover { transform: var(--pop-scale); border-color: var(--primary); }
+    .diff-btn.is-active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-pink);
+    }
+
+    .rules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    .rule-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+      align-content: start;
+      box-shadow: var(--shadow-pink);
+    }
+    .rule-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .rule-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .rule-icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--rounded-full);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .rule-card:nth-child(3n+2) .rule-icon-badge { background: var(--tertiary-soft); color: var(--on-surface); }
+    .rule-card:nth-child(3n+3) .rule-icon-badge { background: var(--secondary-soft); color: var(--secondary); }
+    .rule-title { font-weight: 800; font-size: var(--subhead-size); margin: 0; color: var(--on-surface); }
+    .rule-text { margin: 0; color: var(--on-surface-variant); font-size: 0.9375rem; }
+
+    /* Screen 2: Lesson Selection */
+    .lessons-toolbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .toolbar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .progress-summary { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+    .toolbar-subrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .filter-pills { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+    .chip-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+    .chip-btn:hover { transform: var(--pop-scale); border-color: var(--secondary); }
+    .chip-btn.is-active {
+      background: var(--secondary);
+      border-color: var(--secondary);
+      color: var(--on-secondary);
+      box-shadow: var(--shadow-grape);
+    }
+    .lesson-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: var(--space-lg);
+    }
+    @keyframes cardGlowPink {
+      0%, 100% { box-shadow: 0 0 0 2px rgb(220 38 38 / 0.45), 0 4px 18px rgb(220 38 38 / 0.25); }
+      50% { box-shadow: 0 0 0 3px rgb(220 38 38 / 0.8), 0 6px 24px rgb(220 38 38 / 0.42); }
+    }
+    @keyframes cardGlowSky {
+      0%, 100% { box-shadow: 0 0 0 2px rgb(245 158 11 / 0.45), 0 4px 18px rgb(245 158 11 / 0.25); }
+      50% { box-shadow: 0 0 0 3px rgb(245 158 11 / 0.8), 0 6px 24px rgb(245 158 11 / 0.42); }
+    }
+    @keyframes cardGlowGrape {
+      0%, 100% { box-shadow: 0 0 0 2px rgb(217 119 6 / 0.45), 0 4px 18px rgb(217 119 6 / 0.25); }
+      50% { box-shadow: 0 0 0 3px rgb(217 119 6 / 0.8), 0 6px 24px rgb(217 119 6 / 0.42); }
+    }
+    .lesson-card {
+      background: var(--surface-container-low);
+      border: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-pink);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 172px;
+      height: 100%;
+      transition: transform var(--dur-short) var(--ease-bounce),
+        box-shadow var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+    .lesson-card:not(.is-completed) {
+      border-color: rgb(220 38 38 / 0.55);
+      animation: cardGlowPink 2.6s ease-in-out infinite;
+    }
+    .lesson-card:nth-child(3n+2) { box-shadow: var(--shadow-sky); }
+    .lesson-card:nth-child(3n+2):not(.is-completed) {
+      border-color: rgb(245 158 11 / 0.55);
+      animation: cardGlowSky 2.6s ease-in-out infinite;
+    }
+    .lesson-card:nth-child(3n+3) { box-shadow: var(--shadow-grape); }
+    .lesson-card:nth-child(3n+3):not(.is-completed) {
+      border-color: rgb(217 119 6 / 0.55);
+      animation: cardGlowGrape 2.6s ease-in-out infinite;
+    }
+    .lesson-card:hover:not(:disabled) { transform: var(--lift); box-shadow: var(--shadow-pink-deep); }
+    .lesson-card:nth-child(3n+3):hover:not(:disabled) { box-shadow: var(--shadow-grape-deep); }
+    .lesson-card.is-completed {
+      background: var(--surface-container-high);
+      border-color: transparent;
+      box-shadow: none;
+      animation: none;
+      opacity: 0.76;
+      cursor: not-allowed;
+    }
+    .lesson-card-top { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); width: 100%; }
+    .lesson-num-badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.05em;
+    }
+    .lesson-card:nth-child(3n+2) .lesson-num-badge { background: var(--tertiary-soft); color: var(--on-surface); }
+    .lesson-card:nth-child(3n+3) .lesson-num-badge { background: var(--secondary-soft); color: var(--secondary); }
+    .lesson-card.is-completed .lesson-num-badge { background: var(--surface-container); color: var(--on-surface-variant); }
+    .status-badge {
+      font-size: var(--label-size);
+      font-weight: 800;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .status-badge.is-ready { background: var(--surface-container); color: var(--on-surface-variant); }
+    .status-badge.is-done { background: var(--positive-container); color: var(--on-positive-container); }
+    .lesson-card-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      width: 100%;
+    }
+    .lesson-en-title {
+      font-family: var(--font-headline);
+      font-weight: 800;
+      font-size: var(--subhead-size);
+      line-height: 1.28;
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .lesson-vi-title {
+      font-family: 'Be Vietnam Pro', 'DM Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.35;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Screen 3: Question Area */
+    .question-topbar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-sky);
+      padding: var(--space-md) var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .lesson-progress-wrap { flex: 1 1 280px; display: grid; gap: var(--space-xs); }
+    .lesson-progress-meta { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
+    .progress-track { width: 100%; height: 12px; background: var(--surface-container-high); border-radius: var(--rounded-full); overflow: hidden; }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+    .question-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .prompt-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .prompt-heading {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      letter-spacing: -0.02em;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .letter-count-chip {
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+
+    /* Word blanks display */
+    .word-blanks-area {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-lg);
+      min-height: 88px;
+    }
+    .word-group { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-xs); }
+    .letter-slot {
+      min-width: 24px;
+      height: 36px;
+      padding: 0 var(--space-xs);
+      border-bottom: 3px solid var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--on-surface);
+      text-transform: uppercase;
+      transition: background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out),
+        transform var(--dur-short) var(--ease-bounce);
+    }
+    .letter-slot.is-punct { min-width: 14px; border-bottom-color: transparent; color: var(--on-surface-variant); }
+    .letter-slot.is-revealed {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-radius: var(--space-xs) var(--space-xs) 0 0;
+      transform: translateY(-2px);
+    }
+
+    /* Options 2x2 grid */
+    .options-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); }
+    .option-btn {
+      min-height: 58px;
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      text-align: left;
+      box-shadow: var(--shadow-grape);
+      transition: transform var(--dur-short) var(--ease-bounce),
+        box-shadow var(--dur-short) var(--ease-out),
+        background-color var(--dur-short) var(--ease-out),
+        border-color var(--dur-short) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) { transform: var(--pop-scale); border-color: var(--primary); box-shadow: var(--shadow-pink); }
+    .option-btn:active:not(:disabled) { transform: var(--press-scale); }
+    .option-btn:disabled { cursor: default; }
+    .option-key {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .option-btn.is-correct {
+      background: var(--positive-container);
+      border-color: var(--positive);
+      color: var(--on-positive-container);
+      box-shadow: var(--shadow-positive);
+    }
+    .option-btn.is-correct .option-key { background: var(--positive); color: var(--on-primary); }
+    .option-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+      box-shadow: var(--shadow-error);
+    }
+    .option-btn.is-wrong .option-key { background: var(--error); color: var(--on-error); }
+    .option-btn.is-dimmed { opacity: 0.55; box-shadow: none; }
+
+    /* Feedback banner */
+    .feedback-banner {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      animation: screenIn var(--dur-short) var(--ease-out) both;
+    }
+    .feedback-banner.is-visible { display: flex; }
+    .feedback-banner.is-success { background: var(--positive-container); color: var(--on-positive-container); }
+    .feedback-banner.is-danger { background: var(--error-container); color: var(--on-error-container); }
+    .feedback-copy { display: grid; gap: var(--space-xs); }
+    .feedback-title { font-weight: 800; font-size: var(--subhead-size); margin: 0; }
+    .feedback-sub { font-size: 0.9375rem; margin: 0; font-weight: 500; }
+
+    /* Bottom meta grid */
+    .question-meta-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--space-lg); }
+    .meta-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      align-content: start;
+    }
+    .timer-card { box-shadow: var(--shadow-sky); }
+    .clue-card { box-shadow: var(--shadow-grape); }
+    .timer-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+    .timer-readout {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: 2rem;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+    }
+    .timer-readout.is-warning { color: var(--warning); }
+    .timer-readout.is-danger { color: var(--error); }
+    .timer-fill {
+      height: 100%;
+      width: 100%;
+      background: var(--tertiary);
+      border-radius: var(--rounded-full);
+      transition: width 250ms linear, background-color var(--dur-short) var(--ease-out);
+    }
+    .timer-fill.is-warning { background: var(--warning); }
+    .timer-fill.is-danger { background: var(--error); }
+
+    .hint-box {
+      display: none;
+      background: var(--warning-container);
+      color: var(--on-warning-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      gap: var(--space-xs);
+      animation: screenIn var(--dur-short) var(--ease-out) both;
+    }
+    .hint-box.is-visible { display: grid; }
+    .hint-label { font-size: var(--label-size); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; }
+    .hint-text { font-family: 'Be Vietnam Pro', 'DM Sans', sans-serif; font-size: 1.0625rem; font-weight: 700; line-height: 1.45; margin: 0; }
+    .pos-pill {
+      display: inline-flex;
+      width: fit-content;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-size: var(--label-size);
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+    }
+    .clue-definition { font-size: 1.0625rem; line-height: 1.65; color: var(--on-surface); margin: 0; font-weight: 500; }
+
+    /* TTS Speak Button */
+    .speak-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 36px;
+      padding: 4px 12px;
+      border-radius: var(--rounded-full);
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: var(--label-size);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform var(--dur-short) var(--ease-bounce),
+        background-color var(--dur-short) var(--ease-out),
+        color var(--dur-short) var(--ease-out);
+    }
+    .speak-btn:hover {
+      transform: var(--pop-scale);
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .speak-btn:active {
+      transform: var(--press-scale);
+    }
+
+    /* Mini Leaderboard Card & Modal */
+    .leaderboard-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+      z-index: 12;
+    }
+    .leaderboard-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+    .leaderboard-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .leaderboard-row {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 700;
+    }
+    .leaderboard-row.is-top1 {
+      background: var(--primary-soft);
+      border: 2px solid var(--primary);
+    }
+    .leaderboard-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: var(--rounded-full);
+      background: var(--secondary-soft);
+      color: var(--secondary);
+      font-weight: 900;
+      font-size: 0.85rem;
+      margin-right: var(--space-xs);
+    }
+    .leaderboard-row.is-top1 .leaderboard-rank {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .leaderboard-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--on-surface-variant);
+    }
+    .lb-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgb(69 26 3 / 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: var(--space-md);
+      z-index: 50;
+    }
+    .lb-modal-backdrop.is-open {
+      display: flex;
+    }
+    .lb-modal-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink-deep);
+      padding: var(--space-xl);
+      width: min(680px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      gap: var(--space-md);
+      animation: screenIn var(--dur-short) var(--ease-out) both;
+    }
+    .result-preview-wrap {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-sm);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 2px dashed var(--outline-variant);
+    }
+    .result-preview-img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 0.75rem;
+      box-shadow: var(--shadow-pink);
+      display: block;
+    }
+
+    /* Screen 4: Summary / Game Over & Fireworks */
+    .fireworks-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      display: none;
+    }
+    .fireworks-canvas.is-active { display: block; }
+
+    .summary-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      box-shadow: var(--shadow-pink);
+      padding: var(--space-xl);
+      display: grid;
+      gap: var(--space-lg);
+      position: relative;
+      z-index: 12;
+    }
+    .grade-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md); }
+    .grade-badge {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 900;
+      font-size: 1.125rem;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded-full);
+      box-shadow: var(--shadow-pink);
+    }
+    .summary-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .summary-stat-tile {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+    .summary-stat-num {
+      font-family: var(--font-headline);
+      font-weight: 900;
+      font-size: clamp(1.6rem, 1.3rem + 1vw, 2.25rem);
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .summary-stat-tile:nth-child(2) .summary-stat-num { color: var(--secondary); }
+    .summary-stat-tile:nth-child(3) .summary-stat-num { color: var(--positive); }
+    .summary-stat-tile:nth-child(4) .summary-stat-num { color: var(--on-surface); }
+
+    .review-card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      box-shadow: var(--shadow-grape);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      position: relative;
+      z-index: 12;
+    }
+    .review-list { display: grid; gap: var(--space-sm); list-style: none; margin: 0; padding: 0; }
+    .review-item { background: var(--surface-container); border-radius: var(--rounded); padding: var(--space-md); display: grid; gap: var(--space-xs); }
+    .review-item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm); font-weight: 800; }
+
+    .card-wrapper { container-type: inline-size; }
+    @container (max-width: 480px) {
+      .options-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 780px) {
+      .status-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .question-meta-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .hero-panel, .question-card, .summary-card { padding: var(--space-lg); }
+      .options-grid { grid-template-columns: 1fr; }
+      .status-bar { grid-template-columns: 1fr; }
+      .field-group.is-class { flex: 1 1 240px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks-canvas" class="fireworks-canvas" aria-hidden="true"></canvas>
+
+  <div class="page-grid">
+    <!-- Persistent Header & Status Bar -->
+    <header class="app-header">
+      <div class="header-top-row">
+        <div class="brand-block">
+          <span class="brand-icon" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19h16"/>
+              <path d="M4 15l4-8 4 5 4-7 4 10"/>
+            </svg>
+          </span>
+          <h1 class="brand-title">MATH CLASS IN ENGLISH</h1>
+          <span class="brand-badge">Grade 9 • 31 Lessons</span>
+        </div>
+
+        <div class="header-right-controls">
+          <div class="author-pill" aria-label="Author and contact information">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>NGUYỄN TUẤN ANH - 0824049191</span>
+          </div>
+          <button type="button" id="btn-open-leaderboard" class="audio-toggle-btn" onclick="openLeaderboardModal()" aria-label="View Top Scores Leaderboard">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+              <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+              <path d="M4 22h16"/>
+              <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+              <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+              <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+            </svg>
+            <span>TOP SCORES</span>
+          </button>
+          <button type="button" id="btn-audio-toggle" class="audio-toggle-btn is-on" onclick="toggleAudio()" aria-pressed="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+            </svg>
+            <span id="audio-toggle-label">SFX &amp; BGM: ON</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-bar" aria-live="polite">
+        <div class="stat-pill">
+          <span class="stat-label">Student</span>
+          <span class="stat-value" id="hdr-student">Not signed in</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Hearts</span>
+          <span class="stat-value is-primary" id="hdr-hearts"></span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Score</span>
+          <span class="stat-value is-primary tabular" id="hdr-score">0 pts</span>
+        </div>
+        <div class="stat-pill">
+          <span class="stat-label">Streak</span>
+          <span class="stat-value is-secondary tabular" id="hdr-streak">0</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="app-main">
+      <!-- Screen 1: Welcome & Introduction -->
+      <section id="screen-welcome" class="screen is-active" aria-labelledby="welcome-heading">
+        <div class="hero-panel">
+          <span class="label-voice">Grade 9 Bilingual Math Vocabulary Challenge</span>
+          <h2 id="welcome-heading" class="display-title">Master Grade 9 Math <em>Vocabulary</em></h2>
+          <p class="hero-lead">
+            Practice essential English mathematics terms across all 31 lessons of the Grade 9 curriculum — from
+            Linear Systems, Inequalities, and Radicals to Trigonometry, Circles, Quadratic Equations, Statistics, Probability, and Solids of Revolution.
+          </p>
+
+          <form id="welcome-form" onsubmit="handleStartGame(event)" novalidate>
+            <div class="name-form-row">
+              <div class="field-group">
+                <label for="student-name-input" class="field-label">Student Name</label>
+                <input
+                  id="student-name-input"
+                  class="pill-input"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Enter your name (e.g. Nguyen Van A)"
+                  autocomplete="name"
+                >
+              </div>
+              <div class="field-group is-class">
+                <label for="student-class-input" class="field-label">Class</label>
+                <input
+                  id="student-class-input"
+                  class="pill-input"
+                  type="text"
+                  maxlength="20"
+                  placeholder="e.g. 9A1"
+                >
+              </div>
+              <button type="submit" id="btn-start-game" class="btn btn-primary">
+                <span>START GAME</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+            <div id="name-error" class="inline-error" role="alert">
+              Please enter your student name before starting.
+            </div>
+          </form>
+
+          <div class="difficulty-panel">
+            <span class="label-voice">Select Difficulty &amp; Countdown Timer</span>
+            <div class="difficulty-pills" role="group" aria-label="Timer difficulty mode">
+              <button type="button" class="diff-btn" data-diff="easy" onclick="setDifficulty('easy')">Easy (Dễ) — 50s (×1)</button>
+              <button type="button" class="diff-btn is-active" data-diff="medium" onclick="setDifficulty('medium')">Medium (Trung bình) — 40s (×1.5)</button>
+              <button type="button" class="diff-btn" data-diff="hard" onclick="setDifficulty('hard')">Challenge (Thử thách) — 30s Audio (×2)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-icon-badge" aria-hidden="true">3♥</span>
+            <h3 class="rule-title">3 Hearts &amp; Lesson Bonus</h3>
+            <p class="rule-text">
+              You start with 3 hearts. A wrong answer or timeout costs 1 heart. Score 5/5 in any lesson to earn <strong>+1 extra heart</strong>!
+            </p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-icon-badge" aria-hidden="true">⏱</span>
+            <h3 class="rule-title">Adaptive Timer &amp; Auto Hint</h3>
+            <p class="rule-text">
+              Each lesson draws 5 random words. When the countdown reaches <strong>10 seconds or less</strong>, a Vietnamese translation hint unlocks automatically.
+            </p>
+          </article>
+          <article class="rule-card">
+            <span class="rule-icon-badge" aria-hidden="true">10🔥</span>
+            <h3 class="rule-title">10-Streak Time Boost</h3>
+            <p class="rule-text">
+              Answer <strong>10 questions in a row</strong> correctly to unlock a permanent <strong>+20 seconds</strong> boost on the countdown timer for all remaining questions!
+            </p>
+          </article>
+        </div>
+
+        <div class="leaderboard-card" id="welcome-leaderboard-card">
+          <div class="leaderboard-header">
+            <div>
+              <span class="label-voice">Class Hall of Fame (Local Device)</span>
+              <h3 class="section-heading">Top Scores Leaderboard</h3>
+            </div>
+            <button type="button" class="btn btn-outline-danger" onclick="handleClearLeaderboard(this)">Clear Top Scores</button>
+          </div>
+          <ul class="leaderboard-list" id="welcome-leaderboard-list"></ul>
+        </div>
+      </section>
+
+      <!-- Screen 2: Lesson Card Selection -->
+      <section id="screen-lessons" class="screen" aria-labelledby="lessons-heading">
+        <div class="lessons-toolbar">
+          <div class="toolbar-top">
+            <div>
+              <span class="label-voice">Curriculum Map • 31 Lessons</span>
+              <h2 id="lessons-heading" class="section-heading">Select a Lesson Card (1–31)</h2>
+            </div>
+            <div class="progress-summary">
+              <span class="brand-badge" id="lessons-completed-badge">0 / 31 Completed</span>
+              <button type="button" class="btn btn-positive" id="btn-print-result-map" onclick="openResultReportModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 6 2 18 2 18 9"/>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                  <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                <span>PRINT RESULT</span>
+              </button>
+              <button type="button" class="btn btn-secondary" id="btn-print-best-map" onclick="openBestResultForCurrentStudent()">
+                <span>PRINT BEST RESULT</span>
+              </button>
+              <button type="button" class="btn btn-quiet" id="btn-change-name" onclick="handleBackToWelcome()">Change Name</button>
+              <button type="button" class="btn btn-outline-danger" id="btn-reset-progress" onclick="handleResetProgress(this)">Reset Game</button>
+            </div>
+          </div>
+
+          <div class="toolbar-subrow">
+            <div class="filter-pills" role="group" aria-label="Filter lessons by topic">
+              <button type="button" class="chip-btn is-active" data-filter="all" onclick="setLessonFilter('all')">All 31</button>
+              <button type="button" class="chip-btn" data-filter="systems" onclick="setLessonFilter('systems')">Linear Systems</button>
+              <button type="button" class="chip-btn" data-filter="inequalities" onclick="setLessonFilter('inequalities')">Equations &amp; Inequalities</button>
+              <button type="button" class="chip-btn" data-filter="radicals" onclick="setLessonFilter('radicals')">Radicals &amp; Roots</button>
+              <button type="button" class="chip-btn" data-filter="trig" onclick="setLessonFilter('trig')">Trigonometry</button>
+              <button type="button" class="chip-btn" data-filter="circles" onclick="setLessonFilter('circles')">Circles &amp; Polygons</button>
+              <button type="button" class="chip-btn" data-filter="quadratics" onclick="setLessonFilter('quadratics')">Quadratics &amp; Viète</button>
+              <button type="button" class="chip-btn" data-filter="stats" onclick="setLessonFilter('stats')">Statistics &amp; Probability</button>
+              <button type="button" class="chip-btn" data-filter="solids" onclick="setLessonFilter('solids')">Cylinder, Cone &amp; Sphere</button>
+            </div>
+
+            <div class="difficulty-pills" role="group" aria-label="Timer speed">
+              <button type="button" class="diff-btn" data-diff="easy" onclick="setDifficulty('easy')">Easy 50s (×1)</button>
+              <button type="button" class="diff-btn is-active" data-diff="medium" onclick="setDifficulty('medium')">Medium 40s (×1.5)</button>
+              <button type="button" class="diff-btn" data-diff="hard" onclick="setDifficulty('hard')">Challenge 30s (×2)</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="lesson-grid" class="lesson-grid"></div>
+      </section>
+
+      <!-- Screen 3: Question Area -->
+      <section id="screen-question" class="screen" aria-labelledby="question-prompt">
+        <div class="question-topbar">
+          <button type="button" class="btn btn-quiet" id="btn-exit-lesson" onclick="handleExitLesson()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span id="exit-btn-label">Lessons</span>
+          </button>
+          <div class="lesson-progress-wrap">
+            <div class="lesson-progress-meta">
+              <strong id="active-lesson-title">Lesson 1: Equations and Systems</strong>
+              <span class="label-voice tabular" id="question-counter">Question 1 of 5</span>
+            </div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="progress-fill" id="lesson-progress-fill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="question-card card-wrapper">
+          <div class="prompt-row">
+            <h2 id="question-prompt" class="prompt-heading">What word is this?</h2>
+            <span class="letter-count-chip tabular" id="letter-count-chip">8 letters</span>
+          </div>
+
+          <div class="word-blanks-area" id="word-blanks" aria-label="Word length blanks"></div>
+          <div class="options-grid" id="options-grid" role="group" aria-label="Answer choices"></div>
+
+          <div id="answer-feedback" class="feedback-banner" role="status" aria-live="polite">
+            <div class="feedback-copy">
+              <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px;">
+                <p class="feedback-title" id="feedback-title"></p>
+                <button type="button" class="speak-btn" id="btn-speak-word" onclick="speakCurrentWord()" aria-label="Listen to English pronunciation">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                  </svg>
+                  <span>Listen (en-US)</span>
+                </button>
+              </div>
+              <p class="feedback-sub" id="feedback-sub"></p>
+            </div>
+            <button type="button" class="btn btn-primary" id="btn-next-question" onclick="handleNextQuestion()">
+              NEXT QUESTION →
+            </button>
+          </div>
+        </div>
+
+        <div class="question-meta-grid">
+          <div class="meta-card timer-card">
+            <div class="timer-header">
+              <span class="label-voice">Countdown Timer</span>
+              <span class="brand-badge" id="timer-base-badge">Base: 40s</span>
+            </div>
+            <div class="timer-readout tabular" id="timer-readout">40s</div>
+            <div class="progress-track" aria-hidden="true">
+              <div class="timer-fill" id="timer-fill"></div>
+            </div>
+            <div class="hint-box" id="hint-box" aria-live="polite">
+              <span class="hint-label">Vietnamese Hint (≤ 10s)</span>
+              <p class="hint-text" id="hint-text"></p>
+            </div>
+          </div>
+
+          <div class="meta-card clue-card">
+            <div class="timer-header">
+              <span class="label-voice">Textbook Clue</span>
+              <span class="pos-pill" id="pos-badge">noun</span>
+            </div>
+            <div id="challenge-audio-clue" style="display: none; flex-wrap: wrap; align-items: center; gap: 10px; background: var(--surface-container); padding: var(--space-md); border-radius: var(--rounded);">
+              <button type="button" class="speak-btn" id="btn-replay-definition" onclick="speakCurrentDefinition()" aria-label="Nghe lại định nghĩa">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                </svg>
+                <span>Nghe lại định nghĩa</span>
+              </button>
+              <span class="label-voice" style="color: var(--primary);">🎧 Challenge Mode: Listening Only (en-US)</span>
+            </div>
+            <p class="clue-definition" id="word-def"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 4: Game Over & Completion Screen -->
+      <section id="screen-gameover" class="screen" aria-labelledby="gameover-heading">
+        <div class="summary-card">
+          <div class="grade-row">
+            <span class="brand-badge" id="gameover-status-badge">Session Summary</span>
+            <span class="grade-badge" id="gameover-grade-badge">Grade: A</span>
+          </div>
+          <h2 id="gameover-heading" class="display-title">Well done, <em>Champion</em>!</h2>
+          <p class="hero-lead" id="gameover-message"></p>
+
+          <div class="summary-stats-grid">
+            <div class="summary-stat-tile">
+              <span class="label-voice">Total Score</span>
+              <span class="summary-stat-num tabular" id="sum-score">0</span>
+            </div>
+            <div class="summary-stat-tile">
+              <span class="label-voice">Lessons Completed</span>
+              <span class="summary-stat-num tabular" id="sum-lessons">0 / 31</span>
+            </div>
+            <div class="summary-stat-tile">
+              <span class="label-voice">Accuracy</span>
+              <span class="summary-stat-num tabular" id="sum-accuracy">0%</span>
+            </div>
+            <div class="summary-stat-tile">
+              <span class="label-voice">Best Streak</span>
+              <span class="summary-stat-num tabular" id="sum-streak">0</span>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; gap: var(--space-md);">
+            <button type="button" class="btn btn-positive" id="btn-print-result-summary" onclick="openResultReportModal()">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 6 2 18 2 18 9"/>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                <rect x="6" y="14" width="12" height="8"/>
+              </svg>
+              <span>PRINT RESULT</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="btn-print-best-summary" onclick="openBestResultForCurrentStudent()">
+              <span>PRINT BEST RESULT</span>
+            </button>
+            <button type="button" class="btn btn-primary" id="btn-play-again" onclick="handlePlayAgain()">
+              PLAY AGAIN
+            </button>
+            <button type="button" class="btn btn-quiet" id="btn-review-lessons" onclick="handleReturnToLessonsFromSummary()">
+              BACK TO LESSON MAP
+            </button>
+          </div>
+        </div>
+
+        <div class="leaderboard-card" id="gameover-leaderboard-card">
+          <div class="leaderboard-header">
+            <div>
+              <span class="label-voice">Class Hall of Fame (Local Device)</span>
+              <h3 class="section-heading">Top Scores Leaderboard</h3>
+            </div>
+            <button type="button" class="btn btn-outline-danger" onclick="handleClearLeaderboard(this)">Clear Top Scores</button>
+          </div>
+          <ul class="leaderboard-list" id="gameover-leaderboard-list"></ul>
+        </div>
+
+        <div class="review-card" id="missed-review-card" style="display: none;">
+          <span class="label-voice">Vocabulary Review</span>
+          <h3 class="section-heading">Words Missed During This Game</h3>
+          <ul class="review-list" id="missed-review-list"></ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Top Scores Modal -->
+  <div id="lb-modal" class="lb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lb-modal-title" onclick="if(event.target===this) closeLeaderboardModal()">
+    <div class="lb-modal-box">
+      <div class="leaderboard-header">
+        <div>
+          <span class="label-voice">Class Hall of Fame (Local Device)</span>
+          <h3 id="lb-modal-title" class="section-heading">Top Scores Leaderboard</h3>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="closeLeaderboardModal()">Close ✕</button>
+      </div>
+      <ul class="leaderboard-list" id="modal-leaderboard-list"></ul>
+      <div style="display: flex; justify-content: flex-end;">
+        <button type="button" class="btn btn-outline-danger" onclick="handleClearLeaderboard(this)">Clear Top Scores</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Result Report Image Export Modal -->
+  <div id="result-report-modal" class="lb-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="result-modal-title" onclick="if(event.target===this) closeResultReportModal()">
+    <div class="lb-modal-box" style="width: min(740px, 100%);">
+      <div class="leaderboard-header">
+        <div>
+          <span class="label-voice" id="result-modal-subtitle">Official Summary Certificate (English)</span>
+          <h3 id="result-modal-title" class="section-heading">Student Progress Result Card</h3>
+        </div>
+        <button type="button" class="btn btn-quiet" onclick="closeResultReportModal()">Close ✕</button>
+      </div>
+      <div class="result-preview-wrap">
+        <img id="result-report-preview" class="result-preview-img" alt="Student Result Summary Image">
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-sm);">
+        <button type="button" class="btn btn-quiet" onclick="closeResultReportModal()">Cancel</button>
+        <button type="button" class="btn btn-primary" onclick="downloadResultReportImage()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>DOWNLOAD PNG IMAGE</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    const RAW_LESSONS = [
+      {
+        id: 1, category: `systems`, en: `Concept of Equations and Systems of Two Linear Equations in Two Variables`, vi: `Bài 1: Khái niệm phương trình và hệ hai phương trình bậc nhất hai ẩn`,
+        items: [
+          [`equation`, `noun`, `A mathematical statement asserting equality, such as x + y = 17 representing the total number of fruits.`, `Phương trình`],
+          [`linear equation`, `noun phrase`, `A first-degree equation in two variables having the general form ax + by = c.`, `Phương trình bậc nhất`],
+          [`variable`, `noun`, `An unknown letter such as x or y in the equation 2x - y = 3.`, `Biến số / ẩn số`],
+          [`system of equations`, `noun phrase`, `Two or more equations considered together, such as x + y = 17 and 10x + 3y = 100.`, `Hệ phương trình`],
+          [`constant`, `noun`, `Fixed numerical letters a, b, and c in the general equation ax + by = c.`, `Hằng số`],
+          [`solution`, `noun`, `A pair of values satisfying an equation, such as (2; -1) for 4x + 3y = 5.`, `Nghiệm`],
+          [`coefficient`, `noun`, `The numerical factor multiplying a variable, such as 4 in 4x + 3y.`, `Hệ số`],
+          [`unknown`, `noun`, `An undetermined quantity represented by variables x and y in a word problem.`, `Đại lượng chưa biết / ẩn`],
+          [`pair of numbers`, `noun phrase`, `An ordered pair (x; y) representing each solution of a two-variable equation.`, `Cặp số`],
+          [`coordinate plane`, `noun phrase`, `A two-dimensional grid where linear equations and their intersections are plotted.`, `Mặt phẳng tọa độ`],
+          [`axis`, `noun`, `One of the two perpendicular reference lines (x-axis and y-axis) on a plane.`, `Trục tọa độ`],
+          [`origin`, `noun`, `The point O(0; 0) where the horizontal and vertical axes intersect.`, `Gốc tọa độ`],
+          [`straight line`, `noun phrase`, `The geometric graph of a linear equation such as x + 2y = 3.`, `Đường thẳng`],
+          [`intersection`, `noun`, `The single crossing point of two lines representing the unique solution of a system.`, `Giao điểm`],
+          [`parallel`, `adjective`, `Describing two lines that never meet, representing a system with no solution.`, `Song song`],
+          [`coincident`, `adjective`, `Describing two lines that overlap completely and share infinitely many points.`, `Trùng nhau`],
+          [`infinitely many`, `adjective phrase`, `Describing an endless number of solutions, such as for x + 2y = 5.`, `Vô số`],
+          [`unique`, `adjective`, `Being the one and only solution of a system of intersecting lines.`, `Duy nhất`],
+          [`no solution`, `phrase`, `The outcome when a system of parallel lines never intersects.`, `Vô nghiệm`],
+          [`represent`, `verb`, `To depict each solution geometrically as a point in the coordinate plane.`, `Biểu diễn / biểu thị`]
+        ]
+      },
+      {
+        id: 2, category: `systems`, en: `Solving Systems of Two Linear Equations in Two Variables`, vi: `Bài 2: Giải hệ hai phương trình bậc nhất hai ẩn`,
+        items: [
+          [`system of linear equations`, `noun phrase`, `A pair of first-degree equations in two variables solved together, such as x + y = 3 and 2x - 3y = 1.`, `Hệ phương trình bậc nhất`],
+          [`linear equation`, `noun phrase`, `An equation of the general form ax + by = c.`, `Phương trình bậc nhất`],
+          [`variable`, `noun`, `One of the unknown letters x and y to be found in a system.`, `Ẩn số / biến số`],
+          [`coefficient`, `noun`, `The numerical multiplier of a variable, such as 5 for x and -7 for y in 5x - 7y = 9.`, `Hệ số`],
+          [`constant`, `noun`, `The standalone term c in the linear equation ax + by = c.`, `Hằng số / số hạng tự do`],
+          [`substitution method`, `noun phrase`, `Solving a system by expressing one variable from an equation and substituting it into the other.`, `Phương pháp thế`],
+          [`elimination method`, `noun phrase`, `Solving a system by adding or subtracting equations to eliminate one variable.`, `Phương pháp cộng đại số`],
+          [`solution`, `noun`, `The ordered pair (2, 1) satisfying both equations in the system.`, `Nghiệm`],
+          [`unique solution`, `noun phrase`, `The single ordered pair obtained when two lines intersect at exactly one point.`, `Nghiệm duy nhất`],
+          [`infinitely many solutions`, `noun phrase`, `The result when two linear equations represent the exact same line.`, `Vô số nghiệm`],
+          [`no solution`, `noun phrase`, `The result when parallel lines never meet.`, `Vô nghiệm`],
+          [`substitute`, `verb`, `To replace a variable with an expression or value, such as substituting y = 1 to find x.`, `Thế vào / thay thế`]
+        ]
+      },
+      {
+        id: 3, category: `systems`, en: `Solving Word Problems by Setting Up a System of Equations`, vi: `Bài 3: Giải bài toán bằng cách lập hệ phương trình`,
+        items: [
+          [`word problem`, `noun phrase`, `A real-life or narrative math problem solved by translating text into equations.`, `Bài toán có lời văn / bài toán thực tế`],
+          [`set up`, `phrasal verb`, `To establish or formulate a system of equations representing relationships between quantities.`, `Thiết lập / lập`],
+          [`variable`, `noun`, `A letter such as x or y chosen to represent unknown quantities of copper and zinc.`, `Ẩn số / biến số`],
+          [`unknown`, `noun`, `An undetermined quantity represented by a chosen variable.`, `Đại lượng chưa biết / ẩn`],
+          [`condition`, `noun`, `A mathematical restriction placed on variables, such as x and y being positive integers.`, `Điều kiện`],
+          [`express`, `verb`, `To write a quantity such as total alloy volume in terms of x and y.`, `Biểu thị / biểu diễn`],
+          [`quantity`, `noun`, `A measurable amount in a word problem represented using variables.`, `Đại lượng`],
+          [`relationship`, `noun`, `The mathematical connection between variables expressed through equations.`, `Mối quan hệ`],
+          [`system of equations`, `noun phrase`, `A pair of equations solved together to determine both unknowns.`, `Hệ phương trình`],
+          [`solve`, `verb`, `To compute the numerical values of x and y satisfying the system.`, `Giải`]
+        ]
+      },
+      {
+        id: 4, category: `inequalities`, en: `Equations Reducible to a Linear Equation in One Variable`, vi: `Bài 4: Phương trình quy về phương trình bậc nhất một ẩn`,
+        items: [
+          [`reducible equation`, `noun phrase`, `A complex equation that can be transformed into first-degree linear equations.`, `Phương trình quy về được`],
+          [`product equation`, `noun phrase`, `An equation written as a product of factors equal to zero, such as (2x + 1)(3x - 1) = 0.`, `Phương trình tích`],
+          [`equation with variables in the denominator`, `noun phrase`, `A fractional equation containing unknowns in one or more denominators.`, `Phương trình chứa ẩn ở mẫu`],
+          [`defined condition`, `noun phrase`, `The restriction on x ensuring no denominator equals zero, such as x ≠ 1.`, `Điều kiện xác định (ĐKXĐ)`],
+          [`factor`, `noun`, `Each individual algebraic expression set equal to zero in a product equation.`, `Nhân tử`],
+          [`factorization`, `noun`, `Rewriting an expression as a product of factors, such as x^2 - x = x(x - 1).`, `Phân tích thành nhân tử`],
+          [`denominator`, `noun`, `The bottom expression of an algebraic fraction.`, `Mẫu thức / mẫu số`],
+          [`numerator`, `noun`, `The top expression of an algebraic fraction equated to zero after clearing denominators.`, `Tử thức / tử số`],
+          [`common denominator`, `noun phrase`, `A shared multiple of all denominators in an equation, such as (x - 1)(x + 1).`, `Mẫu thức chung`],
+          [`clear denominators`, `verb phrase`, `Multiplying both sides of an equation by the common denominator to remove fractions.`, `Khử mẫu`],
+          [`extraneous solution`, `noun phrase`, `A candidate root that is rejected because it violates the defined condition.`, `Nghiệm ngoại lai (loại)`],
+          [`solution`, `noun`, `A valid value of x that satisfies both the equation and its defined condition.`, `Nghiệm`],
+          [`no solution`, `phrase`, `The outcome when all candidate roots are rejected.`, `Vô nghiệm`],
+          [`simplify`, `verb`, `To combine like terms and reduce an algebraic expression.`, `Thu gọn`],
+          [`value`, `noun`, `A specific number substituted back into an equation to verify a solution.`, `Giá trị`]
+        ]
+      },
+      {
+        id: 5, category: `inequalities`, en: `Inequalities and Their Properties`, vi: `Bài 5: Bất đẳng thức và tính chất`,
+        items: [
+          [`inequality`, `noun`, `A mathematical statement comparing two expressions using <, >, ≤, or ≥.`, `Bất đẳng thức`],
+          [`left-hand side`, `noun phrase`, `The expression positioned to the left of the inequality sign, such as 3x + 5 in 3x + 5 > 12.`, `Vế trái`],
+          [`right-hand side`, `noun phrase`, `The expression positioned to the right of the inequality sign, such as 0 in a^2 + 1 > 0.`, `Vế phải`],
+          [`greater than`, `prepositional phrase`, `The strict inequality relation > showing 2024 is larger than 1954.`, `Lớn hơn`],
+          [`less than`, `prepositional phrase`, `The strict inequality relation < showing -34.22 is smaller than -27.`, `Nhỏ hơn`],
+          [`greater than or equal to`, `phrase`, `The relation ≥ meaning at least, such as age x ≥ 16.`, `Lớn hơn hoặc bằng`],
+          [`less than or equal to`, `phrase`, `The relation ≤ meaning at most, such as bus capacity y ≤ 45.`, `Nhỏ hơn hoặc bằng`],
+          [`same direction`, `noun phrase`, `Describing two inequalities that share the same inequality symbol, like 1 < 2 and -3 < -2.`, `Cùng chiều`],
+          [`opposite direction`, `noun phrase`, `Describing two inequalities whose signs point in opposite ways, like 1 < 2 and -2 > -3.`, `Ngược chiều`],
+          [`transitive property`, `noun phrase`, `The rule stating that if a < b and b < c, then a < c.`, `Tính chất bắc cầu`],
+          [`addition property`, `noun phrase`, `Adding the same number to both sides of an inequality preserves its direction.`, `Tính chất liên quan đến phép cộng`],
+          [`multiplication property`, `noun phrase`, `Multiplying both sides by a positive number keeps the sign, while a negative number reverses it.`, `Tính chất liên quan đến phép nhân`],
+          [`positive number`, `noun phrase`, `A number greater than zero; multiplying by it leaves the inequality direction unchanged.`, `Số dương`],
+          [`negative number`, `noun phrase`, `A number less than zero; multiplying by it flips the inequality sign.`, `Số âm`],
+          [`number line`, `noun phrase`, `A horizontal line where smaller numbers always lie to the left of larger numbers.`, `Trục số`]
+        ]
+      },
+      {
+        id: 6, category: `inequalities`, en: `Linear Inequalities in One Variable`, vi: `Bài 6: Bất phương trình bậc nhất một ẩn`,
+        items: [
+          [`linear inequality in one variable`, `noun phrase`, `A first-degree inequality of the form ax + b < 0 (or >, ≤, ≥) with a ≠ 0.`, `Bất phương trình bậc nhất một ẩn`],
+          [`variable`, `noun`, `The single unknown letter x in an inequality such as 7x + 18 ≤ 100.`, `Ẩn số / biến số`],
+          [`left-hand side`, `noun phrase`, `The algebraic expression on the left of the inequality symbol, such as 3x + 8.`, `Vế trái`],
+          [`right-hand side`, `noun phrase`, `The expression or constant on the right of the inequality symbol.`, `Vế phải`],
+          [`solution of an inequality`, `noun phrase`, `Any value of x that makes the inequality statement true.`, `Nghiệm của bất phương trình`],
+          [`solve`, `verb`, `To find the complete set of all solutions of an inequality.`, `Giải (bất phương trình)`],
+          [`properties of inequalities`, `noun phrase`, `Rules applied to perform step-by-step transformations on inequalities.`, `Tính chất của bất đẳng thức`],
+          [`add to both sides`, `verb phrase`, `Adding the same term to both sides to isolate the variable term.`, `Cộng vào hai vế`],
+          [`multiply both sides`, `verb phrase`, `Multiplying both sides of an inequality by a non-zero number.`, `Nhân cả hai vế`],
+          [`divide both sides`, `verb phrase`, `Dividing both sides by a coefficient to find the range of x.`, `Chia cả hai vế`],
+          [`coefficient`, `noun`, `The numerical factor multiplying the variable, such as -2 in -2x - 4 > 0.`, `Hệ số`],
+          [`reverse the inequality sign`, `verb phrase`, `Flipping the direction of < or > when multiplying or dividing by a negative number.`, `Đổi chiều dấu bất đẳng thức`],
+          [`simplify`, `verb`, `To combine like terms on each side before solving an inequality.`, `Thu gọn / rút gọn`],
+          [`interest rate`, `noun phrase`, `The annual percentage rate applied to a savings deposit in financial word problems.`, `Lãi suất`],
+          [`payload`, `noun`, `The maximum cargo weight a truck can safely carry without exceeding a limit.`, `Trọng tải`]
+        ]
+      },
+      {
+        id: 7, category: `radicals`, en: `Square Roots and Quadratic Radicals`, vi: `Bài 7: Căn bậc hai và căn thức bậc hai`,
+        items: [
+          [`square root`, `noun`, `A number whose square equals a given positive number; positive numbers have two opposite square roots.`, `Căn bậc hai`],
+          [`arithmetic square root`, `noun phrase`, `The unique non-negative square root of a non-negative number, such as √81 = 9.`, `Căn bậc hai số học`],
+          [`quadratic radical`, `noun phrase`, `An algebraic expression containing a variable under a square root sign, written √A.`, `Căn thức bậc hai`],
+          [`radicand`, `noun`, `The expression placed underneath the square root sign, such as 2x + 1 in √(2x + 1).`, `Biểu thức dưới dấu căn / biểu thức lấy căn`],
+          [`defined condition`, `noun phrase`, `The condition requiring the radicand of a quadratic radical to be non-negative (A ≥ 0).`, `Điều kiện xác định`],
+          [`non-negative`, `adjective`, `Greater than or equal to zero (≥ 0), required for any radicand under a real square root.`, `Không âm (≥ 0)`],
+          [`absolute value`, `noun phrase`, `The non-negative magnitude |a| appearing in the identity √(a^2) = |a|.`, `Giá trị tuyệt đối`],
+          [`identity`, `noun`, `The fundamental rule √(A^2) = |A| used to simplify quadratic radicals.`, `Hằng đẳng thức`],
+          [`simplify`, `verb`, `To rewrite a radical expression in simpler form using identities and conditions.`, `Rút gọn`],
+          [`square root extraction`, `noun phrase`, `The mathematical operation of finding the arithmetic square root of a number.`, `Khai phương / phép khai căn bậc hai`],
+          [`multiplication`, `noun`, `The property allowing √a · √b to be written as √(ab) for non-negative a, b.`, `Phép nhân`],
+          [`division`, `noun`, `The property allowing √a / √b to be written as √(a/b) for a ≥ 0 and b > 0.`, `Phép chia`],
+          [`conjugate expression`, `noun phrase`, `An expression like √a - b paired with √a + b to clear radicals from a denominator.`, `Biểu thức liên hợp`],
+          [`hypotenuse`, `noun`, `The longest side of a right triangle expressed as BC = √(AB^2 + AC^2).`, `Cạnh huyền`],
+          [`kinetic energy`, `noun phrase`, `Energy of motion used in physics formulas like speed v = √(2E / m).`, `Động năng`]
+        ]
+      },
+      {
+        id: 8, category: `radicals`, en: `Square Root Extraction with Multiplication and Division`, vi: `Bài 8: Khai căn bậc hai với phép nhân và phép chia`,
+        items: [
+          [`square root`, `noun`, `The value whose square gives the original non-negative number, such as √81 = 9.`, `Căn bậc hai`],
+          [`square root extraction`, `noun phrase`, `The inverse operation of squaring a non-negative number.`, `Phép khai căn bậc hai`],
+          [`multiplication`, `noun`, `The operation combined with root extraction via √(AB) = √A · √B.`, `Phép nhân`],
+          [`division`, `noun`, `The operation combined with root extraction via √(A/B) = √A / √B.`, `Phép chia`],
+          [`product`, `noun`, `The result of multiplying two non-negative expressions under a single radical.`, `Tích`],
+          [`quotient`, `noun`, `The ratio A/B whose square root equals the quotient of their individual roots.`, `Thương`],
+          [`non-negative expression`, `noun phrase`, `An algebraic expression A ≥ 0 required for product and quotient root rules.`, `Biểu thức không âm`],
+          [`simplify`, `verb`, `To reduce an expression like √(5x) · √(20x) into 10x for x ≥ 0.`, `Rút gọn`],
+          [`factor`, `noun`, `A prime or algebraic multiplier used when factoring a radicand to extract roots.`, `Thừa số / nhân tử`],
+          [`radicand`, `noun`, `The expression underneath the radical sign, such as 25a^2b^2.`, `Biểu thức dưới dấu căn / số lấy căn`],
+          [`decimal fraction`, `noun phrase`, `Rewriting a decimal like 1.69 as 169/100 to extract its square root easily.`, `Phân số thập phân`],
+          [`ratio`, `noun`, `A comparison of two quantities, such as new voltage to original voltage.`, `Tỉ số`],
+          [`power`, `noun`, `Electrical power P measured in Watts (W) in the formula U = √(PR).`, `Công suất`],
+          [`voltage`, `noun`, `Electrical potential U measured in Volts (V), calculated via U = √(PR).`, `Hiệu điện thế`],
+          [`resistance`, `noun`, `Electrical resistance R measured in Ohms in a direct current circuit.`, `Điện trở`]
+        ]
+      },
+      {
+        id: 9, category: `radicals`, en: `Simple Transformations and Simplification of Radical Expressions`, vi: `Bài 9: Biến đổi đơn giản và rút gọn biểu thức chứa căn thức bậc hai`,
+        items: [
+          [`simple transformation`, `noun phrase`, `Basic algebraic steps used to rewrite and simplify expressions containing square roots.`, `Phép biến đổi đơn giản`],
+          [`simplification`, `noun`, `Reducing a radical expression into its cleanest, shortest equivalent form.`, `Phép rút gọn / sự rút gọn`],
+          [`take factors out of a radical`, `verb phrase`, `Rewriting √(a^2 · b) as |a|√b for b ≥ 0.`, `Đưa thừa số ra ngoài dấu căn`],
+          [`bring factors into a radical`, `verb phrase`, `Rewriting a√b inside a single radical sign while preserving the sign of a.`, `Đưa thừa số vào trong dấu căn`],
+          [`rationalize the denominator`, `verb phrase`, `Eliminating square roots from the denominator of a fraction.`, `Trục căn thức ở mẫu`],
+          [`conjugate expression`, `noun phrase`, `The paired expression √a - b used to rationalize a denominator containing √a + b.`, `Biểu thức liên hợp`],
+          [`radicand`, `noun`, `The algebraic expression inside the square root symbol, such as x^2 + 1.`, `Biểu thức lấy căn / biểu thức dưới dấu căn`],
+          [`similar radicals`, `noun phrase`, `Radicals with the same index and radicand that can be combined, like 3√2 + 5√2 = 8√2.`, `Các căn thức đồng dạng`],
+          [`absolute value`, `noun phrase`, `Used in √(a^2) = |a| to guarantee a non-negative result.`, `Giá trị tuyệt đối`],
+          [`eliminate`, `verb`, `To cancel out common factors or remove radicals from denominators.`, `Khử / triệt tiêu / loại bỏ`],
+          [`multiply both the numerator and the denominator`, `verb phrase`, `Multiplying top and bottom of a fraction by the same non-zero factor to rationalize.`, `Nhân cả tử và mẫu`],
+          [`non-negative expression`, `noun phrase`, `An expression ≥ 0 required for real square root transformations.`, `Biểu thức không âm`],
+          [`defined condition`, `noun phrase`, `The domain restriction stated before simplifying any algebraic radical.`, `Điều kiện xác định (ĐKXĐ)`],
+          [`simplify`, `verb`, `To combine similar radicals such as 2√3 - √75 + 3√27 into 6√3.`, `Rút gọn / thu gọn`],
+          [`identity`, `noun`, `An algebraic formula such as a^2 - b^2 = (a - b)(a + b) used to factor radicals.`, `Hằng đẳng thức`]
+        ]
+      },
+      {
+        id: 10, category: `radicals`, en: `Cube Roots and Cubic Radicals`, vi: `Bài 10: Căn bậc ba và căn thức bậc ba`,
+        items: [
+          [`cube root`, `noun`, `The unique number x whose cube equals a given real number a (x^3 = a), such as ∛8 = 2.`, `Căn bậc ba`],
+          [`cubic radical`, `noun phrase`, `An algebraic expression of the form ∛A containing a variable under a cube root.`, `Căn thức bậc ba`],
+          [`index`, `noun`, `The small raised number 3 in the radical symbol ∛a.`, `Chỉ số (của căn)`],
+          [`cube root extraction`, `noun phrase`, `The operation of finding the cube root of a number.`, `Phép khai căn bậc ba`],
+          [`volume`, `noun`, `The three-dimensional capacity of a cube with edge x, given by V = x^3.`, `Thể tích`],
+          [`cube`, `noun`, `A 3D solid with six congruent square faces, or raising a number to the third power.`, `Hình lập phương / lập phương (lũy thừa 3)`],
+          [`edge`, `noun`, `One of the line segments bounding a cube, found as x = ∛V.`, `Cạnh (của hình khối)`],
+          [`algebraic expression`, `noun phrase`, `The polynomial or expression A inside a cubic radical ∛A.`, `Biểu thức đại số`],
+          [`value`, `noun`, `The numerical result obtained by evaluating a cubic radical at a given x.`, `Giá trị`],
+          [`simplify`, `verb`, `To reduce a cubic radical using identities like ∛((x + 1)^3) = x + 1.`, `Rút gọn`],
+          [`identity`, `noun`, `The rule ∛(A^3) = A valid for every real expression A.`, `Hằng đẳng thức`],
+          [`cube of a sum`, `noun phrase`, `The expansion (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3.`, `Lập phương của một tổng`],
+          [`cube of a difference`, `noun phrase`, `The expansion (a - b)^3 = a^3 - 3a^2b + 3ab^2 - b^3.`, `Lập phương của một hiệu`],
+          [`real number`, `noun phrase`, `Any rational or irrational number; every real number has a unique cube root.`, `Số thực`],
+          [`unique`, `adjective`, `Existing as the single cube root for any positive, zero, or negative real number.`, `Duy nhất`]
+        ]
+      },
+      {
+        id: 11, category: `trig`, en: `Trigonometric Ratios of an Acute Angle`, vi: `Bài 11: Tỉ số lượng giác của góc nhọn`,
+        items: [
+          [`acute angle`, `noun phrase`, `An angle measuring greater than 0° and less than 90°, such as the two non-right angles of a right triangle.`, `Góc nhọn`],
+          [`opposite side`, `noun phrase`, `The leg directly across from a given acute angle in a right triangle.`, `Cạnh đối`],
+          [`adjacent side`, `noun phrase`, `The leg next to a given acute angle in a right triangle.`, `Cạnh kề`],
+          [`hypotenuse`, `noun`, `The longest side of a right triangle, opposite the 90° angle.`, `Cạnh huyền`],
+          [`trigonometric ratio`, `noun phrase`, `A ratio of two sides of a right triangle (sin, cos, tan, cot) determined by an acute angle.`, `Tỉ số lượng giác`],
+          [`sine`, `noun`, `The trigonometric ratio of the opposite side to the hypotenuse.`, `Sin`],
+          [`cosine`, `noun`, `The trigonometric ratio of the adjacent side to the hypotenuse.`, `Côsin`],
+          [`tangent`, `noun`, `The trigonometric ratio of the opposite side to the adjacent side.`, `Tang`],
+          [`cotangent`, `noun`, `The trigonometric ratio of the adjacent side to the opposite side (1 / tan α).`, `Côtang`],
+          [`complementary angles`, `noun phrase`, `Two angles summing to 90°; the sine of one equals the cosine of the other.`, `Các góc phụ nhau`],
+          [`trigonometric value`, `noun phrase`, `The exact or decimal value of sin, cos, tan, or cot for a given angle like 30°, 45°, or 60°.`, `Giá trị lượng giác`],
+          [`degree`, `noun`, `The primary unit of angle measure, denoted by °.`, `Độ (đơn vị đo góc)`],
+          [`minute`, `noun`, `An angular subunit equal to 1/60 of a degree, denoted by ′.`, `Phút (đơn vị đo góc)`],
+          [`second`, `noun`, `An angular subunit equal to 1/60 of a minute, denoted by ″.`, `Giây (đơn vị đo góc)`],
+          [`slope angle`, `noun phrase`, `The angle of inclination of a road or wheelchair ramp above the horizontal.`, `Góc dốc`]
+        ]
+      },
+      {
+        id: 12, category: `trig`, en: `Relations Between Sides and Angles in a Right Triangle`, vi: `Bài 12: Một số hệ thức giữa cạnh, góc trong tam giác vuông và ứng dụng`,
+        items: [
+          [`right triangle`, `noun phrase`, `A triangle containing a 90° angle in which side-angle trigonometric relations hold.`, `Tam giác vuông`],
+          [`hypotenuse`, `noun`, `The side opposite the right angle, multiplied by sin or cos to find a leg.`, `Cạnh huyền`],
+          [`opposite side`, `noun phrase`, `The leg opposite angle B, equal to hypotenuse × sin B.`, `Cạnh đối`],
+          [`adjacent side`, `noun phrase`, `The leg adjacent to angle B, equal to hypotenuse × cos B.`, `Cạnh kề`],
+          [`acute angle`, `noun phrase`, `Either of the two angles measuring less than 90° in a right triangle.`, `Góc nhọn`],
+          [`relation`, `noun`, `A trigonometric formula linking sides and angles of a right triangle.`, `Hệ thức`],
+          [`sine`, `noun`, `Used in the relation b = a · sin B to compute an opposite leg from the hypotenuse.`, `Sin`],
+          [`cosine`, `noun`, `Used in the relation c = a · cos B to compute an adjacent leg from the hypotenuse.`, `Côsin`],
+          [`tangent`, `noun`, `Used in the relation b = c · tan B relating the two legs of a right triangle.`, `Tang`],
+          [`cotangent`, `noun`, `Used in the relation c = b · cot B relating the two legs of a right triangle.`, `Côtang`],
+          [`solve a right triangle`, `verb phrase`, `Finding all unknown sides and angles of a right triangle from two given elements.`, `Giải tam giác vuông`],
+          [`clinometer`, `noun`, `A surveying instrument used to measure angles of elevation or inclination.`, `Giác kế`],
+          [`angle of elevation`, `noun phrase`, `The upward angle between the horizontal ground and the line of sight to a high object.`, `Góc nâng / góc nghiêng`],
+          [`shadow`, `noun`, `The dark projection cast on the ground by a tower or pole in sunlight.`, `Bóng / bóng nắng`],
+          [`line of sight`, `noun phrase`, `The straight visual line from an observer's eye to the top of a distant object.`, `Đường ngắm / hướng nhìn`]
+        ]
+      },
+      {
+        id: 13, category: `circles`, en: `Introduction to Circles`, vi: `Bài 13: Mở đầu về đường tròn`,
+        items: [
+          [`circle`, `noun`, `The set of all points in a plane at a fixed distance R from a center O, denoted (O; R).`, `Đường tròn`],
+          [`center`, `noun`, `The fixed middle point O equidistant from every point on the circle.`, `Tâm (đường tròn)`],
+          [`radius`, `noun`, `The constant distance R from the center to any point on the circle.`, `Bán kính`],
+          [`diameter`, `noun`, `A line segment passing through the center with endpoints on the circle, equal to 2R.`, `Đường kính`],
+          [`circular region`, `noun phrase`, `The flat shape consisting of all points lying on and inside a circle.`, `Hình tròn`],
+          [`interior point`, `noun phrase`, `A point C lying inside a circle because its distance OC is less than R.`, `Điểm nằm trong (đường tròn)`],
+          [`exterior point`, `noun phrase`, `A point B lying outside a circle because its distance OB is greater than R.`, `Điểm nằm ngoài (đường tròn)`],
+          [`point on the circle`, `noun phrase`, `A point A lying directly on the boundary such that OA = R.`, `Điểm nằm trên đường tròn`],
+          [`center of symmetry`, `noun phrase`, `The unique point O about which a circle is centrally symmetric.`, `Tâm đối xứng`],
+          [`axis of symmetry`, `noun phrase`, `Any line passing through the center of a circle, dividing it into two mirror halves.`, `Trục đối xứng`],
+          [`central symmetry`, `noun phrase`, `Symmetry with respect to the center point O of the circle.`, `Đối xứng tâm`],
+          [`reflectional symmetry`, `noun phrase`, `Mirror symmetry of a circle across any diameter line.`, `Đối xứng trục`],
+          [`perpendicular bisector`, `noun phrase`, `A line perpendicular to a chord at its midpoint, always passing through the center.`, `Đường trung trực`],
+          [`midpoint`, `noun`, `The exact center point dividing a diameter AB into two equal radii OA and OB.`, `Trung điểm`],
+          [`circumference`, `noun`, `The total boundary perimeter length of a circle.`, `Chu vi đường tròn`]
+        ]
+      },
+      {
+        id: 14, category: `circles`, en: `Arcs and Chords of a Circle`, vi: `Bài 14: Cung và dây của một đường tròn`,
+        items: [
+          [`arc`, `noun`, `One of the two curved parts into which two points A and B divide a circle.`, `Cung / cung tròn`],
+          [`chord`, `noun`, `A line segment connecting any two distinct points on a circle.`, `Dây cung / dây`],
+          [`diameter`, `noun`, `A chord passing through the center of a circle; it is always the longest chord.`, `Đường kính`],
+          [`semicircle`, `noun`, `Half of a circle formed when a diameter divides the circle into two equal arcs.`, `Nửa đường tròn`],
+          [`central angle`, `noun phrase`, `An angle whose vertex is the center O of a circle.`, `Góc ở tâm`],
+          [`intercepted arc`, `noun phrase`, `The arc lying inside the interior of a central or inscribed angle.`, `Cung bị chắn`],
+          [`minor arc`, `noun phrase`, `The smaller arc lying inside a central angle measuring less than 180°.`, `Cung nhỏ`],
+          [`major arc`, `noun phrase`, `The larger remaining arc of a circle lying outside a central angle.`, `Cung lớn`],
+          [`arc measure`, `noun phrase`, `The degree measure of a minor arc, equal to the measure of its central angle.`, `Số đo cung`],
+          [`endpoint`, `noun`, `Either of the two boundary points A and B of an arc or chord.`, `Đầu mút / mút`],
+          [`equal arcs`, `noun phrase`, `Two arcs on a circle having the exact same degree measure.`, `Các cung bằng nhau`],
+          [`center`, `noun`, `The middle point O of the circle forming the vertex of central angles.`, `Tâm đường tròn`],
+          [`radius`, `noun`, `A segment from the center to an endpoint of a chord or arc.`, `Bán kính`],
+          [`distance`, `noun`, `The perpendicular length from the center of a circle to a chord.`, `Khoảng cách (từ tâm)`],
+          [`perpendicular`, `adjective`, `Meeting at 90°; a diameter perpendicular to a chord bisects it.`, `Vuông góc`]
+        ]
+      },
+      {
+        id: 15, category: `circles`, en: `Arc Length, Area of a Circular Sector and an Annulus`, vi: `Bài 15: Độ dài của cung tròn. Diện tích hình quạt tròn và hình vành khuyên`,
+        items: [
+          [`arc length`, `noun phrase`, `The linear distance along a curved arc, calculated as l = (n/180) · πR.`, `Độ dài cung tròn`],
+          [`circular arc`, `noun phrase`, `A curved portion of the boundary circumference of a circle.`, `Cung tròn`],
+          [`circumference`, `noun`, `The full perimeter of a circle, calculated as C = 2πR or C = πd.`, `Chu vi đường tròn`],
+          [`radius`, `noun`, `The distance R from the center of a circle or wheel to its outer edge.`, `Bán kính`],
+          [`diameter`, `noun`, `Twice the radius (d = 2R), such as a 650 mm bicycle wheel diameter.`, `Đường kính`],
+          [`circular sector`, `noun phrase`, `A pizza-slice region bounded by two radii and their intercepted arc.`, `Hình quạt tròn`],
+          [`annulus`, `noun`, `The ring-shaped region bounded by two concentric circles of radii R and r.`, `Hình vành khuyên / hình vành khăn`],
+          [`concentric circles`, `noun phrase`, `Two or more circles sharing the exact same center but having different radii.`, `Hai đường tròn đồng tâm`],
+          [`area of a circle`, `noun phrase`, `The space enclosed inside a circle, calculated by S = πR^2.`, `Diện tích hình tròn`],
+          [`area of a circular sector`, `noun phrase`, `The area of a sector with central angle n°, given by S = (n/360) · πR^2.`, `Diện tích hình quạt tròn`],
+          [`area of an annulus`, `noun phrase`, `The area of a ring between two concentric circles, given by S = π(R^2 - r^2).`, `Diện tích hình vành khuyên`],
+          [`central angle`, `noun phrase`, `The angle n° at the center O defining the size of an arc or sector.`, `Góc ở tâm`],
+          [`pi constant`, `noun phrase`, `The mathematical ratio π ≈ 3.14 used in circle circumference and area formulas.`, `Hằng số pi (π)`],
+          [`rotation`, `noun`, `One complete 360° turn of a wheel or pedal.`, `Vòng quay / sự quay`],
+          [`distance traveled`, `noun phrase`, `Total linear path covered by a rolling wheel, equal to circumference times rotations.`, `Quãng đường di chuyển`]
+        ]
+      },
+      {
+        id: 16, category: `circles`, en: `Relative Positions of a Line and a Circle`, vi: `Bài 16: Vị trí tương đối của đường thẳng và đường tròn`,
+        items: [
+          [`relative position`, `noun phrase`, `How a line and a circle are situated relative to one another based on distance d and radius R.`, `Vị trí tương đối`],
+          [`intersect`, `verb`, `To cross at exactly two distinct common points when d < R.`, `Cắt nhau`],
+          [`touch`, `verb`, `To meet at exactly one common point when distance d equals radius R.`, `Tiếp xúc nhau`],
+          [`non-intersecting`, `adjective`, `Having zero common points because distance d is greater than radius R.`, `Không giao nhau / không cắt nhau`],
+          [`tangent line`, `noun phrase`, `A straight line having exactly one common point with a circle.`, `Tiếp tuyến`],
+          [`point of tangency`, `noun phrase`, `The single point H where a tangent line touches a circle.`, `Tiếp điểm`],
+          [`distance`, `noun`, `The perpendicular length d from the circle's center O to the line.`, `Khoảng cách (từ tâm)`],
+          [`radius`, `noun`, `The distance R from the center O to the point of tangency.`, `Bán kính`],
+          [`perpendicular`, `adjective`, `A tangent line is always perpendicular to the radius at the point of tangency.`, `Vuông góc`],
+          [`recognition sign`, `noun phrase`, `A geometric criterion (such as d = R or perpendicularity at a circle point) proving tangency.`, `Dấu hiệu nhận biết`],
+          [`intersecting tangents`, `noun phrase`, `Two tangents drawn from an external point P having equal lengths PA = PB.`, `Các tiếp tuyến cắt nhau`],
+          [`angle bisector`, `noun phrase`, `The ray PO bisecting the angle APB between two intersecting tangents.`, `Tia phân giác`],
+          [`perpendicular bisector`, `noun phrase`, `Line OP acting as the perpendicular bisector of chord AB connecting two tangency points.`, `Đường trung trực`],
+          [`center`, `noun`, `The point O from which distance d to a line is measured.`, `Tâm đường tròn`],
+          [`prove`, `verb`, `To establish mathematically that a line is tangent to a circle.`, `Chứng minh`]
+        ]
+      },
+      {
+        id: 17, category: `circles`, en: `Relative Positions of Two Circles`, vi: `Bài 17: Vị trí tương đối của hai đường tròn`,
+        items: [
+          [`intersecting circles`, `noun phrase`, `Two circles sharing two common points when R - r < OO' < R + r.`, `Hai đường tròn cắt nhau`],
+          [`tangent circles`, `noun phrase`, `Two circles sharing exactly one common point of tangency.`, `Hai đường tròn tiếp xúc nhau`],
+          [`non-intersecting circles`, `noun phrase`, `Two circles having no common points at all.`, `Hai đường tròn không giao nhau`],
+          [`point of intersection`, `noun phrase`, `One of the two crossing points A and B of intersecting circles.`, `Giao điểm`],
+          [`point of tangency`, `noun phrase`, `The single shared point T of two tangent circles, collinear with their centers.`, `Tiếp điểm`],
+          [`externally tangent`, `adjective phrase`, `Touching from outside such that center distance OO' = R + r.`, `Tiếp xúc ngoài`],
+          [`internally tangent`, `adjective phrase`, `Touching from inside such that center distance OO' = R - r (for R > r).`, `Tiếp xúc trong`],
+          [`external to each other`, `phrase`, `Lying completely outside one another with no common points (OO' > R + r).`, `Ngoài nhau / ở ngoài nhau`],
+          [`one containing the other`, `phrase`, `One circle lying completely inside the larger circle with no common points (OO' < R - r).`, `Đựng nhau / đường tròn này đựng đường tròn kia`],
+          [`concentric circles`, `noun phrase`, `Circles sharing the exact same center so that OO' = 0.`, `Hai đường tròn đồng tâm`],
+          [`center distance`, `noun phrase`, `The length OO' between the centers of two circles.`, `Khoảng cách giữa hai tâm / đoạn nối tâm`],
+          [`collinear`, `adjective`, `Lying on the same straight line, such as centers O, O' and tangency point T.`, `Thẳng hàng`],
+          [`common tangent`, `noun phrase`, `A line that is tangent to both circles simultaneously.`, `Tiếp tuyến chung`],
+          [`line of centers`, `noun phrase`, `The line OO' acting as the axis of symmetry of two circles.`, `Đường nối tâm`],
+          [`common chord`, `noun phrase`, `The segment AB connecting the two intersection points of intersecting circles.`, `Dây chung`]
+        ]
+      },
+      {
+        id: 18, category: `quadratics`, en: `The Function y = ax^2 (a ≠ 0) and Its Graph`, vi: `Bài 18: Hàm số y = ax^2 (a ≠ 0) và đồ thị của nó`,
+        items: [
+          [`quadratic function`, `noun phrase`, `A second-degree function of the form y = ax^2 (a ≠ 0), such as circle area S = πr^2.`, `Hàm số bậc hai`],
+          [`coefficient`, `noun`, `The non-zero constant a multiplying x^2 in y = ax^2.`, `Hệ số`],
+          [`variable`, `noun`, `The independent input x or dependent output y of a function.`, `Biến số`],
+          [`table of values`, `noun phrase`, `A table pairing selected x-values with computed y-values before plotting.`, `Bảng giá trị`],
+          [`graph`, `noun`, `The smooth curve plotted on a coordinate plane representing y = ax^2.`, `Đồ thị`],
+          [`coordinate plane`, `noun phrase`, `The 2D plane with x-axis and y-axis where parabolas are drawn.`, `Mặt phẳng tọa độ`],
+          [`origin`, `noun`, `The point O(0; 0) which is always the vertex of y = ax^2.`, `Gốc tọa độ`],
+          [`curve`, `noun`, `A smooth, non-straight line forming the graph of a quadratic function.`, `Đường cong`],
+          [`parabola`, `noun`, `The U-shaped symmetric curve representing the graph of y = ax^2 (a ≠ 0).`, `Đường parabol`],
+          [`vertex`, `noun`, `The turning point of a parabola, located at the origin O(0; 0) for y = ax^2.`, `Đỉnh (của parabol)`],
+          [`axis of symmetry`, `noun phrase`, `The vertical y-axis dividing the parabola y = ax^2 into two mirror halves.`, `Trục đối xứng`],
+          [`symmetric`, `adjective`, `Having matching points A(x; y) and A'(-x; y) mirrored across the y-axis.`, `Đối xứng`],
+          [`x-axis`, `noun phrase`, `The horizontal axis on the coordinate plane.`, `Trục hoành`],
+          [`y-axis`, `noun phrase`, `The vertical axis serving as the symmetry axis of y = ax^2.`, `Trục tung`],
+          [`highest point`, `noun phrase`, `The vertex O(0; 0) when a < 0 and the parabola opens downward.`, `Điểm cao nhất`],
+          [`lowest point`, `noun phrase`, `The vertex O(0; 0) when a > 0 and the parabola opens upward.`, `Điểm thấp nhất`],
+          [`open upward`, `verb phrase`, `The U-shape orientation of a parabola when coefficient a > 0.`, `Mở rộng lên phía trên`],
+          [`open downward`, `verb phrase`, `The inverted U-shape orientation of a parabola when coefficient a < 0.`, `Mở rộng xuống phía dưới`],
+          [`coordinates`, `noun`, `An ordered pair (x; y) locating a point on the parabola or line intersection.`, `Tọa độ`],
+          [`independent variable`, `noun phrase`, `The input variable x in the function y = ax^2.`, `Biến độc lập`]
+        ]
+      },
+      {
+        id: 19, category: `quadratics`, en: `Quadratic Equations in One Variable`, vi: `Bài 19: Phương trình bậc hai một ẩn`,
+        items: [
+          [`quadratic equation in one variable`, `noun phrase`, `A second-degree equation of the form ax^2 + bx + c = 0 with a ≠ 0.`, `Phương trình bậc hai một ẩn`],
+          [`coefficient`, `noun`, `The numerical factors a and b in ax^2 + bx + c = 0.`, `Hệ số`],
+          [`discriminant`, `noun`, `The expression Δ = b^2 - 4ac used to determine the number of real roots.`, `Biệt thức (Delta - Δ)`],
+          [`quadratic formula`, `noun phrase`, `The formula x = (-b ± √Δ) / (2a) for solving any quadratic equation.`, `Công thức nghiệm`],
+          [`distinct real solutions`, `noun phrase`, `Two different real roots x1 and x2 obtained when Δ > 0.`, `Hai nghiệm phân biệt`],
+          [`repeated root`, `noun phrase`, `The single double root x1 = x2 = -b / (2a) obtained when Δ = 0.`, `Nghiệm kép`],
+          [`no real solution`, `phrase`, `The outcome when Δ < 0 because no real square root exists for a negative discriminant.`, `Vô nghiệm (trên tập số thực)`],
+          [`constant term`, `noun phrase`, `The standalone number c in ax^2 + bx + c = 0, such as -7 in -5x^2 + 2x - 7 = 0.`, `Hạng tử tự do / hệ số tự do`],
+          [`quadratic term`, `noun phrase`, `The second-degree term ax^2 which must always have a ≠ 0.`, `Hạng tử bậc hai`],
+          [`linear term`, `noun phrase`, `The first-degree term bx in a quadratic equation.`, `Hạng tử bậc nhất`],
+          [`complete the square`, `verb phrase`, `Rewriting x^2 + bx into a perfect square binomial such as (x - 2)^2 = 5.`, `Phương pháp biến đổi thành bình phương`],
+          [`factor`, `noun`, `A linear expression used when solving quadratic equations by factoring.`, `Nhân tử / thừa số`],
+          [`incomplete quadratic equation`, `noun phrase`, `A quadratic equation missing its linear term (b = 0) or constant term (c = 0).`, `Phương trình bậc hai khuyết`],
+          [`solve`, `verb`, `To find all real roots of a quadratic equation using factoring, formula, or squaring.`, `Giải (phương trình)`],
+          [`approximate solution`, `noun phrase`, `A rounded decimal root computed using a calculator, such as x ≈ 2.65.`, `Nghiệm gần đúng`]
+        ]
+      },
+      {
+        id: 20, category: `quadratics`, en: `Viète's Theorem and Applications`, vi: `Bài 20: Định lí Viète và ứng dụng`,
+        items: [
+          [`Viète's theorem`, `noun phrase`, `The theorem relating the sum x1 + x2 = -b/a and product x1·x2 = c/a of quadratic roots.`, `Định lí Viète`],
+          [`quadratic equation`, `noun phrase`, `A second-degree equation ax^2 + bx + c = 0 (a ≠ 0).`, `Phương trình bậc hai`],
+          [`coefficient`, `noun`, `The constants a, b, and c used in Viète's sum and product formulas.`, `Hệ số`],
+          [`root`, `noun`, `A solution x1 or x2 of a quadratic equation.`, `Nghiệm (của phương trình)`],
+          [`sum of roots`, `noun phrase`, `The value x1 + x2 = -b/a for a quadratic equation with real roots.`, `Tổng hai nghiệm`],
+          [`product of roots`, `noun phrase`, `The value x1 · x2 = c/a for a quadratic equation with real roots.`, `Tích hai nghiệm`],
+          [`discriminant`, `noun`, `Δ = b^2 - 4ac, checked first to verify Δ ≥ 0 before applying Viète's theorem.`, `Biệt thức (đenta)`],
+          [`distinct roots`, `noun phrase`, `Two unequal real roots occurring when Δ > 0.`, `Nghiệm phân biệt`],
+          [`repeated root`, `noun phrase`, `Two equal real roots occurring when Δ = 0.`, `Nghiệm kép`],
+          [`no solution`, `noun phrase`, `The case Δ < 0 where no real roots exist.`, `Vô nghiệm`],
+          [`mental calculation`, `noun phrase`, `Quickly finding roots by checking if a + b + c = 0 (root 1) or a - b + c = 0 (root -1).`, `Tính nhẩm / nhẩm nghiệm`],
+          [`sum`, `noun`, `The total S of two unknown numbers used to form x^2 - Sx + P = 0.`, `Tổng (ký hiệu S)`],
+          [`product`, `noun`, `The product P of two unknown numbers used to form x^2 - Sx + P = 0.`, `Tích (ký hiệu P)`],
+          [`factorization`, `noun`, `Rewriting ax^2 + bx + c as a(x - x1)(x - x2) once roots are known.`, `Phân tích thành nhân tử`],
+          [`dimension`, `noun`, `Length or width of a rectangle found from perimeter sum S and area product P.`, `Kích thước`]
+        ]
+      },
+      {
+        id: 21, category: `quadratics`, en: `Solving Word Problems by Setting Up a Quadratic Equation`, vi: `Bài 21: Giải bài toán bằng cách lập phương trình`,
+        items: [
+          [`word problem`, `noun phrase`, `A practical scenario involving motion, geometry, or finance modeled with equations.`, `Bài toán có lời văn / bài toán thực tế`],
+          [`set up an equation`, `verb phrase`, `Formulating an algebraic equation in terms of x from problem conditions.`, `Lập phương trình`],
+          [`quadratic equation`, `noun phrase`, `A second-degree equation arising from a word problem, such as x^2 + 30x - 1800 = 0.`, `Phương trình bậc hai`],
+          [`variable`, `noun`, `The unknown letter x representing boat speed or interest rate.`, `Ẩn số / biến số`],
+          [`condition`, `noun`, `A domain requirement on x, such as x > 3 for boat speed against a 3 km/h current.`, `Điều kiện (của ẩn)`],
+          [`express`, `verb`, `To represent travel time or interest growth algebraically in terms of x.`, `Biểu thị / biểu diễn`],
+          [`compound interest`, `noun phrase`, `Interest calculated on both the initial principal and accumulated prior interest.`, `Lãi kép`],
+          [`interest rate`, `noun phrase`, `The annual rate of return on a bank deposit.`, `Lãi suất`],
+          [`principal`, `noun`, `The initial sum of money deposited or invested, such as 100 million VND.`, `Tiền vốn / tiền gửi ban đầu`],
+          [`actual speed`, `noun phrase`, `The speed of a boat in still water without river current.`, `Vận tốc thực (khi nước yên lặng)`],
+          [`downstream`, `adverb`, `Traveling in the same direction as the river current, with speed x + c.`, `Xuôi dòng`],
+          [`upstream`, `adverb`, `Traveling against the river current, with speed x - c.`, `Ngược dòng`],
+          [`current speed`, `noun phrase`, `The flow velocity of a river's water, such as 3 km/h.`, `Vận tốc dòng nước`],
+          [`satisfy`, `verb`, `To meet all initial conditions of the problem, such as x = 15 > 3.`, `Thỏa mãn (điều kiện)`],
+          [`reject`, `verb`, `To discard a root like x = -3/5 that violates physical or mathematical conditions.`, `Loại / không thỏa mãn`]
+        ]
+      },
+      {
+        id: 22, category: `stats`, en: `Frequency Tables and Frequency Diagrams`, vi: `Bài 22: Bảng tần số và biểu đồ tần số`,
+        items: [
+          [`statistics`, `noun`, `The mathematical science of collecting, organizing, analyzing, and presenting data.`, `Thống kê / khoa học thống kê`],
+          [`data`, `noun`, `Collected raw observations or measurements, such as student shoe sizes.`, `Dữ liệu`],
+          [`sample`, `noun`, `A subset of observations collected from a larger population.`, `Mẫu dữ liệu`],
+          [`sample size`, `noun phrase`, `The total number of recorded observations in a sample, denoted by n.`, `Cỡ mẫu`],
+          [`frequency`, `noun`, `The number of times a specific value occurs in a dataset.`, `Tần số`],
+          [`frequency table`, `noun phrase`, `A table listing each distinct data value alongside its frequency count.`, `Bảng tần số`],
+          [`value`, `noun`, `A distinct numerical or categorical observation in a survey.`, `Giá trị`],
+          [`frequency diagram`, `noun phrase`, `A visual chart such as a bar chart or line graph displaying frequencies.`, `Biểu đồ tần số`],
+          [`horizontal axis`, `noun phrase`, `The bottom axis displaying distinct data values.`, `Trục ngang`],
+          [`vertical axis`, `noun phrase`, `The upright axis calibrated to display frequency counts.`, `Trục đứng`],
+          [`bar chart`, `noun phrase`, `A diagram using rectangular columns whose heights represent frequencies.`, `Biểu đồ dạng cột`],
+          [`line graph`, `noun phrase`, `A diagram connecting plotted value-frequency points with line segments.`, `Biểu đồ dạng đoạn thẳng`],
+          [`frequency polygon`, `noun phrase`, `A line graph showing the overall shape of a frequency distribution.`, `Đa giác tần số`],
+          [`pictogram`, `noun`, `A chart using repeated icons or symbols to represent frequencies.`, `Biểu đồ tranh`],
+          [`represent`, `verb`, `To display a dataset visually in a table or chart.`, `Biểu diễn / thể hiện`]
+        ]
+      },
+      {
+        id: 23, category: `stats`, en: `Relative Frequency Tables and Relative Frequency Diagrams`, vi: `Bài 23: Bảng tần số tương đối và biểu đồ tần số tương đối`,
+        items: [
+          [`relative frequency`, `noun phrase`, `The ratio f = m/n of a value's frequency m to the total sample size n.`, `Tần số tương đối / tần suất`],
+          [`relative frequency table`, `noun phrase`, `A table showing the proportion or percentage of times each value occurs.`, `Bảng tần số tương đối`],
+          [`percentage`, `noun`, `Relative frequency expressed out of 100%, such as 0.5 = 50%.`, `Tỉ lệ phần trăm`],
+          [`pie chart`, `noun phrase`, `A circular chart divided into sectors proportional to relative frequencies.`, `Biểu đồ hình quạt tròn`],
+          [`circular sector`, `noun phrase`, `A slice of a pie chart whose central angle equals relative frequency × 360°.`, `Hình quạt tròn`],
+          [`central angle`, `noun phrase`, `The angle at the center of a pie chart sector, such as 180° for 50%.`, `Góc ở tâm`],
+          [`arc measure`, `noun phrase`, `The degree measure of a sector's arc, equal to its central angle.`, `Số đo cung`],
+          [`sum of relative frequencies`, `noun phrase`, `The total of all relative frequencies in a sample, which always equals 100% (or 1).`, `Tổng các tần số tương đối (luôn bằng 100%)`],
+          [`horizontal axis`, `noun phrase`, `The reference axis listing data categories on a relative frequency chart.`, `Trục ngang`],
+          [`vertical axis`, `noun phrase`, `The reference axis calibrated from 0% to 100% on a relative frequency chart.`, `Trục đứng`],
+          [`relative frequency bar chart`, `noun phrase`, `A column graph whose bar heights show relative frequency percentages.`, `Biểu đồ tần số tương đối dạng cột`],
+          [`relative frequency line graph`, `noun phrase`, `A segmented line graph displaying relative frequency trends.`, `Biểu đồ tần số tương đối dạng đoạn thẳng`],
+          [`estimate`, `verb`, `To approximate the probability of a future event using empirical relative frequency.`, `Ước lượng`],
+          [`probability`, `noun`, `The likelihood of an event estimated from repeated experimental trials.`, `Xác suất`],
+          [`sample size`, `noun phrase`, `The total number of trials or observations n in the denominator m/n.`, `Cỡ mẫu`]
+        ]
+      },
+      {
+        id: 24, category: `stats`, en: `Grouped Frequency Tables and Diagrams`, vi: `Bài 24: Bảng tần số, tần số tương đối ghép nhóm và biểu đồ`,
+        items: [
+          [`grouped data`, `noun phrase`, `Continuous measurements organized into intervals so large datasets are easy to analyze.`, `Dữ liệu ghép nhóm / số liệu ghép nhóm`],
+          [`grouped frequency table`, `noun phrase`, `A table displaying class intervals alongside the count of values in each group.`, `Bảng tần số ghép nhóm`],
+          [`grouped relative frequency table`, `noun phrase`, `A table displaying class intervals alongside their percentage shares.`, `Bảng tần số tương đối ghép nhóm`],
+          [`class interval`, `noun phrase`, `A half-open numerical group [a; b) containing values x such that a ≤ x < b.`, `Nhóm số liệu / khoảng ghép nhóm`],
+          [`left endpoint`, `noun phrase`, `The lower limit a of interval [a; b), which is included in the group.`, `Đầu mút trái`],
+          [`right endpoint`, `noun phrase`, `The upper limit b of interval [a; b), which is excluded and belongs to the next group.`, `Đầu mút phải`],
+          [`representative value`, `noun phrase`, `The midpoint (a + b)/2 used to represent all data inside interval [a; b).`, `Giá trị đại diện`],
+          [`histogram`, `noun`, `A bar diagram with adjacent touching columns representing continuous class intervals.`, `Biểu đồ tần số ghép nhóm dạng cột / tổ chức đồ`],
+          [`frequency polygon`, `noun phrase`, `A broken-line graph formed by connecting the top midpoints of histogram bars.`, `Đa giác tần số / biểu đồ dạng đoạn thẳng ghép nhóm`],
+          [`relative frequency`, `noun phrase`, `Group frequency divided by total sample size, expressed as a percentage.`, `Tần số tương đối / tỉ lệ phần trăm`],
+          [`frequency`, `noun`, `The number of observations falling inside a specific class interval.`, `Tần số`],
+          [`sample size`, `noun phrase`, `The sum of frequencies across all class intervals.`, `Cỡ mẫu`],
+          [`midpoint`, `noun`, `The exact middle value (a + b)/2 between left and right interval endpoints.`, `Trung điểm`],
+          [`continuous data`, `noun phrase`, `Measured quantities such as height, weight, and time that can take any value in a range.`, `Dữ liệu liên tục`],
+          [`class width`, `noun phrase`, `The length b - a of a class interval [a; b).`, `Độ dài nhóm / khoảng cách nhóm`]
+        ]
+      },
+      {
+        id: 25, category: `stats`, en: `Random Experiments and Sample Spaces`, vi: `Bài 25: Phép thử ngẫu nhiên và không gian mẫu`,
+        items: [
+          [`random experiment`, `noun phrase`, `An action like tossing a coin or rolling a die whose exact result cannot be predicted beforehand.`, `Phép thử ngẫu nhiên`],
+          [`sample space`, `noun phrase`, `The set Ω of all possible outcomes of a random experiment.`, `Không gian mẫu`],
+          [`outcome`, `noun`, `A single possible result of a random trial, such as Heads or Tails.`, `Kết quả có thể xảy ra`],
+          [`coin`, `noun`, `A two-sided disc tossed in random experiments.`, `Đồng xu`],
+          [`die`, `noun`, `A six-sided cube with faces numbered 1 to 6 rolled in experiments.`, `Con xúc xắc`],
+          [`heads`, `noun`, `One of the two faces of a coin, often denoted S (Sấp).`, `Mặt sấp (ký hiệu S)`],
+          [`tails`, `noun`, `The opposite face of a coin, often denoted N (Ngửa).`, `Mặt ngửa (ký hiệu N)`],
+          [`toss`, `verb`, `To flip a coin into the air during a random experiment.`, `Tung / gieo (đồng xu)`],
+          [`roll`, `verb`, `To throw a die to observe which numbered face lands on top.`, `Gieo / lăn (xúc xắc)`],
+          [`element`, `noun`, `Each individual outcome or pair belonging to the sample space Ω.`, `Phần tử`],
+          [`spin`, `verb`, `To rotate a circular spinner board to observe where the pointer stops.`, `Quay / vòng quay`],
+          [`pointer`, `noun`, `The arrow indicating a numbered sector on a spinning wheel.`, `Kim chỉ / mũi tên`],
+          [`set`, `noun`, `A mathematical collection containing all possible outcomes of a trial.`, `Tập hợp`],
+          [`list`, `verb`, `To write out every element of the sample space systematically in braces or a table.`, `Liệt kê`],
+          [`genotype`, `noun`, `A random genetic combination formed in biological inheritance experiments.`, `Kiểu gene`]
+        ]
+      },
+      {
+        id: 26, category: `stats`, en: `Probability of an Event Related to a Trial`, vi: `Bài 26: Xác suất của biến cố liên quan tới phép thử`,
+        items: [
+          [`random trial`, `noun phrase`, `An experiment whose outcome cannot be predicted with certainty.`, `Phép thử ngẫu nhiên`],
+          [`sample space`, `noun phrase`, `The complete set Ω of all equally likely outcomes of a trial.`, `Không gian mẫu`],
+          [`event`, `noun`, `A subset E of the sample space whose occurrence depends on the trial outcome.`, `Biến cố`],
+          [`favorable outcome`, `noun phrase`, `Any outcome in the sample space that makes event E occur.`, `Kết quả thuận lợi`],
+          [`equally likely`, `adjective phrase`, `Having the exact same chance of occurring, such as outcomes on a fair coin or die.`, `Đồng khả năng`],
+          [`probability`, `noun`, `Calculated by the classical formula P(E) = n(E) / n(Ω).`, `Xác suất`],
+          [`ratio`, `noun`, `The quotient n(E) / n(Ω) comparing favorable outcomes to total outcomes.`, `Tỉ số`],
+          [`element`, `noun`, `An individual outcome inside set E or sample space Ω.`, `Phần tử`],
+          [`set`, `noun`, `A collection of outcomes defining an event or sample space.`, `Tập hợp`],
+          [`describe`, `verb`, `To list all favorable outcomes that satisfy a given event condition.`, `Mô tả (bằng cách liệt kê)`],
+          [`experiment`, `noun`, `A structured random activity performed to observe probabilities.`, `Thực nghiệm / thí nghiệm`],
+          [`determine`, `verb`, `To calculate the exact probability of a specified event.`, `Xác định / tính toán`],
+          [`impossible event`, `noun phrase`, `An event with zero favorable outcomes and probability P(E) = 0.`, `Biến cố không thể`],
+          [`sure event`, `noun phrase`, `An event guaranteed to happen with probability P(E) = 1.`, `Biến cố chắc chắn`],
+          [`denote`, `verb`, `To represent the sample space with the Greek symbol Ω.`, `Ký hiệu`]
+        ]
+      },
+      {
+        id: 27, category: `circles`, en: `Inscribed Angles`, vi: `Bài 27: Góc nội tiếp`,
+        items: [
+          [`inscribed angle`, `noun phrase`, `An angle whose vertex lies on a circle and whose two sides contain chords of the circle.`, `Góc nội tiếp`],
+          [`intercepted arc`, `noun phrase`, `The arc lying inside the interior of an inscribed angle.`, `Cung bị chắn`],
+          [`vertex`, `noun`, `The corner point of an inscribed angle lying directly on the circle's circumference.`, `Đỉnh (của góc)`],
+          [`chord`, `noun`, `A segment joining two points on a circle that forms a side of an inscribed angle.`, `Dây cung / dây`],
+          [`central angle`, `noun phrase`, `An angle at the center O measuring twice any inscribed angle intercepting the same arc.`, `Góc ở tâm`],
+          [`measure of an arc`, `noun phrase`, `Twice the degree measure of an inscribed angle that intercepts it.`, `Số đo cung`],
+          [`semicircle`, `noun`, `A 180° arc; any inscribed angle intercepting a semicircle is a 90° right angle.`, `Nửa đường tròn`],
+          [`right angle`, `noun phrase`, `The 90° angle formed whenever an inscribed angle subtends a diameter.`, `Góc vuông`],
+          [`subtend`, `verb`, `To intercept or stand opposite an arc of a circle.`, `Chắn / nhận chắn (cung)`],
+          [`congruent arcs`, `noun phrase`, `Equal arcs intercepted by equal inscribed angles.`, `Các cung bằng nhau`],
+          [`intersect`, `verb`, `To cross inside or on a circle, such as two chords meeting at point X.`, `Cắt nhau / giao nhau`],
+          [`collinear`, `adjective`, `Lying on the same straight line, as in Case 1 of the inscribed angle proof.`, `Thẳng hàng`],
+          [`theorem`, `noun`, `The rule stating that an inscribed angle measures half of its intercepted arc.`, `Định lí`],
+          [`prove`, `verb`, `To verify the inscribed angle theorem across three cases of center location.`, `Chứng minh`],
+          [`inscribed triangle`, `noun phrase`, `A triangle whose three vertices all lie on the same circle.`, `Tam giác nội tiếp`]
+        ]
+      },
+      {
+        id: 28, category: `circles`, en: `Circumscribed and Inscribed Circles of a Triangle`, vi: `Bài 28: Đường tròn ngoại tiếp và đường tròn nội tiếp của một tam giác`,
+        items: [
+          [`circumscribed circle`, `noun phrase`, `The circle passing through all three vertices of a triangle.`, `Đường tròn ngoại tiếp (tam giác)`],
+          [`inscribed circle`, `noun phrase`, `The circle lying inside a triangle and tangent to all three of its sides.`, `Đường tròn nội tiếp (tam giác)`],
+          [`circumcenter`, `noun`, `The center O of the circumscribed circle, found where the three perpendicular bisectors meet.`, `Tâm đường tròn ngoại tiếp`],
+          [`incenter`, `noun`, `The center I of the inscribed circle, found where the three angle bisectors meet.`, `Tâm đường tròn nội tiếp`],
+          [`perpendicular bisector`, `noun phrase`, `A line perpendicular to a triangle side at its midpoint.`, `Đường trung trực`],
+          [`angle bisector`, `noun phrase`, `A ray dividing an interior triangle angle into two equal halves.`, `Đường phân giác / tia phân giác`],
+          [`equilateral triangle`, `noun phrase`, `A triangle where circumcenter, incenter, centroid, and orthocenter all coincide.`, `Tam giác đều`],
+          [`right-angled triangle`, `noun phrase`, `A triangle whose circumcenter is the exact midpoint of its hypotenuse.`, `Tam giác vuông`],
+          [`hypotenuse`, `noun`, `The longest side of a right triangle, serving as the diameter of its circumcircle.`, `Cạnh huyền`],
+          [`midpoint`, `noun`, `The center of the circumscribed circle of a right triangle, located halfway along the hypotenuse.`, `Trung điểm`],
+          [`centroid`, `noun`, `The intersection G of the three medians of a triangle.`, `Trọng tâm`],
+          [`orthocenter`, `noun`, `The intersection H of the three altitudes of a triangle.`, `Trực tâm`],
+          [`tangent`, `adjective`, `Touching each of the three sides of a triangle at exactly one point.`, `Tiếp xúc`],
+          [`equidistant`, `adjective`, `At equal distance from all three vertices (circumcenter) or all three sides (incenter).`, `Cách đều`],
+          [`escribed circle`, `noun phrase`, `A circle outside a triangle tangent to one side and the extensions of the other two.`, `Đường tròn bàng tiếp`]
+        ]
+      },
+      {
+        id: 29, category: `circles`, en: `Inscribed Quadrilaterals`, vi: `Bài 29: Tứ giác nội tiếp`,
+        items: [
+          [`inscribed quadrilateral`, `noun phrase`, `A four-sided polygon whose four vertices all lie on a single circle.`, `Tứ giác nội tiếp`],
+          [`circumscribed circle`, `noun phrase`, `The circle passing through all four corners of a cyclic quadrilateral.`, `Đường tròn ngoại tiếp (tứ giác)`],
+          [`convex quadrilateral`, `noun phrase`, `A four-sided polygon with all interior angles less than 180°.`, `Tứ giác lồi`],
+          [`opposite angles`, `noun phrase`, `Two non-adjacent angles of an inscribed quadrilateral whose measures sum to 180°.`, `Các góc đối / các góc đối diện`],
+          [`supplementary`, `adjective`, `Having measures that add up to 180°, a key property of opposite cyclic angles.`, `Bù nhau (có tổng số đo bằng 180°)`],
+          [`vertex`, `noun`, `One of the four corner points of a quadrilateral lying on the circle.`, `Đỉnh`],
+          [`diagonal`, `noun`, `A segment joining two opposite vertices of a quadrilateral.`, `Đường chéo`],
+          [`concurrent`, `adjective`, `Intersecting at one common point, such as the perpendicular bisectors of cyclic sides.`, `Đồng quy`],
+          [`perpendicular bisector`, `noun phrase`, `The line perpendicular to a quadrilateral side at its midpoint.`, `Đường trung trực`],
+          [`isosceles trapezoid`, `noun phrase`, `A trapezoid with equal base angles that can always be inscribed in a circle.`, `Hình thang cân`],
+          [`parallelogram`, `noun`, `A quadrilateral with parallel opposite sides; if inscribed in a circle, it must be a rectangle.`, `Hình bình hành`],
+          [`rectangle`, `noun`, `A four-right-angle quadrilateral always cyclic around its diagonal intersection.`, `Hình chữ nhật`],
+          [`square`, `noun`, `A regular quadrilateral that is always inscribed in a circle.`, `Hình vuông`],
+          [`intercepted arc`, `noun phrase`, `The two arcs intercepted by opposite cyclic angles, combining to 360°.`, `Cung bị chắn`],
+          [`theorem`, `noun`, `The rule stating that opposite angles of an inscribed quadrilateral sum to 180°.`, `Định lí`]
+        ]
+      },
+      {
+        id: 30, category: `circles`, en: `Regular Polygons and Rotation Transformations`, vi: `Bài 30: Đa giác đều và phép quay`,
+        items: [
+          [`polygon`, `noun`, `A closed flat geometric shape bounded by straight line segments.`, `Đa giác`],
+          [`regular polygon`, `noun phrase`, `A convex polygon with all sides equal in length and all interior angles equal.`, `Đa giác đều`],
+          [`convex polygon`, `noun phrase`, `A polygon whose interior angles are all strictly less than 180°.`, `Đa giác lồi`],
+          [`vertex`, `noun`, `A corner point where two sides of a polygon meet.`, `Đỉnh (của đa giác)`],
+          [`side`, `noun`, `One of the equal boundary segments of a regular polygon.`, `Cạnh (của đa giác)`],
+          [`interior angle`, `noun phrase`, `An angle inside a regular n-gon, measuring (n - 2) × 180° / n.`, `Góc trong (của đa giác)`],
+          [`regular pentagon`, `noun phrase`, `A 5-sided regular polygon with 72° central angles and 108° interior angles.`, `Ngũ giác đều`],
+          [`regular hexagon`, `noun phrase`, `A 6-sided regular polygon partitioned into six equilateral triangles.`, `Lục giác đều`],
+          [`regular octagon`, `noun phrase`, `An 8-sided regular polygon, familiar from standard STOP road signs.`, `Bát giác đều`],
+          [`circumscribed circle`, `noun phrase`, `The unique circle passing through all vertices of a regular polygon.`, `Đường tròn ngoại tiếp`],
+          [`center of a regular polygon`, `noun phrase`, `The shared center of the circumscribed and inscribed circles of a regular polygon.`, `Tâm của đa giác đều`],
+          [`rotation`, `noun`, `A geometric transformation turning a figure by an angle α around a fixed center O.`, `Phép quay`],
+          [`clockwise rotation`, `noun phrase`, `A rotation turning in the same direction as the hands of a clock.`, `Phép quay thuận chiều (kim đồng hồ)`],
+          [`counterclockwise rotation`, `noun phrase`, `A rotation turning in the opposite direction to clock hands.`, `Phép quay ngược chiều (kim đồng hồ)`],
+          [`angle of rotation`, `noun phrase`, `The degree measure α determining how far a figure turns around center O.`, `Góc quay`]
+        ]
+      },
+      {
+        id: 31, category: `solids`, en: `Cylinder, Cone, and Sphere`, vi: `Bài 31 & 32: Hình trụ, hình nón và hình cầu`,
+        items: [
+          [`cylinder`, `noun`, `A revolution solid generated by rotating a rectangle one full turn around one fixed side.`, `Hình trụ / hình trụ tròn xoay`],
+          [`cone`, `noun`, `A revolution solid generated by rotating a right triangle around one of its legs.`, `Hình nón / hình nón tròn xoay`],
+          [`sphere`, `noun`, `A round 3D solid generated by rotating a semicircle around its bounding diameter.`, `Hình cầu`],
+          [`spherical surface`, `noun phrase`, `The set of all points in space equidistant from a fixed center O.`, `Mặt cầu`],
+          [`radius of the base`, `noun phrase`, `The radius R of the circular base of a cylinder or cone.`, `Bán kính đáy`],
+          [`generating line`, `noun phrase`, `A segment on the curved surface of a cylinder or cone connecting base and top/vertex.`, `Đường sinh`],
+          [`lateral area`, `noun phrase`, `The curved side surface area: 2πRh for a cylinder and πRl for a cone.`, `Diện tích xung quanh`],
+          [`total surface area`, `noun phrase`, `The sum of the lateral area and the circular base area(s).`, `Diện tích toàn phần`],
+          [`volume`, `noun`, `3D capacity: V = πR^2h for a cylinder, V = (1/3)πR^2h for a cone, and V = (4/3)πR^3 for a sphere.`, `Thể tích`],
+          [`net`, `noun`, `A flat 2D pattern consisting of a rectangle and two circles that folds into a cylinder.`, `Hình khai triển`],
+          [`revolution solid`, `noun phrase`, `A 3D geometric figure formed by revolving a 2D shape around an axis.`, `Khối tròn xoay / vật thể tròn xoay`],
+          [`axis of rotation`, `noun phrase`, `The fixed line around which a 2D shape is rotated to sweep out a solid.`, `Trục quay`],
+          [`hemisphere`, `noun`, `Exactly half of a sphere bounded by a flat circular great circle.`, `Bán cầu / nửa hình cầu`],
+          [`great circle`, `noun phrase`, `The largest circle on a sphere, formed when a cutting plane passes through the center.`, `Đường tròn lớn`],
+          [`surface area`, `noun phrase`, `The outer area of a sphere, calculated by S = 4πR^2.`, `Diện tích mặt cầu`]
+        ]
+      }
+    ];
+
+    const LESSONS_DATA = RAW_LESSONS.map(l => ({
+      id: l.id,
+      category: l.category,
+      en: l.en,
+      vi: l.vi,
+      vocab: l.items.map(item => ({
+        word: item[0],
+        pos: item[1],
+        def: item[2],
+        vi: item[3]
+      }))
+    }));
+
+    const DIFFICULTY_SECONDS = {
+      easy: 50,
+      medium: 40,
+      hard: 30
+    };
+
+    const DIFFICULTY_MULTIPLIER = {
+      easy: 1,
+      medium: 1.5,
+      hard: 2
+    };
+
+    const APP_STATE = {
+      studentName: '',
+      studentClass: '',
+      difficulty: 'medium',
+      audioEnabled: true,
+      hearts: 3,
+      score: 0,
+      streak: 0,
+      bestStreak: 0,
+      timeBonusUnlocked: false,
+      completedLessonIds: [],
+      lessonScores: {},
+      currentLessonEarned: 0,
+      sessionStartTime: null,
+      totalAnswered: 0,
+      totalCorrect: 0,
+      missedWords: [],
+      activeFilter: 'all',
+      currentScreen: 'welcome',
+      activeLessonId: null,
+      lessonQuestions: [],
+      questionIndex: 0,
+      lessonCorrectCount: 0,
+      questionAnswered: false,
+      timerSecondsLeft: 40,
+      timerTotalSeconds: 40,
+      timerIntervalId: null,
+      hintRevealed: false,
+      fireworksActive: false
+    };
+
+    /* ================================================================
+       TEXT-TO-SPEECH (en-US) PRONUNCIATION HELPER
+       ================================================================ */
+    let currentSpokenTerm = '';
+    let currentSpokenDefinition = '';
+
+    function speakEnglishWord(text) {
+      if (!text || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'en-US';
+        utter.rate = 0.92;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const enUsVoice = voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en'));
+        if (enUsVoice) {
+          utter.voice = enUsVoice;
+        }
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech synthesis errors on restricted browsers
+      }
+    }
+
+    function speakCurrentWord() {
+      if (currentSpokenTerm) {
+        speakEnglishWord(currentSpokenTerm);
+      }
+    }
+
+    function speakCurrentDefinition() {
+      if (currentSpokenDefinition) {
+        speakEnglishWord(currentSpokenDefinition);
+      }
+    }
+
+    if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+      window.speechSynthesis.onvoiceschanged = () => {
+        window.speechSynthesis.getVoices();
+      };
+    }
+
+    /* ================================================================
+       MINI LOCAL LEADERBOARD (TOP SCORES + BEST RESULT SNAPSHOT)
+       ================================================================ */
+    const LEADERBOARD_STORAGE_KEY = 'math_en_grade9_top_scores_v1';
+
+    function loadLeaderboard() {
+      try {
+        const raw = localStorage.getItem(LEADERBOARD_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLeaderboard(list) {
+      try {
+        localStorage.setItem(LEADERBOARD_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {
+        // Ignore storage quota issues
+      }
+    }
+
+    function buildCurrentSessionSnapshot() {
+      const elapsedSec = APP_STATE.sessionStartTime
+        ? Math.round((Date.now() - APP_STATE.sessionStartTime) / 1000)
+        : (APP_STATE.totalAnswered * 15);
+      return {
+        studentName: APP_STATE.studentName || 'Student',
+        studentClass: APP_STATE.studentClass || 'Grade 9',
+        difficulty: APP_STATE.difficulty,
+        score: APP_STATE.score,
+        bestStreak: APP_STATE.bestStreak,
+        completedLessonIds: APP_STATE.completedLessonIds.slice(),
+        lessonScores: Object.assign({}, APP_STATE.lessonScores),
+        totalAnswered: APP_STATE.totalAnswered,
+        totalCorrect: APP_STATE.totalCorrect,
+        elapsedSec: elapsedSec,
+        recordedAt: new Date().toLocaleString('en-US', {
+          year: 'numeric',
+          month: 'short',
+          day: '2-digit',
+          hour: '2-digit',
+          minute: '2-digit',
+          second: '2-digit',
+          hour12: true
+        })
+      };
+    }
+
+    function recordStudentTopScore() {
+      const name = (APP_STATE.studentName || '').trim();
+      if (!name || APP_STATE.score <= 0) return;
+
+      const list = loadLeaderboard();
+      const nowStr = new Date().toLocaleDateString('vi-VN');
+      const existingIdx = list.findIndex(entry => entry.name.toLowerCase() === name.toLowerCase());
+      const currentSnapshot = buildCurrentSessionSnapshot();
+
+      if (existingIdx >= 0) {
+        const prev = list[existingIdx];
+        const isNewBestScore = APP_STATE.score > prev.score;
+        const isTieWithMoreLessons = APP_STATE.score === prev.score && APP_STATE.completedLessonIds.length >= (prev.lessons || 0);
+
+        if (isNewBestScore || isTieWithMoreLessons || !prev.bestSnapshot) {
+          list[existingIdx] = {
+            name: name,
+            studentClass: APP_STATE.studentClass || prev.studentClass || 'Grade 9',
+            score: Math.max(prev.score, APP_STATE.score),
+            lessons: APP_STATE.completedLessonIds.length,
+            bestStreak: Math.max(prev.bestStreak || 0, APP_STATE.bestStreak),
+            date: nowStr,
+            bestSnapshot: currentSnapshot
+          };
+        }
+      } else {
+        list.push({
+          name: name,
+          studentClass: APP_STATE.studentClass || 'Grade 9',
+          score: APP_STATE.score,
+          lessons: APP_STATE.completedLessonIds.length,
+          bestStreak: APP_STATE.bestStreak,
+          date: nowStr,
+          bestSnapshot: currentSnapshot
+        });
+      }
+
+      list.sort((a, b) => b.score - a.score || b.lessons - a.lessons || (b.bestStreak || 0) - (a.bestStreak || 0));
+      saveLeaderboard(list.slice(0, 10));
+      renderAllLeaderboards();
+    }
+
+    function getBestEntryByName(name) {
+      const target = (name || '').trim().toLowerCase();
+      if (!target) return null;
+      const list = loadLeaderboard();
+      return list.find(entry => (entry.name || '').trim().toLowerCase() === target) || null;
+    }
+
+    function renderLeaderboardInto(ulId) {
+      const ul = document.getElementById(ulId);
+      if (!ul) return;
+      const list = loadLeaderboard();
+      ul.innerHTML = '';
+
+      if (list.length === 0) {
+        const emptyLi = document.createElement('li');
+        emptyLi.className = 'leaderboard-row';
+        emptyLi.innerHTML = `<span class="leaderboard-meta">No scores recorded yet. Complete a lesson to enter the leaderboard!</span>`;
+        ul.appendChild(emptyLi);
+        return;
+      }
+
+      list.forEach((entry, idx) => {
+        const li = document.createElement('li');
+        li.className = `leaderboard-row${idx === 0 ? ' is-top1' : ''}`;
+        const crown = idx === 0 ? '👑 ' : '';
+        const classTag = entry.studentClass ? ` (${escapeHtml(entry.studentClass)})` : '';
+        li.innerHTML = `
+          <div>
+            <span class="leaderboard-rank">${idx + 1}</span>
+            <span>${crown}${escapeHtml(entry.name)}${classTag}</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span class="leaderboard-meta">${entry.lessons}/${LESSONS_DATA.length} lessons • Streak ${entry.bestStreak || 0}</span>
+            <span class="brand-badge tabular">${entry.score} pts</span>
+            <button type="button" class="btn btn-positive btn-sm-pill" onclick="openBestResultFromLeaderboard(${idx})">PRINT BEST RESULT</button>
+          </div>
+        `;
+        ul.appendChild(li);
+      });
+    }
+
+    function renderAllLeaderboards() {
+      renderLeaderboardInto('welcome-leaderboard-list');
+      renderLeaderboardInto('gameover-leaderboard-list');
+      renderLeaderboardInto('modal-leaderboard-list');
+    }
+
+    function openLeaderboardModal() {
+      renderAllLeaderboards();
+      const modal = document.getElementById('lb-modal');
+      if (modal) modal.classList.add('is-open');
+    }
+
+    function closeLeaderboardModal() {
+      const modal = document.getElementById('lb-modal');
+      if (modal) modal.classList.remove('is-open');
+    }
+
+    function handleClearLeaderboard(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        const orig = btn.textContent;
+        btn.dataset.orig = orig;
+        btn.textContent = 'Click again to clear';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = btn.dataset.orig || 'Clear Top Scores';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = btn.dataset.orig || 'Clear Top Scores';
+      }
+      saveLeaderboard([]);
+      renderAllLeaderboards();
+    }
+
+    /* ================================================================
+       ENGLISH RESULT CERTIFICATE IMAGE GENERATOR (PNG EXPORT)
+       ================================================================ */
+    let lastGeneratedResultDataUrl = '';
+    let lastGeneratedFileName = 'Math_Grade9_Result.png';
+
+    function formatDurationEnglish(totalSeconds) {
+      const secs = Math.max(0, Math.floor(totalSeconds || 0));
+      const hrs = Math.floor(secs / 3600);
+      const mins = Math.floor((secs % 3600) / 60);
+      const remSecs = secs % 60;
+      if (hrs > 0) {
+        return `${hrs}h ${String(mins).padStart(2, '0')}m ${String(remSecs).padStart(2, '0')}s`;
+      }
+      return `${mins}m ${String(remSecs).padStart(2, '0')}s`;
+    }
+
+    function getDifficultyEnglishLabel(diff) {
+      if (diff === 'easy') return 'Easy Mode (50s • ×1.0)';
+      if (diff === 'hard') return 'Challenge Mode (30s Audio • ×2.0)';
+      return 'Medium Mode (40s • ×1.5)';
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      const radius = Math.min(r, w / 2, h / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + radius, y);
+      ctx.arcTo(x + w, y, x + w, y + h, radius);
+      ctx.arcTo(x + w, y + h, x, y + h, radius);
+      ctx.arcTo(x, y + h, x, y, radius);
+      ctx.arcTo(x, y, x + w, y, radius);
+      ctx.closePath();
+    }
+
+    function truncateCanvasText(ctx, text, maxWidth) {
+      if (ctx.measureText(text).width <= maxWidth) return text;
+      let trimmed = text;
+      while (trimmed.length > 3 && ctx.measureText(trimmed + '...').width > maxWidth) {
+        trimmed = trimmed.slice(0, -1);
+      }
+      return trimmed + '...';
+    }
+
+    function buildResultReportDataUrl(snapshotOverride, isBestRecord) {
+      const data = snapshotOverride || buildCurrentSessionSnapshot();
+      const completedIds = (data.completedLessonIds || []).slice().sort((a, b) => a - b);
+      const rowsCount = Math.max(1, completedIds.length);
+      const scale = 2;
+      const width = 940;
+      const headerHeight = 470;
+      const rowHeight = 42;
+      const tableHeaderHeight = 46;
+      const footerHeight = 120;
+      const height = headerHeight + tableHeaderHeight + (rowsCount * rowHeight) + footerHeight;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Warm cream background
+      ctx.fillStyle = '#fffbeb';
+      ctx.fillRect(0, 0, width, height);
+
+      // Outer certificate border
+      ctx.strokeStyle = '#dc2626';
+      ctx.lineWidth = 5;
+      drawRoundedRect(ctx, 18, 18, width - 36, height - 36, 24);
+      ctx.stroke();
+
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, 28, 28, width - 56, height - 56, 18);
+      ctx.stroke();
+
+      // Top Header Banner
+      ctx.fillStyle = '#dc2626';
+      drawRoundedRect(ctx, 44, 44, width - 88, 118, 18);
+      ctx.fill();
+
+      ctx.fillStyle = '#fef3c7';
+      ctx.font = '700 13px "DM Sans", sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('MATH CLASS IN ENGLISH  •  GRADE 9 BILINGUAL MATHEMATICS CURRICULUM', width / 2, 76);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 30px "DM Sans", sans-serif';
+      const titleText = isBestRecord
+        ? 'BEST SCORE ACHIEVEMENT RESULT REPORT'
+        : 'GRADE 9 MATH VOCABULARY RESULT REPORT';
+      ctx.fillText(titleText, width / 2, 114);
+
+      ctx.fillStyle = '#fde68a';
+      ctx.font = '600 14px "DM Sans", sans-serif';
+      const subBannerText = isBestRecord && data.recordedAt
+        ? `PERSONAL BEST RECORD ACHIEVED ON ${data.recordedAt.toUpperCase()}`
+        : 'OFFICIAL STUDENT ACHIEVEMENT & PROGRESS SUMMARY';
+      ctx.fillText(subBannerText, width / 2, 142);
+
+      // Student & Session Metadata Card
+      ctx.fillStyle = '#ffffff';
+      drawRoundedRect(ctx, 44, 180, width - 88, 152, 16);
+      ctx.fill();
+      ctx.strokeStyle = '#fcd34d';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      const studentName = (data.studentName || 'Student').toUpperCase();
+      const studentClass = (data.studentClass || 'Grade 9').toUpperCase();
+      const modeText = getDifficultyEnglishLabel(data.difficulty);
+      const completionTimeText = formatDurationEnglish(data.elapsedSec);
+      const now = new Date();
+      const printedAtText = now.toLocaleString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: true
+      });
+
+      const leftColX = 68;
+      const rightColX = 490;
+      ctx.textAlign = 'left';
+
+      const drawMetaField = (x, y, label, value, valueColor) => {
+        ctx.fillStyle = '#78350f';
+        ctx.font = '700 11px "DM Sans", sans-serif';
+        ctx.fillText(label.toUpperCase(), x, y);
+        ctx.fillStyle = valueColor || '#451a03';
+        ctx.font = '800 16px "DM Sans", sans-serif';
+        ctx.fillText(truncateCanvasText(ctx, value, 385), x, y + 21);
+      };
+
+      drawMetaField(leftColX, 208, 'Student Name', studentName, '#dc2626');
+      drawMetaField(leftColX, 256, 'Class', studentClass, '#451a03');
+      drawMetaField(leftColX, 304, 'Teacher', 'NGUYEN TUAN ANH (0824049191)', '#b45309');
+
+      drawMetaField(rightColX, 208, 'Game Mode', modeText, '#451a03');
+      drawMetaField(rightColX, 256, 'Completion Time', completionTimeText, '#15803d');
+      drawMetaField(rightColX, 304, 'Printed At', printedAtText, '#451a03');
+
+      // 4 Summary KPI Tiles
+      const totalAns = data.totalAnswered || 0;
+      const totalCorr = data.totalCorrect || 0;
+      const acc = totalAns > 0 ? Math.round((totalCorr / totalAns) * 100) : 0;
+      const grade = acc >= 90 ? 'A+' : acc >= 80 ? 'A' : acc >= 70 ? 'B' : acc >= 60 ? 'C' : 'IN PROGRESS';
+
+      const kpis = [
+        { label: isBestRecord ? 'BEST TOTAL SCORE' : 'TOTAL SCORE', value: `${data.score || 0} PTS`, color: '#dc2626', bg: '#fef2f2' },
+        { label: 'LESSONS COMPLETED', value: `${completedIds.length} / ${LESSONS_DATA.length}`, color: '#d97706', bg: '#fef3c7' },
+        { label: 'ACCURACY', value: `${acc}% (${totalCorr}/${totalAns})`, color: '#15803d', bg: '#dcfce7' },
+        { label: 'BEST STREAK & GRADE', value: `${data.bestStreak || 0}  •  ${grade}`, color: '#451a03', bg: '#fde68a' }
+      ];
+
+      const tileGap = 14;
+      const tileW = (width - 88 - tileGap * 3) / 4;
+      kpis.forEach((kpi, i) => {
+        const tx = 44 + i * (tileW + tileGap);
+        const ty = 348;
+        ctx.fillStyle = kpi.bg;
+        drawRoundedRect(ctx, tx, ty, tileW, 84, 14);
+        ctx.fill();
+        ctx.strokeStyle = '#fcd34d';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+
+        ctx.fillStyle = '#78350f';
+        ctx.font = '700 11px "DM Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(kpi.label, tx + tileW / 2, ty + 28);
+
+        ctx.fillStyle = kpi.color;
+        ctx.font = '900 20px "DM Sans", sans-serif';
+        ctx.fillText(kpi.value, tx + tileW / 2, ty + 60);
+      });
+
+      // Completed Lessons Progress Table
+      const tableTop = headerHeight - 18;
+      ctx.fillStyle = '#451a03';
+      ctx.font = '800 15px "DM Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('COMPLETED LESSONS PROGRESS & INDIVIDUAL SCORES', 48, tableTop - 8);
+
+      // Table Header Bar
+      ctx.fillStyle = '#d97706';
+      drawRoundedRect(ctx, 44, tableTop, width - 88, tableHeaderHeight, 12);
+      ctx.fill();
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '800 13px "DM Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('NO.', 64, tableTop + 28);
+      ctx.fillText('LESSON TITLE (ENGLISH)', 130, tableTop + 28);
+      ctx.textAlign = 'right';
+      ctx.fillText('LESSON SCORE', width - 190, tableTop + 28);
+      ctx.fillText('STATUS', width - 64, tableTop + 28);
+
+      // Table Rows
+      if (completedIds.length === 0) {
+        const ry = tableTop + tableHeaderHeight;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(44, ry, width - 88, rowHeight);
+        ctx.fillStyle = '#78350f';
+        ctx.font = '600 14px "DM Sans", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('No lessons completed yet. Complete at least one lesson to list lesson scores here.', width / 2, ry + 26);
+      } else {
+        completedIds.forEach((lessonId, idx) => {
+          const ry = tableTop + tableHeaderHeight + idx * rowHeight;
+          const lessonObj = LESSONS_DATA.find(l => l.id === lessonId);
+          const lessonTitle = lessonObj ? `Lesson ${lessonObj.id}: ${lessonObj.en}` : `Lesson ${lessonId}`;
+          const lScore = data.lessonScores && typeof data.lessonScores[lessonId] === 'number'
+            ? `${data.lessonScores[lessonId]} pts`
+            : 'Completed';
+
+          ctx.fillStyle = idx % 2 === 0 ? '#ffffff' : '#fef9e7';
+          ctx.fillRect(44, ry, width - 88, rowHeight);
+
+          ctx.strokeStyle = '#fde68a';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(44, ry + rowHeight);
+          ctx.lineTo(width - 44, ry + rowHeight);
+          ctx.stroke();
+
+          ctx.fillStyle = '#451a03';
+          ctx.font = '700 14px "DM Sans", sans-serif';
+          ctx.textAlign = 'left';
+          ctx.fillText(`#${idx + 1}`, 64, ry + 26);
+          ctx.fillText(truncateCanvasText(ctx, lessonTitle, 520), 130, ry + 26);
+
+          ctx.fillStyle = '#dc2626';
+          ctx.font = '800 14px "DM Sans", sans-serif';
+          ctx.textAlign = 'right';
+          ctx.fillText(lScore, width - 190, ry + 26);
+
+          ctx.fillStyle = '#15803d';
+          ctx.font = '800 13px "DM Sans", sans-serif';
+          ctx.fillText('PASSED ✓', width - 64, ry + 26);
+        });
+      }
+
+      // Footer Signature & Verification
+      const footerY = tableTop + tableHeaderHeight + rowsCount * rowHeight + 36;
+      ctx.fillStyle = '#78350f';
+      ctx.font = '600 13px "DM Sans", sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText('Generated automatically by MATH CLASS IN ENGLISH (Grade 9)', 48, footerY);
+      ctx.fillText('Instructor: NGUYEN TUAN ANH  •  Phone: 0824049191', 48, footerY + 22);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#dc2626';
+      ctx.font = '800 14px "DM Sans", sans-serif';
+      ctx.fillText(isBestRecord ? 'VERIFIED PERSONAL BEST RECORD' : 'VERIFIED LEARNING RECORD', width - 48, footerY + 12);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    function showResultPreviewModal(snapshot, isBestRecord) {
+      lastGeneratedResultDataUrl = buildResultReportDataUrl(snapshot, isBestRecord);
+      const targetName = (snapshot && snapshot.studentName) ? snapshot.studentName : (APP_STATE.studentName || 'Student');
+      const safeName = targetName.trim().replace(/[^a-zA-Z0-9_-]+/g, '_');
+      lastGeneratedFileName = isBestRecord
+        ? `Math_Grade9_BEST_Result_${safeName}.png`
+        : `Math_Grade9_Result_${safeName}.png`;
+
+      const titleEl = document.getElementById('result-modal-title');
+      const subEl = document.getElementById('result-modal-subtitle');
+      if (titleEl) {
+        titleEl.textContent = isBestRecord
+          ? `Best Score Result Card — ${targetName}`
+          : `Current Session Result Card — ${targetName}`;
+      }
+      if (subEl) {
+        subEl.textContent = isBestRecord
+          ? 'Personal Best Record Certificate (English)'
+          : 'Official Summary Certificate (English)';
+      }
+
+      const previewImg = document.getElementById('result-report-preview');
+      if (previewImg) {
+        previewImg.src = lastGeneratedResultDataUrl;
+      }
+      const modal = document.getElementById('result-report-modal');
+      if (modal) {
+        modal.classList.add('is-open');
+      }
+    }
+
+    function openResultReportModal() {
+      showResultPreviewModal(null, false);
+    }
+
+    function openBestResultFromLeaderboard(index) {
+      const list = loadLeaderboard();
+      const entry = list[index];
+      if (!entry) return;
+      closeLeaderboardModal();
+      const fallbackSnapshot = {
+        studentName: entry.name,
+        studentClass: entry.studentClass || 'Grade 9',
+        difficulty: APP_STATE.difficulty,
+        score: entry.score,
+        bestStreak: entry.bestStreak || 0,
+        completedLessonIds: [],
+        lessonScores: {},
+        totalAnswered: (entry.lessons || 0) * 5,
+        totalCorrect: (entry.lessons || 0) * 5,
+        elapsedSec: (entry.lessons || 0) * 60,
+        recordedAt: entry.date || ''
+      };
+      showResultPreviewModal(entry.bestSnapshot || fallbackSnapshot, true);
+    }
+
+    function openBestResultForCurrentStudent() {
+      const entry = getBestEntryByName(APP_STATE.studentName);
+      if (entry && entry.bestSnapshot) {
+        if (APP_STATE.score >= entry.bestSnapshot.score) {
+          showResultPreviewModal(buildCurrentSessionSnapshot(), true);
+        } else {
+          showResultPreviewModal(entry.bestSnapshot, true);
+        }
+        return;
+      }
+      showResultPreviewModal(buildCurrentSessionSnapshot(), true);
+    }
+
+    function closeResultReportModal() {
+      const modal = document.getElementById('result-report-modal');
+      if (modal) {
+        modal.classList.remove('is-open');
+      }
+    }
+
+    function downloadResultReportImage() {
+      if (!lastGeneratedResultDataUrl) {
+        lastGeneratedResultDataUrl = buildResultReportDataUrl(null, false);
+      }
+      const link = document.createElement('a');
+      link.href = lastGeneratedResultDataUrl;
+      link.download = lastGeneratedFileName;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* ================================================================
+       WEB AUDIO API SYNTHESIZER (SFX + PROCEDURAL BGM)
+       ================================================================ */
+    let audioCtx = null;
+    let bgmIntervalId = null;
+    let bgmStep = 0;
+
+    function ensureAudioContext() {
+      if (!APP_STATE.audioEnabled) return null;
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) {
+        audioCtx = new Ctx();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type, volume, delay) {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      const now = ctx.currentTime + (delay || 0);
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.setValueAtTime(freq, now);
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.12, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + duration + 0.03);
+    }
+
+    function playCorrectSfx() {
+      playTone(523.25, 0.14, 'triangle', 0.14, 0);
+      playTone(659.25, 0.14, 'triangle', 0.14, 0.08);
+      playTone(783.99, 0.24, 'sine', 0.16, 0.16);
+    }
+
+    function playWrongSfx() {
+      playTone(220, 0.18, 'sawtooth', 0.09, 0);
+      playTone(174.61, 0.26, 'sawtooth', 0.09, 0.14);
+    }
+
+    function playFanfareSfx() {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((f, idx) => {
+        playTone(f, 0.28, 'triangle', 0.15, idx * 0.11);
+      });
+    }
+
+    function startBgmLoop() {
+      if (!APP_STATE.audioEnabled || bgmIntervalId) return;
+      const melody = [392.00, 440.00, 493.88, 587.33, 523.25, 493.88, 440.00, 392.00,
+                      329.63, 392.00, 440.00, 523.25, 493.88, 440.00, 392.00, 329.63];
+      bgmIntervalId = setInterval(() => {
+        if (!APP_STATE.audioEnabled) return;
+        const ctx = ensureAudioContext();
+        if (!ctx || ctx.state !== 'running') return;
+        const freq = melody[bgmStep % melody.length];
+        bgmStep += 1;
+        playTone(freq, 0.42, 'sine', 0.025, 0);
+      }, 650);
+    }
+
+    function stopBgmLoop() {
+      if (bgmIntervalId) {
+        clearInterval(bgmIntervalId);
+        bgmIntervalId = null;
+      }
+    }
+
+    function updateAudioToggleUI() {
+      const btn = document.getElementById('btn-audio-toggle');
+      const label = document.getElementById('audio-toggle-label');
+      if (!btn || !label) return;
+      if (APP_STATE.audioEnabled) {
+        btn.classList.add('is-on');
+        btn.setAttribute('aria-pressed', 'true');
+        label.textContent = 'SFX & BGM: ON';
+      } else {
+        btn.classList.remove('is-on');
+        btn.setAttribute('aria-pressed', 'false');
+        label.textContent = 'SFX & BGM: OFF';
+      }
+    }
+
+    function toggleAudio() {
+      APP_STATE.audioEnabled = !APP_STATE.audioEnabled;
+      if (APP_STATE.audioEnabled) {
+        ensureAudioContext();
+        startBgmLoop();
+        playTone(587.33, 0.12, 'sine', 0.1, 0);
+      } else {
+        stopBgmLoop();
+      }
+      updateAudioToggleUI();
+      saveAppState();
+    }
+
+    /* ================================================================
+       FIREWORKS CELEBRATION EFFECT (ALL LESSONS COMPLETED)
+       ================================================================ */
+    let fireworksAnimId = null;
+    let fireworksParticles = [];
+    let fireworksTick = 0;
+
+    function launchFireworkBurst(w, h) {
+      const palette = ['#dc2626', '#d97706', '#f59e0b', '#b91c1c', '#15803d', '#fbbf24'];
+      const cx = w * (0.15 + Math.random() * 0.7);
+      const cy = h * (0.12 + Math.random() * 0.42);
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 34;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.15);
+        const speed = 2.2 + Math.random() * 4.4;
+        fireworksParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          alpha: 1,
+          decay: 0.014 + Math.random() * 0.012,
+          radius: 2.5 + Math.random() * 2.5,
+          color: color
+        });
+      }
+    }
+
+    function startFireworks() {
+      const canvas = document.getElementById('fireworks-canvas');
+      if (!canvas) return;
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return;
+      }
+      stopFireworks();
+      canvas.classList.add('is-active');
+      canvas.width = window.innerWidth || 1000;
+      canvas.height = window.innerHeight || 700;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      APP_STATE.fireworksActive = true;
+      fireworksParticles = [];
+      fireworksTick = 0;
+      launchFireworkBurst(canvas.width, canvas.height);
+      launchFireworkBurst(canvas.width, canvas.height);
+
+      function renderLoop() {
+        if (!APP_STATE.fireworksActive) return;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        fireworksTick += 1;
+        if (fireworksTick % 32 === 0 && fireworksTick < 420) {
+          launchFireworkBurst(canvas.width, canvas.height);
+        }
+        for (let i = fireworksParticles.length - 1; i >= 0; i--) {
+          const p = fireworksParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.06;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            fireworksParticles.splice(i, 1);
+            continue;
+          }
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        if (fireworksParticles.length > 0 || fireworksTick < 420) {
+          fireworksAnimId = requestAnimationFrame(renderLoop);
+        } else {
+          stopFireworks();
+        }
+      }
+      fireworksAnimId = requestAnimationFrame(renderLoop);
+    }
+
+    function stopFireworks() {
+      APP_STATE.fireworksActive = false;
+      if (fireworksAnimId) {
+        cancelAnimationFrame(fireworksAnimId);
+        fireworksAnimId = null;
+      }
+      fireworksParticles = [];
+      const canvas = document.getElementById('fireworks-canvas');
+      if (canvas) {
+        const ctx = canvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
+        canvas.classList.remove('is-active');
+      }
+    }
+
+    /* ================================================================
+       STATE PERSISTENCE VIA NOTEBOOK APP API
+       ================================================================ */
+    async function saveAppState() {
+      if (!window.notebookAppApi || typeof window.notebookAppApi.setAppState !== 'function') return;
+      try {
+        await window.notebookAppApi.setAppState({
+          studentName: APP_STATE.studentName,
+          studentClass: APP_STATE.studentClass,
+          difficulty: APP_STATE.difficulty,
+          audioEnabled: APP_STATE.audioEnabled,
+          hearts: APP_STATE.hearts,
+          score: APP_STATE.score,
+          streak: APP_STATE.streak,
+          bestStreak: APP_STATE.bestStreak,
+          timeBonusUnlocked: APP_STATE.timeBonusUnlocked,
+          completedLessonIds: APP_STATE.completedLessonIds,
+          lessonScores: APP_STATE.lessonScores,
+          sessionStartTime: APP_STATE.sessionStartTime,
+          totalAnswered: APP_STATE.totalAnswered,
+          totalCorrect: APP_STATE.totalCorrect,
+          missedWords: APP_STATE.missedWords,
+          activeFilter: APP_STATE.activeFilter
+        });
+      } catch (e) {
+        // Ignore transient save errors
+      }
+    }
+
+    function restoreStateData(saved) {
+      if (!saved || typeof saved !== 'object') return;
+      if (typeof saved.studentName === 'string') APP_STATE.studentName = saved.studentName;
+      if (typeof saved.studentClass === 'string') APP_STATE.studentClass = saved.studentClass;
+      if (saved.difficulty && DIFFICULTY_SECONDS[saved.difficulty]) APP_STATE.difficulty = saved.difficulty;
+      if (typeof saved.audioEnabled === 'boolean') APP_STATE.audioEnabled = saved.audioEnabled;
+      if (typeof saved.hearts === 'number') APP_STATE.hearts = saved.hearts;
+      if (typeof saved.score === 'number') APP_STATE.score = saved.score;
+      if (typeof saved.streak === 'number') APP_STATE.streak = saved.streak;
+      if (typeof saved.bestStreak === 'number') APP_STATE.bestStreak = saved.bestStreak;
+      if (typeof saved.timeBonusUnlocked === 'boolean') APP_STATE.timeBonusUnlocked = saved.timeBonusUnlocked;
+      if (Array.isArray(saved.completedLessonIds)) APP_STATE.completedLessonIds = saved.completedLessonIds;
+      if (saved.lessonScores && typeof saved.lessonScores === 'object') APP_STATE.lessonScores = saved.lessonScores;
+      if (typeof saved.sessionStartTime === 'number') APP_STATE.sessionStartTime = saved.sessionStartTime;
+      if (typeof saved.totalAnswered === 'number') APP_STATE.totalAnswered = saved.totalAnswered;
+      if (typeof saved.totalCorrect === 'number') APP_STATE.totalCorrect = saved.totalCorrect;
+      if (Array.isArray(saved.missedWords)) APP_STATE.missedWords = saved.missedWords;
+      if (typeof saved.activeFilter === 'string') APP_STATE.activeFilter = saved.activeFilter;
+    }
+
+    /* ================================================================
+       UTILITIES & UI RENDERERS
+       ================================================================ */
+    function shuffleArray(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = tmp;
+      }
+      return copy;
+    }
+
+    function getHeartSvg(filled) {
+      if (filled) {
+        return `<svg class="heart-svg" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+      }
+      return `<svg class="heart-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>`;
+    }
+
+    function renderHeaderStatus() {
+      const studentEl = document.getElementById('hdr-student');
+      const heartsEl = document.getElementById('hdr-hearts');
+      const scoreEl = document.getElementById('hdr-score');
+      const streakEl = document.getElementById('hdr-streak');
+
+      if (studentEl) {
+        if (APP_STATE.studentName) {
+          studentEl.textContent = APP_STATE.studentClass
+            ? `${APP_STATE.studentName} (${APP_STATE.studentClass})`
+            : APP_STATE.studentName;
+        } else {
+          studentEl.textContent = 'Not signed in';
+        }
+      }
+      if (heartsEl) {
+        const displayMax = Math.max(3, APP_STATE.hearts);
+        let html = '<span class="hearts-row">';
+        for (let i = 0; i < displayMax; i++) {
+          html += getHeartSvg(i < APP_STATE.hearts);
+        }
+        html += '</span>';
+        html += `<span class="tabular" style="margin-left: 4px;">${APP_STATE.hearts}</span>`;
+        heartsEl.innerHTML = html;
+      }
+      if (scoreEl) {
+        scoreEl.textContent = `${APP_STATE.score} pts`;
+      }
+      if (streakEl) {
+        const bonusTag = APP_STATE.timeBonusUnlocked ? `<span class="bonus-chip">+20s</span>` : '';
+        streakEl.innerHTML = `<span class="tabular">${APP_STATE.streak}</span>${bonusTag}`;
+      }
+    }
+
+    function showScreen(screenName) {
+      APP_STATE.currentScreen = screenName;
+      const ids = ['welcome', 'lessons', 'question', 'gameover'];
+      ids.forEach(name => {
+        const el = document.getElementById(`screen-${name}`);
+        if (el) {
+          el.classList.toggle('is-active', name === screenName);
+        }
+      });
+      if (screenName !== 'gameover') {
+        stopFireworks();
+      }
+    }
+
+    function setDifficulty(level) {
+      if (!DIFFICULTY_SECONDS[level]) return;
+      APP_STATE.difficulty = level;
+      document.querySelectorAll('.diff-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.diff === level);
+      });
+      saveAppState();
+    }
+
+    function setLessonFilter(filter) {
+      APP_STATE.activeFilter = filter;
+      document.querySelectorAll('.chip-btn').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.filter === filter);
+      });
+      renderLessonGrid();
+      saveAppState();
+    }
+
+    function renderLessonGrid() {
+      const grid = document.getElementById('lesson-grid');
+      const badge = document.getElementById('lessons-completed-badge');
+      if (badge) {
+        badge.textContent = `${APP_STATE.completedLessonIds.length} / ${LESSONS_DATA.length} Completed`;
+      }
+      if (!grid) return;
+
+      const filtered = LESSONS_DATA.filter(l => {
+        if (APP_STATE.activeFilter === 'all') return true;
+        return l.category === APP_STATE.activeFilter;
+      });
+
+      grid.innerHTML = '';
+      filtered.forEach(lesson => {
+        const isDone = APP_STATE.completedLessonIds.includes(lesson.id);
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `lesson-card${isDone ? ' is-completed' : ''}`;
+        card.disabled = isDone;
+        card.setAttribute('aria-label', `Lesson ${lesson.id}: ${lesson.en} ${isDone ? 'Completed' : 'Ready'}`);
+        card.onclick = () => startLesson(lesson.id);
+
+        const doneScoreText = (isDone && APP_STATE.lessonScores && typeof APP_STATE.lessonScores[lesson.id] === 'number')
+          ? `Completed (${APP_STATE.lessonScores[lesson.id]} pts)`
+          : 'Completed ✓';
+
+        card.innerHTML = `
+          <div class="lesson-card-header">
+            <div class="lesson-card-top">
+              <span class="lesson-num-badge">LESSON ${lesson.id}</span>
+              <span class="status-badge ${isDone ? 'is-done' : 'is-ready'}">${isDone ? doneScoreText : 'Play'}</span>
+            </div>
+            <h3 class="lesson-en-title"><strong>${lesson.en}</strong></h3>
+          </div>
+          <p class="lesson-vi-title">${lesson.vi}</p>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    /* ================================================================
+       NAVIGATION LOCK HELPER (LOCK EXIT WHILE COUNTDOWN IS RUNNING)
+       ================================================================ */
+    function setNavigationLock(locked) {
+      const exitBtn = document.getElementById('btn-exit-lesson');
+      const exitLabel = document.getElementById('exit-btn-label');
+      if (!exitBtn) return;
+      exitBtn.disabled = locked;
+      if (exitLabel) {
+        exitLabel.textContent = locked ? 'Locked (Timer Running)' : 'Lessons';
+      }
+    }
+
+    /* ================================================================
+       SCREEN 1 -> 2 -> 3 -> 4 FLOW HANDLERS
+       ================================================================ */
+    function handleStartGame(event) {
+      if (event) event.preventDefault();
+      const input = document.getElementById('student-name-input');
+      const classInput = document.getElementById('student-class-input');
+      const err = document.getElementById('name-error');
+      const nameVal = input ? input.value.trim() : '';
+      const classVal = classInput ? classInput.value.trim() : '';
+
+      if (!nameVal) {
+        if (err) err.classList.add('is-visible');
+        if (input) input.focus();
+        return;
+      }
+      if (err) err.classList.remove('is-visible');
+
+      APP_STATE.studentName = nameVal;
+      APP_STATE.studentClass = classVal || '9A1';
+      if (!APP_STATE.sessionStartTime) {
+        APP_STATE.sessionStartTime = Date.now();
+      }
+      ensureAudioContext();
+      if (APP_STATE.audioEnabled) {
+        startBgmLoop();
+      }
+      renderHeaderStatus();
+      renderLessonGrid();
+      showScreen('lessons');
+      saveAppState();
+    }
+
+    function handleBackToWelcome() {
+      const input = document.getElementById('student-name-input');
+      const classInput = document.getElementById('student-class-input');
+      if (input && APP_STATE.studentName) {
+        input.value = APP_STATE.studentName;
+      }
+      if (classInput && APP_STATE.studentClass) {
+        classInput.value = APP_STATE.studentClass;
+      }
+      showScreen('welcome');
+    }
+
+    function handleResetProgress(btn) {
+      if (btn && btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.textContent = 'Click again to reset';
+        setTimeout(() => {
+          if (btn.dataset.armed === 'true') {
+            btn.dataset.armed = 'false';
+            btn.textContent = 'Reset Game';
+          }
+        }, 3500);
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = 'false';
+        btn.textContent = 'Reset Game';
+      }
+      resetFullSession(true);
+    }
+
+    function resetFullSession(keepName) {
+      stopQuestionTimer();
+      stopFireworks();
+      if (!keepName) {
+        APP_STATE.studentName = '';
+        APP_STATE.studentClass = '';
+      }
+      APP_STATE.hearts = 3;
+      APP_STATE.score = 0;
+      APP_STATE.streak = 0;
+      APP_STATE.bestStreak = 0;
+      APP_STATE.timeBonusUnlocked = false;
+      APP_STATE.completedLessonIds = [];
+      APP_STATE.lessonScores = {};
+      APP_STATE.currentLessonEarned = 0;
+      APP_STATE.sessionStartTime = Date.now();
+      APP_STATE.totalAnswered = 0;
+      APP_STATE.totalCorrect = 0;
+      APP_STATE.missedWords = [];
+      renderHeaderStatus();
+      renderLessonGrid();
+      if (keepName && APP_STATE.studentName) {
+        showScreen('lessons');
+      } else {
+        showScreen('welcome');
+      }
+      saveAppState();
+    }
+
+    function startLesson(lessonId) {
+      if (APP_STATE.hearts <= 0) {
+        openGameOverScreen('out-of-hearts');
+        return;
+      }
+      if (APP_STATE.completedLessonIds.includes(lessonId)) return;
+
+      const lesson = LESSONS_DATA.find(l => l.id === lessonId);
+      if (!lesson) return;
+
+      if (!APP_STATE.sessionStartTime) {
+        APP_STATE.sessionStartTime = Date.now();
+      }
+      APP_STATE.activeLessonId = lessonId;
+      APP_STATE.lessonQuestions = shuffleArray(lesson.vocab).slice(0, 5);
+      APP_STATE.questionIndex = 0;
+      APP_STATE.lessonCorrectCount = 0;
+      APP_STATE.currentLessonEarned = 0;
+
+      const titleEl = document.getElementById('active-lesson-title');
+      if (titleEl) titleEl.textContent = `Lesson ${lesson.id}: ${lesson.en} (${lesson.vi})`;
+
+      showScreen('question');
+      renderCurrentQuestion();
+    }
+
+    function renderWordBlanks(word, revealed) {
+      const container = document.getElementById('word-blanks');
+      const countChip = document.getElementById('letter-count-chip');
+      if (!container) return;
+
+      const cleanLetters = word.replace(/[^a-zA-Z0-9]/g, '');
+      if (countChip) {
+        countChip.textContent = `${cleanLetters.length} letters`;
+      }
+
+      container.innerHTML = '';
+      if (!revealed) {
+        const group = document.createElement('span');
+        group.className = 'word-group';
+        for (let i = 0; i < cleanLetters.length; i++) {
+          const slot = document.createElement('span');
+          slot.className = 'letter-slot';
+          slot.textContent = '';
+          group.appendChild(slot);
+        }
+        container.appendChild(group);
+        return;
+      }
+
+      const words = word.split(' ');
+      words.forEach(part => {
+        const group = document.createElement('span');
+        group.className = 'word-group';
+        for (let i = 0; i < part.length; i++) {
+          const ch = part[i];
+          const slot = document.createElement('span');
+          const isPunct = /[^a-zA-Z0-9]/.test(ch);
+          slot.className = `letter-slot${isPunct ? ' is-punct' : ' is-revealed'}`;
+          slot.textContent = isPunct ? ch : ch.toUpperCase();
+          group.appendChild(slot);
+        }
+        container.appendChild(group);
+      });
+    }
+
+    function getCleanLetterCount(word) {
+      return String(word).replace(/[^a-zA-Z0-9]/g, '').length;
+    }
+
+    function buildQuestionOptions(lesson, currentTerm) {
+      const targetLen = getCleanLetterCount(currentTerm.word);
+      const targetPos = currentTerm.pos;
+      const seenWords = new Set([currentTerm.word.toLowerCase()]);
+      const chosen = [];
+
+      function pickFromPool(pool) {
+        for (const item of shuffleArray(pool)) {
+          if (chosen.length >= 3) break;
+          const key = item.word.toLowerCase();
+          if (!seenWords.has(key)) {
+            seenWords.add(key);
+            chosen.push(item);
+          }
+        }
+      }
+
+      const allVocab = LESSONS_DATA.flatMap(l => l.vocab);
+
+      // Tier 1: Same lesson, exact same letter count & same part of speech
+      pickFromPool(lesson.vocab.filter(v => getCleanLetterCount(v.word) === targetLen && v.pos === targetPos));
+      // Tier 2: Same lesson, exact same letter count
+      pickFromPool(lesson.vocab.filter(v => getCleanLetterCount(v.word) === targetLen));
+      // Tier 3: Across all lessons, exact same letter count & same part of speech
+      pickFromPool(allVocab.filter(v => getCleanLetterCount(v.word) === targetLen && v.pos === targetPos));
+      // Tier 4: Across all lessons, exact same letter count
+      pickFromPool(allVocab.filter(v => getCleanLetterCount(v.word) === targetLen));
+      // Tier 5: Fallback closest letter length if fewer than 3 terms share exact length
+      if (chosen.length < 3) {
+        const remaining = shuffleArray(allVocab)
+          .filter(v => !seenWords.has(v.word.toLowerCase()))
+          .sort((a, b) => Math.abs(getCleanLetterCount(a.word) - targetLen) - Math.abs(getCleanLetterCount(b.word) - targetLen));
+        for (const item of remaining) {
+          if (chosen.length >= 3) break;
+          seenWords.add(item.word.toLowerCase());
+          chosen.push(item);
+        }
+      }
+
+      return shuffleArray([currentTerm, ...chosen]);
+    }
+
+    function renderCurrentQuestion() {
+      stopQuestionTimer();
+      APP_STATE.questionAnswered = false;
+      APP_STATE.hintRevealed = false;
+
+      const lesson = LESSONS_DATA.find(l => l.id === APP_STATE.activeLessonId);
+      const term = APP_STATE.lessonQuestions[APP_STATE.questionIndex];
+      if (!lesson || !term) return;
+
+      const qNum = APP_STATE.questionIndex + 1;
+      const counterEl = document.getElementById('question-counter');
+      const progressFill = document.getElementById('lesson-progress-fill');
+      if (counterEl) counterEl.textContent = `Question ${qNum} of 5`;
+      if (progressFill) progressFill.style.width = `${(qNum / 5) * 100}%`;
+
+      const posEl = document.getElementById('pos-badge');
+      const defEl = document.getElementById('word-def');
+      const challengeAudioBox = document.getElementById('challenge-audio-clue');
+      if (posEl) posEl.textContent = term.pos;
+      currentSpokenDefinition = term.def;
+
+      if (APP_STATE.difficulty === 'hard') {
+        if (challengeAudioBox) challengeAudioBox.style.display = 'flex';
+        if (defEl) defEl.textContent = '';
+        setTimeout(() => {
+          speakEnglishWord(term.def);
+        }, 250);
+      } else {
+        if (challengeAudioBox) challengeAudioBox.style.display = 'none';
+        if (defEl) defEl.textContent = term.def;
+      }
+
+      const hintBox = document.getElementById('hint-box');
+      const hintText = document.getElementById('hint-text');
+      if (hintBox) hintBox.classList.remove('is-visible');
+      if (hintText) hintText.textContent = term.vi;
+
+      const feedback = document.getElementById('answer-feedback');
+      if (feedback) {
+        feedback.classList.remove('is-visible', 'is-success', 'is-danger');
+      }
+
+      renderWordBlanks(term.word, false);
+
+      const optionsGrid = document.getElementById('options-grid');
+      if (optionsGrid) {
+        const choices = buildQuestionOptions(lesson, term);
+        const keys = ['A', 'B', 'C', 'D'];
+        optionsGrid.innerHTML = '';
+        choices.forEach((choice, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-btn';
+          btn.dataset.word = choice.word;
+          btn.onclick = () => handleOptionSelect(choice.word, btn);
+          btn.innerHTML = `
+            <span class="option-key">${keys[idx]}</span>
+            <span>${choice.word}</span>
+          `;
+          optionsGrid.appendChild(btn);
+        });
+      }
+
+      startQuestionTimer();
+    }
+
+    function startQuestionTimer() {
+      const baseSeconds = DIFFICULTY_SECONDS[APP_STATE.difficulty] || 40;
+      const bonusSeconds = APP_STATE.timeBonusUnlocked ? 20 : 0;
+      const total = baseSeconds + bonusSeconds;
+
+      APP_STATE.timerTotalSeconds = total;
+      APP_STATE.timerSecondsLeft = total;
+
+      const baseBadge = document.getElementById('timer-base-badge');
+      if (baseBadge) {
+        baseBadge.textContent = bonusSeconds > 0 ? `Base: ${baseSeconds}s + 20s` : `Base: ${baseSeconds}s`;
+      }
+
+      setNavigationLock(true);
+      updateTimerUI();
+
+      APP_STATE.timerIntervalId = setInterval(() => {
+        if (APP_STATE.questionAnswered) {
+          stopQuestionTimer();
+          return;
+        }
+        APP_STATE.timerSecondsLeft -= 1;
+        updateTimerUI();
+        if (APP_STATE.timerSecondsLeft <= 0) {
+          stopQuestionTimer();
+          handleTimeout();
+        }
+      }, 1000);
+    }
+
+    function stopQuestionTimer() {
+      if (APP_STATE.timerIntervalId) {
+        clearInterval(APP_STATE.timerIntervalId);
+        APP_STATE.timerIntervalId = null;
+      }
+    }
+
+    function updateTimerUI() {
+      const left = Math.max(0, APP_STATE.timerSecondsLeft);
+      const total = Math.max(1, APP_STATE.timerTotalSeconds);
+      const pct = (left / total) * 100;
+
+      const readout = document.getElementById('timer-readout');
+      const fill = document.getElementById('timer-fill');
+      const hintBox = document.getElementById('hint-box');
+
+      if (readout) {
+        readout.textContent = `${left}s`;
+        readout.classList.remove('is-warning', 'is-danger');
+        if (left <= 10) readout.classList.add('is-danger');
+        else if (left <= 18) readout.classList.add('is-warning');
+      }
+      if (fill) {
+        fill.style.width = `${pct}%`;
+        fill.classList.remove('is-warning', 'is-danger');
+        if (left <= 10) fill.classList.add('is-danger');
+        else if (left <= 18) fill.classList.add('is-warning');
+      }
+      if (left <= 10 && !APP_STATE.hintRevealed) {
+        APP_STATE.hintRevealed = true;
+        if (hintBox) hintBox.classList.add('is-visible');
+      }
+    }
+
+    function finalizeQuestionState(isCorrect, chosenWord, isTimeout) {
+      APP_STATE.questionAnswered = true;
+      stopQuestionTimer();
+      setNavigationLock(false);
+
+      const term = APP_STATE.lessonQuestions[APP_STATE.questionIndex];
+      if (!term) return;
+
+      if (APP_STATE.difficulty === 'hard') {
+        const defEl = document.getElementById('word-def');
+        if (defEl) defEl.textContent = term.def;
+      }
+
+      renderWordBlanks(term.word, true);
+      APP_STATE.totalAnswered += 1;
+
+      const optionBtns = document.querySelectorAll('#options-grid .option-btn');
+      optionBtns.forEach(b => {
+        b.disabled = true;
+        const w = b.dataset.word;
+        if (w === term.word) {
+          b.classList.add('is-correct');
+        } else if (!isCorrect && chosenWord && w === chosenWord) {
+          b.classList.add('is-wrong');
+        } else {
+          b.classList.add('is-dimmed');
+        }
+      });
+
+      const feedback = document.getElementById('answer-feedback');
+      const fbTitle = document.getElementById('feedback-title');
+      const fbSub = document.getElementById('feedback-sub');
+      const nextBtn = document.getElementById('btn-next-question');
+
+      if (isCorrect) {
+        APP_STATE.totalCorrect += 1;
+        APP_STATE.lessonCorrectCount += 1;
+        APP_STATE.streak += 1;
+        if (APP_STATE.streak > APP_STATE.bestStreak) {
+          APP_STATE.bestStreak = APP_STATE.streak;
+        }
+        const diffMultiplier = DIFFICULTY_MULTIPLIER[APP_STATE.difficulty] || 1;
+        const speedBonus = Math.round((APP_STATE.timerSecondsLeft / Math.max(1, APP_STATE.timerTotalSeconds)) * 100);
+        const earned = Math.round((100 + speedBonus) * diffMultiplier);
+        APP_STATE.score += earned;
+        APP_STATE.currentLessonEarned += earned;
+
+        let extraMsg = `You earned +${earned} pts (Base 100 + Speed +${speedBonus}, ×${diffMultiplier})! Meaning: ${term.vi}.`;
+        if (APP_STATE.streak === 10 && !APP_STATE.timeBonusUnlocked) {
+          APP_STATE.timeBonusUnlocked = true;
+          extraMsg = `10-Streak Bonus unlocked! +20s added to all future timers! (+${earned} pts)`;
+          playFanfareSfx();
+        } else {
+          playCorrectSfx();
+        }
+
+        if (feedback) {
+          feedback.classList.add('is-visible', 'is-success');
+          feedback.classList.remove('is-danger');
+        }
+        if (fbTitle) fbTitle.textContent = `Correct! "${term.word}"`;
+        if (fbSub) fbSub.textContent = extraMsg;
+      } else {
+        APP_STATE.hearts = Math.max(0, APP_STATE.hearts - 1);
+        APP_STATE.streak = 0;
+        APP_STATE.missedWords.push({
+          lessonId: APP_STATE.activeLessonId,
+          word: term.word,
+          vi: term.vi,
+          def: term.def
+        });
+        playWrongSfx();
+
+        if (feedback) {
+          feedback.classList.add('is-visible', 'is-danger');
+          feedback.classList.remove('is-success');
+        }
+        if (fbTitle) {
+          fbTitle.textContent = isTimeout
+            ? `Time's Up! The word was "${term.word}"`
+            : `Not quite! The correct word was "${term.word}"`;
+        }
+        if (fbSub) {
+          fbSub.textContent = `You lost 1 heart (${APP_STATE.hearts} remaining). Vietnamese: ${term.vi}.`;
+        }
+      }
+
+      if (nextBtn) {
+        if (APP_STATE.hearts <= 0) {
+          nextBtn.textContent = 'VIEW SUMMARY →';
+        } else if (APP_STATE.questionIndex >= 4) {
+          nextBtn.textContent = 'FINISH LESSON →';
+        } else {
+          nextBtn.textContent = 'NEXT QUESTION →';
+        }
+      }
+
+      currentSpokenTerm = term.word;
+      if (APP_STATE.audioEnabled) {
+        setTimeout(() => {
+          speakEnglishWord(term.word);
+        }, 320);
+      }
+
+      recordStudentTopScore();
+      renderHeaderStatus();
+      saveAppState();
+    }
+
+    function handleOptionSelect(word, btn) {
+      if (APP_STATE.questionAnswered) return;
+      const term = APP_STATE.lessonQuestions[APP_STATE.questionIndex];
+      if (!term) return;
+      const isCorrect = word === term.word;
+      finalizeQuestionState(isCorrect, word, false);
+    }
+
+    function handleTimeout() {
+      if (APP_STATE.questionAnswered) return;
+      finalizeQuestionState(false, null, true);
+    }
+
+    function handleNextQuestion() {
+      if (APP_STATE.hearts <= 0) {
+        openGameOverScreen('out-of-hearts');
+        return;
+      }
+      if (APP_STATE.questionIndex < 4) {
+        APP_STATE.questionIndex += 1;
+        renderCurrentQuestion();
+        return;
+      }
+      // Finished all 5 questions in this lesson
+      if (!APP_STATE.completedLessonIds.includes(APP_STATE.activeLessonId)) {
+        APP_STATE.completedLessonIds.push(APP_STATE.activeLessonId);
+      }
+      APP_STATE.lessonScores[APP_STATE.activeLessonId] = APP_STATE.currentLessonEarned;
+      if (APP_STATE.lessonCorrectCount === 5) {
+        APP_STATE.hearts += 1;
+        playFanfareSfx();
+      }
+      recordStudentTopScore();
+      renderHeaderStatus();
+      saveAppState();
+
+      if (APP_STATE.completedLessonIds.length >= LESSONS_DATA.length) {
+        openGameOverScreen('all-completed');
+      } else {
+        renderLessonGrid();
+        showScreen('lessons');
+      }
+    }
+
+    function handleExitLesson() {
+      if (!APP_STATE.questionAnswered && APP_STATE.timerIntervalId !== null) {
+        return;
+      }
+      stopQuestionTimer();
+      setNavigationLock(false);
+      renderLessonGrid();
+      showScreen('lessons');
+    }
+
+    function openGameOverScreen(reason) {
+      stopQuestionTimer();
+      setNavigationLock(false);
+
+      const statusBadge = document.getElementById('gameover-status-badge');
+      const gradeBadge = document.getElementById('gameover-grade-badge');
+      const heading = document.getElementById('gameover-heading');
+      const msg = document.getElementById('gameover-message');
+      const sumScore = document.getElementById('sum-score');
+      const sumLessons = document.getElementById('sum-lessons');
+      const sumAcc = document.getElementById('sum-accuracy');
+      const sumStreak = document.getElementById('sum-streak');
+      const reviewCard = document.getElementById('missed-review-card');
+      const reviewList = document.getElementById('missed-review-list');
+      const reviewBtn = document.getElementById('btn-review-lessons');
+
+      const acc = APP_STATE.totalAnswered > 0
+        ? Math.round((APP_STATE.totalCorrect / APP_STATE.totalAnswered) * 100)
+        : 0;
+      const grade = acc >= 90 ? 'A+' : acc >= 80 ? 'A' : acc >= 70 ? 'B' : acc >= 60 ? 'C' : 'Keep Practicing';
+
+      if (sumScore) sumScore.textContent = `${APP_STATE.score}`;
+      if (sumLessons) sumLessons.textContent = `${APP_STATE.completedLessonIds.length} / ${LESSONS_DATA.length}`;
+      if (sumAcc) sumAcc.textContent = `${acc}%`;
+      if (sumStreak) sumStreak.textContent = `${APP_STATE.bestStreak}`;
+      if (gradeBadge) gradeBadge.textContent = `Grade: ${grade}`;
+
+      const nameDisplay = APP_STATE.studentName || 'Champion';
+
+      if (reason === 'all-completed') {
+        if (statusBadge) statusBadge.textContent = `Grand Victory! All ${LESSONS_DATA.length} Lessons Complete`;
+        if (heading) heading.innerHTML = `Congratulations, <em>${escapeHtml(nameDisplay)}</em>!`;
+        if (msg) msg.textContent = `You conquered every single one of the ${LESSONS_DATA.length} Grade 9 Math Vocabulary lessons! Enjoy the celebration fireworks!`;
+        if (reviewBtn) reviewBtn.style.display = 'none';
+        playFanfareSfx();
+        startFireworks();
+      } else {
+        if (statusBadge) statusBadge.textContent = 'Out of Hearts — Game Over';
+        if (heading) heading.innerHTML = `Good effort, <em>${escapeHtml(nameDisplay)}</em>!`;
+        if (msg) msg.textContent = `You ran out of hearts after completing ${APP_STATE.completedLessonIds.length} lessons. Review the words below and play again!`;
+        if (reviewBtn) reviewBtn.style.display = 'none';
+      }
+
+      if (reviewCard && reviewList) {
+        if (APP_STATE.missedWords.length > 0) {
+          reviewCard.style.display = 'grid';
+          reviewList.innerHTML = '';
+          const seen = new Set();
+          APP_STATE.missedWords.forEach(item => {
+            if (seen.has(item.word)) return;
+            seen.add(item.word);
+            const li = document.createElement('li');
+            li.className = 'review-item';
+            li.innerHTML = `
+              <div class="review-item-head">
+                <span style="display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span>${escapeHtml(item.word)} — <em style="font-style: normal; color: var(--primary);">${escapeHtml(item.vi)}</em></span>
+                  <button type="button" class="speak-btn" onclick="speakEnglishWord(this.dataset.word)" data-word="${escapeHtml(item.word)}" aria-label="Listen to ${escapeHtml(item.word)}">🔊</button>
+                </span>
+                <span class="brand-badge">Lesson ${item.lessonId}</span>
+              </div>
+              <p class="rule-text">${escapeHtml(item.def)}</p>
+            `;
+            reviewList.appendChild(li);
+          });
+        } else {
+          reviewCard.style.display = 'none';
+        }
+      }
+
+      recordStudentTopScore();
+      renderAllLeaderboards();
+      showScreen('gameover');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function handlePlayAgain() {
+      resetFullSession(true);
+    }
+
+    function handleReturnToLessonsFromSummary() {
+      renderLessonGrid();
+      showScreen('lessons');
+    }
+
+    /* ================================================================
+       INITIALIZATION
+       ================================================================ */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            restoreStateData(saved);
+          }
+        }
+      } catch (e) {
+        // Fallback to clean state
+      }
+
+      setDifficulty(APP_STATE.difficulty);
+      setLessonFilter(APP_STATE.activeFilter);
+      updateAudioToggleUI();
+      renderHeaderStatus();
+      renderLessonGrid();
+      renderAllLeaderboards();
+
+      const input = document.getElementById('student-name-input');
+      const classInput = document.getElementById('student-class-input');
+      if (input && APP_STATE.studentName) {
+        input.value = APP_STATE.studentName;
+      }
+      if (classInput && APP_STATE.studentClass) {
+        classInput.value = APP_STATE.studentClass;
+      }
+
+      if (APP_STATE.studentName && APP_STATE.hearts > 0) {
+        if (APP_STATE.completedLessonIds.length >= LESSONS_DATA.length) {
+          openGameOverScreen('all-completed');
+        } else {
+          showScreen('lessons');
+        }
+      } else {
+        showScreen('welcome');
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

@@ -1,0 +1,1689 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@custom-variant dawn (&:where(.theme-dawn, .theme-dawn *));
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background-color: #101827;
+    color: #f1f5f9;
+    transition: background-color 0.45s ease, color 0.45s ease;
+  }
+
+  html.theme-dawn body {
+    background-color: #f5ede0;
+    color: #1f1b24;
+  }
+}
+
+.font-rpg {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  letter-spacing: 0.02em;
+}
+
+/* Custom scrollbar for game panels */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #101827;
+}
+::-webkit-scrollbar-thumb {
+  background: #2d3b55;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+html.theme-dawn ::-webkit-scrollbar-track {
+  background: #ede1ce;
+}
+html.theme-dawn ::-webkit-scrollbar-thumb {
+  background: #c5a373;
+}
+html.theme-dawn ::-webkit-scrollbar-thumb:hover {
+  background: #a9814d;
+}
+
+
+@keyframes float-particle {
+  0% {
+    transform: translateY(0px) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-14px) scale(1.15);
+  }
+  100% {
+    transform: translateY(-26px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+.animate-float-particle-1 {
+  animation: float-particle 1.8s ease-in-out infinite;
+}
+
+.animate-float-particle-2 {
+  animation: float-particle 2.2s ease-in-out 0.4s infinite;
+}
+
+.animate-float-particle-3 {
+  animation: float-particle 1.6s ease-in-out 0.8s infinite;
+}
+
+/* Screen shake for correct impact & boss spawn */
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-4px, 3px) rotate(-0.5deg); }
+  40% { transform: translate(4px, -3px) rotate(0.5deg); }
+  60% { transform: translate(-3px, -2px) rotate(0.3deg); }
+  80% { transform: translate(3px, 2px) rotate(-0.3deg); }
+}
+
+.animate-shake {
+  animation: screen-shake 0.15s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+/* Red vignette flash on wrong answer */
+@keyframes vignette-flash {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-vignette-flash {
+  animation: vignette-flash 0.5s ease-out forwards;
+}
+
+/* Pulsating danger heartbeat when HP = 1 */
+@keyframes danger-heartbeat {
+  0%, 100% {
+    box-shadow: inset 0 0 35px 8px rgba(220, 38, 38, 0.45);
+    opacity: 0.65;
+  }
+  50% {
+    box-shadow: inset 0 0 75px 22px rgba(239, 68, 68, 0.85);
+    opacity: 1;
+  }
+}
+
+.animate-danger-heartbeat {
+  animation: danger-heartbeat 1.3s ease-in-out infinite;
+}
+
+/* Idle breathing animation for hero portraits and boss */
+@keyframes idle-breathe {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.025);
+  }
+}
+
+.animate-idle-breathe {
+  animation: idle-breathe 2.4s ease-in-out infinite;
+}
+
+/* Shimmer gleam beam across cards and titles */
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-150%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(200%) skewX(-20deg);
+  }
+}
+
+.animate-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.animate-shimmer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+  animation: shimmer-slide 3s infinite ease-in-out;
+  pointer-events: none;
+}
+
+/* Slow rotating magic rune circle for boss stages */
+@keyframes rune-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-rune-spin {
+  animation: rune-spin 18s linear infinite;
+}
+
+@keyframes rune-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-rune-spin-reverse {
+  animation: rune-spin-reverse 26s linear infinite;
+}
+
+/* Energy line flowing pulse */
+@keyframes energy-flow {
+  0% {
+    stroke-dashoffset: 100;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+.animate-energy-line {
+  stroke-dasharray: 8 6;
+  animation: energy-flow 1.5s linear infinite;
+}
+
+/* Boss defeat dissolve particles effect */
+@keyframes boss-dissolve {
+  0% {
+    filter: brightness(1) drop-shadow(0 0 0px gold);
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(2.2) drop-shadow(0 0 35px #f59e0b);
+    opacity: 0.8;
+    transform: scale(1.06);
+  }
+  100% {
+    filter: brightness(4) blur(12px);
+    opacity: 0;
+    transform: scale(1.15) translateY(-20px);
+  }
+}
+
+.animate-boss-dissolve {
+  animation: boss-dissolve 1.4s ease-out forwards;
+}
+
+/* Falling ash / mist particles for wrong answers */
+@keyframes ash-fall {
+  0% {
+    transform: translateY(-10px) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(70px) translateX(25px) scale(0.4);
+    opacity: 0;
+  }
+}
+
+.animate-ash-1 {
+  animation: ash-fall 1.5s ease-out infinite;
+}
+.animate-ash-2 {
+  animation: ash-fall 1.8s ease-out 0.3s infinite;
+}
+.animate-ash-3 {
+  animation: ash-fall 2.1s ease-out 0.6s infinite;
+}
+
+/* ========================================================
+   CRITICAL STRIKE - "SÁT THƯƠNG TRI THỨC" ANIMATIONS
+   ======================================================== */
+
+/* Golden slash beam cutting diagonally across */
+@keyframes critical-strike-slash {
+  0% {
+    transform: rotate(-32deg) scaleX(0);
+    opacity: 0;
+  }
+  20% {
+    transform: rotate(-32deg) scaleX(1.3);
+    opacity: 1;
+    filter: drop-shadow(0 0 12px #f59e0b) drop-shadow(0 0 30px #38bdf8);
+  }
+  60% {
+    transform: rotate(-32deg) scaleX(1.9);
+    opacity: 0.85;
+  }
+  100% {
+    transform: rotate(-32deg) scaleX(2.6);
+    opacity: 0;
+  }
+}
+
+.animate-critical-slash {
+  animation: critical-strike-slash 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Secondary cross slash cutting from opposite angle */
+@keyframes critical-cross-slash {
+  0% {
+    transform: rotate(32deg) scaleX(0);
+    opacity: 0;
+  }
+  25% {
+    transform: rotate(32deg) scaleX(1.2);
+    opacity: 1;
+    filter: drop-shadow(0 0 10px #fbbf24) drop-shadow(0 0 24px #a855f7);
+  }
+  100% {
+    transform: rotate(32deg) scaleX(2.2);
+    opacity: 0;
+  }
+}
+
+.animate-critical-cross-slash {
+  animation: critical-cross-slash 0.75s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Impact text slam with elastic bounce and golden burst */
+@keyframes critical-slam {
+  0% {
+    transform: scale(2.4) rotate(-3deg);
+    opacity: 0;
+    filter: brightness(2.8) blur(4px);
+  }
+  45% {
+    transform: scale(0.92) rotate(1deg);
+    opacity: 1;
+    filter: brightness(1.4) blur(0px);
+  }
+  70% {
+    transform: scale(1.06) rotate(-0.5deg);
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+    filter: brightness(1) blur(0px);
+  }
+}
+
+.animate-critical-slam {
+  animation: critical-slam 0.65s cubic-bezier(0.2, 0.9, 0.3, 1) forwards;
+}
+
+/* Expanding shockwave ring */
+@keyframes critical-ring {
+  0% {
+    transform: scale(0.2);
+    opacity: 0.95;
+    border-width: 4px;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+    border-width: 1px;
+  }
+}
+
+.animate-critical-ring {
+  animation: critical-ring 0.8s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+}
+
+/* Sparkles burst for critical damage */
+@keyframes critical-spark-drift {
+  0% {
+    transform: translateY(0) scale(0.6);
+    opacity: 0;
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-16px) scale(1.2);
+  }
+  100% {
+    transform: translateY(-34px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+.animate-crit-spark-1 {
+  animation: critical-spark-drift 1.2s ease-out infinite;
+}
+.animate-crit-spark-2 {
+  animation: critical-spark-drift 1.4s ease-out 0.2s infinite;
+}
+.animate-crit-spark-3 {
+  animation: critical-spark-drift 1.1s ease-out 0.4s infinite;
+}
+
+/* Counting number pulse & flash */
+@keyframes number-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+    filter: brightness(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-number-pop {
+  animation: number-pop 0.35s ease-out;
+}
+
+/* ========================================================
+   TOPHUD SUBTLE GLOW & PULSE ANIMATIONS (LEVEL & GOLD)
+   ======================================================== */
+
+@keyframes hud-level-glow {
+  0%, 100% {
+    box-shadow: 0 0 7px rgba(168, 85, 247, 0.38), 0 0 2px rgba(216, 180, 254, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 15px rgba(192, 132, 252, 0.72), 0 0 5px rgba(233, 213, 255, 0.45);
+    transform: scale(1.035);
+  }
+}
+
+.animate-level-glow {
+  animation: hud-level-glow 3.2s ease-in-out infinite;
+}
+
+@keyframes hud-gold-glow {
+  0%, 100% {
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45), 0 0 7px rgba(245, 158, 11, 0.2);
+    border-color: rgba(245, 158, 11, 0.35);
+  }
+  50% {
+    box-shadow: inset 0 0 10px rgba(251, 191, 36, 0.14), 0 0 16px rgba(251, 191, 36, 0.45);
+    border-color: rgba(251, 191, 36, 0.65);
+  }
+}
+
+.animate-gold-glow {
+  animation: hud-gold-glow 3.6s ease-in-out infinite;
+}
+
+@keyframes hud-coin-glint {
+  0%, 100% {
+    filter: drop-shadow(0 0 2px rgba(251, 191, 36, 0.35));
+    transform: scale(1);
+  }
+  50% {
+    filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.8));
+    transform: scale(1.08);
+  }
+}
+
+.animate-coin-glint {
+  animation: hud-coin-glint 3.6s ease-in-out infinite;
+}
+
+@keyframes hud-level-burst {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(192, 132, 252, 0.6);
+  }
+  40% {
+    transform: scale(1.22);
+    box-shadow: 0 0 24px rgba(216, 180, 254, 0.95), 0 0 10px rgba(251, 191, 36, 0.65);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(168, 85, 247, 0.4);
+  }
+}
+
+.animate-hud-level-burst {
+  animation: hud-level-burst 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hud-gold-burst {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.45);
+  }
+  40% {
+    transform: scale(1.09);
+    box-shadow: 0 0 24px rgba(251, 191, 36, 0.85), inset 0 0 12px rgba(254, 243, 199, 0.25);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.25);
+  }
+}
+
+.animate-hud-gold-burst {
+  animation: hud-gold-burst 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ========================================================
+   TOPHUD EXP & GOLD COUNTER BOUNCE + SPARKLE UPDATES
+   ======================================================== */
+
+@keyframes hud-exp-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  28% {
+    transform: translateY(-3px) scale(1.12);
+    filter: brightness(1.35) drop-shadow(0 0 8px rgba(45, 212, 191, 0.8));
+  }
+  58% {
+    transform: translateY(1px) scale(0.97);
+    filter: brightness(1.15);
+  }
+  80% {
+    transform: translateY(-1px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-hud-exp-bounce {
+  animation: hud-exp-bounce 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hud-gold-bounce {
+  0% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+  28% {
+    transform: translateY(-3px) scale(1.14);
+    filter: brightness(1.35) drop-shadow(0 0 10px rgba(251, 191, 36, 0.85));
+  }
+  58% {
+    transform: translateY(1px) scale(0.97);
+    filter: brightness(1.12);
+  }
+  80% {
+    transform: translateY(-1px) scale(1.04);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+    filter: brightness(1);
+  }
+}
+
+.animate-hud-gold-bounce {
+  animation: hud-gold-bounce 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hud-counter-spend {
+  0% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(2px) scale(0.94);
+  }
+  70% {
+    transform: translateY(-1px) scale(1.02);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-hud-counter-spend {
+  animation: hud-counter-spend 0.48s ease-out;
+}
+
+@keyframes hud-sparkle-1 {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-10px, -11px) scale(1.15) rotate(35deg);
+  }
+  100% {
+    transform: translate(-18px, -20px) scale(0.1) rotate(90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hud-sparkle-2 {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 1;
+    transform: translate(11px, -12px) scale(1.1) rotate(-35deg);
+  }
+  100% {
+    transform: translate(20px, -21px) scale(0.1) rotate(-90deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hud-sparkle-3 {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.95;
+    transform: translate(-12px, 8px) scale(0.95) rotate(45deg);
+  }
+  100% {
+    transform: translate(-20px, 14px) scale(0.1) rotate(105deg);
+    opacity: 0;
+  }
+}
+
+@keyframes hud-sparkle-4 {
+  0% {
+    transform: translate(0, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  32% {
+    opacity: 0.95;
+    transform: translate(13px, 7px) scale(0.9) rotate(-45deg);
+  }
+  100% {
+    transform: translate(22px, 13px) scale(0.1) rotate(-105deg);
+    opacity: 0;
+  }
+}
+
+.animate-hud-sparkle-1 {
+  animation: hud-sparkle-1 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hud-sparkle-2 {
+  animation: hud-sparkle-2 0.88s 0.06s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hud-sparkle-3 {
+  animation: hud-sparkle-3 0.82s 0.1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-hud-sparkle-4 {
+  animation: hud-sparkle-4 0.86s 0.14s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes hud-delta-float {
+  0% {
+    transform: translateY(4px) scale(0.85);
+    opacity: 0;
+  }
+  20% {
+    transform: translateY(-4px) scale(1.05);
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-13px) scale(1);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-20px) scale(0.92);
+    opacity: 0;
+  }
+}
+
+.animate-hud-delta-float {
+  animation: hud-delta-float 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-level-glow,
+  .animate-gold-glow,
+  .animate-coin-glint,
+  .animate-hud-level-burst,
+  .animate-hud-gold-burst,
+  .animate-hud-exp-bounce,
+  .animate-hud-gold-bounce,
+  .animate-hud-counter-spend,
+  .animate-hud-sparkle-1,
+  .animate-hud-sparkle-2,
+  .animate-hud-sparkle-3,
+  .animate-hud-sparkle-4,
+  .animate-hud-delta-float,
+  .animate-boss-screen-shake,
+  .animate-boss-flash-burst,
+  .animate-boss-shockwave-1,
+  .animate-boss-shockwave-2,
+  .animate-boss-seal-slam {
+    animation: none;
+  }
+}
+
+/* ========================================================
+   EPIC BOSS DEFEAT SEQUENCE (SCREEN SHAKE & SHOCKWAVES)
+   ======================================================== */
+
+@keyframes boss-screen-shake {
+  0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+  8% { transform: translate3d(-11px, -7px, 0) rotate(-1.1deg) scale(1.015); }
+  16% { transform: translate3d(10px, 8px, 0) rotate(1.1deg) scale(1.015); }
+  24% { transform: translate3d(-9px, 6px, 0) rotate(-0.9deg) scale(1.01); }
+  34% { transform: translate3d(8px, -6px, 0) rotate(0.85deg) scale(1.008); }
+  44% { transform: translate3d(-6px, -4px, 0) rotate(-0.6deg) scale(1.005); }
+  56% { transform: translate3d(5px, 4px, 0) rotate(0.45deg); }
+  68% { transform: translate3d(-3px, 2px, 0) rotate(-0.25deg); }
+  82% { transform: translate3d(2px, -1px, 0) rotate(0.12deg); }
+  100% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+}
+
+.animate-boss-screen-shake {
+  animation: boss-screen-shake 0.78s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+@keyframes boss-flash-burst {
+  0% { opacity: 0; }
+  12% { opacity: 0.72; }
+  35% { opacity: 0.25; }
+  100% { opacity: 0; }
+}
+
+.animate-boss-flash-burst {
+  animation: boss-flash-burst 0.85s ease-out forwards;
+}
+
+@keyframes boss-shockwave {
+  0% {
+    transform: scale(0.25);
+    opacity: 0.95;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(2.9);
+    opacity: 0;
+  }
+}
+
+.animate-boss-shockwave-1 {
+  animation: boss-shockwave 0.95s cubic-bezier(0.12, 0.85, 0.2, 1) forwards;
+}
+
+.animate-boss-shockwave-2 {
+  animation: boss-shockwave 1.1s 0.18s cubic-bezier(0.12, 0.85, 0.2, 1) forwards;
+}
+
+@keyframes boss-seal-slam {
+  0% {
+    transform: scale(2.1) rotate(-14deg);
+    opacity: 0;
+  }
+  55% {
+    transform: scale(0.92) rotate(-5deg);
+    opacity: 1;
+  }
+  78% {
+    transform: scale(1.05) rotate(-7deg);
+  }
+  100% {
+    transform: scale(1) rotate(-6deg);
+    opacity: 1;
+  }
+}
+
+.animate-boss-seal-slam {
+  animation: boss-seal-slam 0.55s 0.35s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+/* ========================================================
+   GRANULAR MASTER VOLUME SLIDER STYLING
+   ======================================================== */
+
+.volume-slider-track {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.volume-slider-track::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #2dd4bf 75%);
+  border: 2px solid #0f172a;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.45), 0 2px 8px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.volume-slider-track::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.45), 0 0 14px rgba(45, 212, 191, 0.75);
+}
+
+.volume-slider-track::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #2dd4bf 75%);
+  border: 2px solid #0f172a;
+  box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.45), 0 2px 8px rgba(0, 0, 0, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.volume-slider-track::-moz-range-thumb:hover {
+  transform: scale(1.14);
+  box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.45), 0 0 14px rgba(45, 212, 191, 0.75);
+}
+
+/* ========================================================
+   3D DESTINY CARD DEAL & FLIP HELPERS
+   ======================================================== */
+
+.card-table-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 42%;
+}
+
+.card-scene {
+  perspective: 1200px;
+  transform-style: preserve-3d;
+}
+
+.card-3d {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform-style: preserve-3d;
+}
+
+.card-face-revealed {
+  transform: rotateY(180deg);
+}
+
+@keyframes card-touchdown-ring {
+  0% {
+    transform: scale(0.68);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1.22);
+    opacity: 0;
+  }
+}
+
+.animate-card-touchdown {
+  animation: card-touchdown-ring 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes card-reveal-ring {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.animate-card-reveal-ring {
+  animation: card-reveal-ring 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-card-touchdown,
+  .animate-card-reveal-ring {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* ========================================================
+   ARCANE GAMEPLAY RUNES & FLOATING PARTICLE TRAILS
+   ======================================================== */
+
+@keyframes arcane-trail-cw {
+  0% {
+    stroke-dasharray: 115 885;
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dasharray: 115 885;
+    stroke-dashoffset: -1000;
+  }
+}
+
+.animate-arcane-trail-cw {
+  animation: arcane-trail-cw 6.8s linear infinite;
+}
+
+@keyframes arcane-trail-ccw {
+  0% {
+    stroke-dasharray: 85 915;
+    stroke-dashoffset: 500;
+  }
+  100% {
+    stroke-dasharray: 85 915;
+    stroke-dashoffset: 1500;
+  }
+}
+
+.animate-arcane-trail-ccw {
+  animation: arcane-trail-ccw 8.4s linear infinite;
+}
+
+@keyframes arcane-drift-a {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-4deg) scale(0.95);
+    opacity: 0.42;
+  }
+  50% {
+    transform: translate3d(4px, -9px, 0) rotate(6deg) scale(1.12);
+    opacity: 0.92;
+  }
+}
+
+.animate-arcane-drift-a {
+  animation: arcane-drift-a 4.4s ease-in-out infinite;
+}
+
+@keyframes arcane-drift-b {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(5deg) scale(0.92);
+    opacity: 0.38;
+  }
+  50% {
+    transform: translate3d(-5px, -11px, 0) rotate(-6deg) scale(1.1);
+    opacity: 0.88;
+  }
+}
+
+.animate-arcane-drift-b {
+  animation: arcane-drift-b 5.1s ease-in-out infinite;
+}
+
+@keyframes arcane-drift-c {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.94);
+    opacity: 0.4;
+  }
+  33% {
+    transform: translate3d(5px, -6px, 0) rotate(7deg) scale(1.08);
+    opacity: 0.85;
+  }
+  66% {
+    transform: translate3d(-4px, -11px, 0) rotate(-5deg) scale(1.04);
+    opacity: 0.72;
+  }
+}
+
+.animate-arcane-drift-c {
+  animation: arcane-drift-c 5.8s ease-in-out infinite;
+}
+
+@keyframes arcane-mote-trail {
+  0% {
+    transform: translate3d(0, 8px, 0) scaleY(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.85;
+  }
+  75% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(6px, -34px, 0) scaleY(1.15);
+    opacity: 0;
+  }
+}
+
+.animate-arcane-mote-trail {
+  animation: arcane-mote-trail 3.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes arcane-sigil-breathe {
+  0%, 100% {
+    opacity: 0.55;
+    filter: brightness(1);
+  }
+  50% {
+    opacity: 0.95;
+    filter: brightness(1.3);
+  }
+}
+
+.animate-arcane-sigil-breathe {
+  animation: arcane-sigil-breathe 3.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-arcane-trail-cw,
+  .animate-arcane-trail-ccw,
+  .animate-arcane-drift-a,
+  .animate-arcane-drift-b,
+  .animate-arcane-drift-c,
+  .animate-arcane-mote-trail,
+  .animate-arcane-sigil-breathe,
+  .animate-rune-spin,
+  .animate-rune-spin-reverse,
+  .animate-welcome-ken-burns,
+  .animate-welcome-ray-sweep,
+  .animate-welcome-ray-sweep-reverse,
+  .animate-welcome-orb-float,
+  .animate-trophy-beam-pulse,
+  .animate-trophy-beam-sweep,
+  .animate-glitter-rise-1,
+  .animate-glitter-rise-2,
+  .animate-glitter-rise-3,
+  .animate-glitter-rise-4,
+  .animate-glitter-rise-5,
+  .animate-glitter-twinkle,
+  .animate-streak-multiplier-pulse,
+  .animate-streak-badge-pulse,
+  .animate-streak-surge-pop,
+  .animate-coin-sparkle-float-1,
+  .animate-coin-sparkle-float-2,
+  .animate-coin-sparkle-float-3,
+  .animate-coin-sparkle-burst-1,
+  .animate-coin-sparkle-burst-2,
+  .animate-coin-sparkle-burst-3,
+  .animate-coin-sparkle-burst-4,
+  .animate-timer-urgent-pulse,
+  .animate-timer-warn-pulse,
+  .animate-timer-shimmer-rush,
+  .animate-timer-edge-flare,
+  .animate-timer-ember-1,
+  .animate-timer-ember-2,
+  .animate-timer-ember-3,
+  .animate-timer-ember-4,
+  .animate-timer-ember-5,
+  .animate-timer-ember-6,
+  .animate-timer-ember-7 {
+    animation: none;
+  }
+}
+
+/* ========================================================
+   WELCOME SCREEN 4K 3D BACKDROP CINEMATIC MOTION
+   ======================================================== */
+
+@keyframes welcome-ken-burns {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.065) translate3d(-1.2%, -0.8%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+.animate-welcome-ken-burns {
+  animation: welcome-ken-burns 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes welcome-ray-sweep {
+  0%, 100% {
+    transform: translate3d(-4%, 0, 0) rotate(-24deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translate3d(5%, 2%, 0) rotate(-20deg);
+    opacity: 0.85;
+  }
+}
+
+.animate-welcome-ray-sweep {
+  animation: welcome-ray-sweep 12s ease-in-out infinite;
+}
+
+@keyframes welcome-ray-sweep-reverse {
+  0%, 100% {
+    transform: translate3d(4%, 0, 0) rotate(18deg);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translate3d(-5%, 2%, 0) rotate(14deg);
+    opacity: 0.78;
+  }
+}
+
+.animate-welcome-ray-sweep-reverse {
+  animation: welcome-ray-sweep-reverse 15s ease-in-out infinite;
+}
+
+@keyframes welcome-orb-float {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0.55;
+  }
+  45% {
+    transform: translate3d(8px, -22px, 0) scale(1.12);
+    opacity: 0.98;
+  }
+  80% {
+    transform: translate3d(-5px, -12px, 0) scale(0.98);
+    opacity: 0.78;
+  }
+}
+
+.animate-welcome-orb-float {
+  animation: welcome-orb-float 6.8s ease-in-out infinite;
+}
+
+/* Compact Inline Quick-Access Volume Slider in TopHUD */
+.hud-quick-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 5px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+.hud-quick-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #2dd4bf 75%);
+  border: 2px solid #0f172a;
+  box-shadow: 0 0 0 1.5px rgba(45, 212, 191, 0.5), 0 1px 4px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.hud-quick-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.hud-quick-slider::-moz-range-thumb {
+  width: 13px;
+  height: 13px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 35%, #fef08a, #2dd4bf 75%);
+  border: 2px solid #0f172a;
+  box-shadow: 0 0 0 1.5px rgba(45, 212, 191, 0.5), 0 1px 4px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* ========================================================
+   TROPHY & ACHIEVEMENT 3D TILT + GLITTERING PARTICLE BEAMS
+   ======================================================== */
+
+.trophy-tilt-stage {
+  perspective: 920px;
+}
+
+.trophy-tilt-surface {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.trophy-tilt-pop {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+@keyframes trophy-beam-pulse {
+  0%, 100% {
+    opacity: 0.46;
+    transform: translateX(-50%) scaleX(0.92) scaleY(0.96);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateX(-50%) scaleX(1.08) scaleY(1.05);
+  }
+}
+
+.animate-trophy-beam-pulse {
+  animation: trophy-beam-pulse 3.1s ease-in-out infinite;
+}
+
+@keyframes trophy-beam-sweep {
+  0% {
+    transform: translateX(-160%) skewX(-24deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.92;
+  }
+  55% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(230%) skewX(-24deg);
+    opacity: 0;
+  }
+}
+
+.animate-trophy-beam-sweep {
+  animation: trophy-beam-sweep 3.2s cubic-bezier(0.25, 0.8, 0.25, 1) infinite;
+}
+
+@keyframes glitter-rise-1 {
+  0% {
+    transform: translate3d(0, 14px, 0) scale(0.25) rotate(0deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(-4px, -4px, 0) scale(1.18) rotate(45deg);
+  }
+  70% {
+    opacity: 0.85;
+    transform: translate3d(5px, -30px, 0) scale(0.85) rotate(120deg);
+  }
+  100% {
+    transform: translate3d(-2px, -52px, 0) scale(0.15) rotate(180deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glitter-rise-2 {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.2) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+    transform: translate3d(6px, -6px, 0) scale(1.08) rotate(-40deg);
+  }
+  75% {
+    opacity: 0.78;
+    transform: translate3d(-4px, -34px, 0) scale(0.75) rotate(-110deg);
+  }
+  100% {
+    transform: translate3d(3px, -54px, 0) scale(0.1) rotate(-175deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glitter-rise-3 {
+  0% {
+    transform: translate3d(0, 10px, 0) scale(0.3) rotate(15deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(-6px, -10px, 0) scale(1.2) rotate(75deg);
+  }
+  100% {
+    transform: translate3d(4px, -46px, 0) scale(0.1) rotate(195deg);
+    opacity: 0;
+  }
+}
+
+@keyframes glitter-twinkle {
+  0%, 100% {
+    transform: scale(0.55) rotate(0deg);
+    opacity: 0.35;
+  }
+  50% {
+    transform: scale(1.25) rotate(45deg);
+    opacity: 1;
+  }
+}
+
+.animate-glitter-rise-1 {
+  animation: glitter-rise-1 2.4s ease-out infinite;
+}
+
+.animate-glitter-rise-2 {
+  animation: glitter-rise-2 2.8s 0.45s ease-out infinite;
+}
+
+.animate-glitter-rise-3 {
+  animation: glitter-rise-3 2.2s 0.9s ease-out infinite;
+}
+
+.animate-glitter-rise-4 {
+  animation: glitter-rise-1 3.0s 1.35s ease-out infinite;
+}
+
+.animate-glitter-rise-5 {
+  animation: glitter-rise-2 2.6s 1.8s ease-out infinite;
+}
+
+.animate-glitter-twinkle {
+  animation: glitter-twinkle 2.0s ease-in-out infinite;
+}
+
+/* ========================================================
+   DAILY QUEST STREAK MULTIPLIER PULSE & GOLD COIN SPARKLES
+   ======================================================== */
+
+@keyframes streak-multiplier-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(251, 191, 36, 0.28), inset 0 0 8px rgba(251, 191, 36, 0.12);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(251, 191, 36, 0.65), 0 0 8px rgba(249, 115, 22, 0.45), inset 0 0 14px rgba(254, 240, 138, 0.24);
+    transform: scale(1.03);
+  }
+}
+
+.animate-streak-multiplier-pulse {
+  animation: streak-multiplier-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes streak-badge-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 12px 1px rgba(251, 191, 36, 0.55);
+    filter: brightness(1.14);
+  }
+}
+
+.animate-streak-badge-pulse {
+  animation: streak-badge-pulse 2.2s ease-in-out infinite;
+}
+
+@keyframes streak-surge-pop {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.85);
+    filter: brightness(1.1);
+  }
+  38% {
+    transform: scale(1.1);
+    box-shadow: 0 0 28px 6px rgba(251, 191, 36, 0.75);
+    filter: brightness(1.3);
+  }
+  70% {
+    transform: scale(0.98);
+    box-shadow: 0 0 14px 2px rgba(249, 115, 22, 0.45);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 12px rgba(251, 191, 36, 0.3);
+    filter: brightness(1);
+  }
+}
+
+.animate-streak-surge-pop {
+  animation: streak-surge-pop 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes coin-sparkle-float-1 {
+  0% {
+    transform: translate3d(0, 6px, 0) scale(0.45) rotate(-12deg);
+    opacity: 0;
+  }
+  24% {
+    opacity: 1;
+    transform: translate3d(-4px, -4px, 0) scale(1.06) rotate(8deg);
+  }
+  72% {
+    opacity: 0.9;
+    transform: translate3d(5px, -18px, 0) scale(0.92) rotate(-6deg);
+  }
+  100% {
+    transform: translate3d(1px, -30px, 0) scale(0.25) rotate(18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coin-sparkle-float-2 {
+  0% {
+    transform: translate3d(0, 5px, 0) scale(0.35) rotate(10deg);
+    opacity: 0;
+  }
+  28% {
+    opacity: 0.95;
+    transform: translate3d(6px, -6px, 0) scale(1.1) rotate(-14deg);
+  }
+  74% {
+    opacity: 0.85;
+    transform: translate3d(-4px, -21px, 0) scale(0.85) rotate(12deg);
+  }
+  100% {
+    transform: translate3d(3px, -34px, 0) scale(0.2) rotate(-20deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coin-sparkle-float-3 {
+  0% {
+    transform: translate3d(0, 4px, 0) scale(0.4) rotate(0deg);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+    transform: translate3d(-5px, -8px, 0) scale(1.08) rotate(35deg);
+  }
+  100% {
+    transform: translate3d(4px, -28px, 0) scale(0.15) rotate(120deg);
+    opacity: 0;
+  }
+}
+
+.animate-coin-sparkle-float-1 {
+  animation: coin-sparkle-float-1 2.3s ease-out infinite;
+}
+
+.animate-coin-sparkle-float-2 {
+  animation: coin-sparkle-float-2 2.7s 0.55s ease-out infinite;
+}
+
+.animate-coin-sparkle-float-3 {
+  animation: coin-sparkle-float-3 2.1s 1.1s ease-out infinite;
+}
+
+@keyframes coin-sparkle-burst-1 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-14px, -14px, 0) scale(1.2) rotate(-25deg);
+  }
+  100% {
+    transform: translate3d(-26px, -36px, 0) scale(0.15) rotate(-75deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coin-sparkle-burst-2 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.35) rotate(0deg);
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+    transform: translate3d(15px, -16px, 0) scale(1.18) rotate(25deg);
+  }
+  100% {
+    transform: translate3d(28px, -38px, 0) scale(0.15) rotate(80deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coin-sparkle-burst-3 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+    transform: translate3d(-6px, -22px, 0) scale(1.22) rotate(45deg);
+  }
+  100% {
+    transform: translate3d(-10px, -44px, 0) scale(0.12) rotate(130deg);
+    opacity: 0;
+  }
+}
+
+@keyframes coin-sparkle-burst-4 {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.3) rotate(0deg);
+    opacity: 0;
+  }
+  26% {
+    opacity: 1;
+    transform: translate3d(8px, -20px, 0) scale(1.12) rotate(-40deg);
+  }
+  100% {
+    transform: translate3d(14px, -42px, 0) scale(0.12) rotate(-120deg);
+    opacity: 0;
+  }
+}
+
+.animate-coin-sparkle-burst-1 {
+  animation: coin-sparkle-burst-1 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-coin-sparkle-burst-2 {
+  animation: coin-sparkle-burst-2 0.95s 0.05s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-coin-sparkle-burst-3 {
+  animation: coin-sparkle-burst-3 0.88s 0.08s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-coin-sparkle-burst-4 {
+  animation: coin-sparkle-burst-4 0.92s 0.12s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ========================================================
+   ENERGETIC LOW-TIME COUNTDOWN BAR & GLOWING EMBER SPARKS
+   ======================================================== */
+
+@keyframes timer-warn-pulse {
+  0%, 100% {
+    box-shadow: 0 0 8px rgba(245, 158, 11, 0.3), inset 0 0 6px rgba(245, 158, 11, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 18px rgba(249, 115, 22, 0.62), inset 0 0 10px rgba(251, 191, 36, 0.25);
+  }
+}
+
+.animate-timer-warn-pulse {
+  animation: timer-warn-pulse 1.15s ease-in-out infinite;
+}
+
+@keyframes timer-urgent-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.55), 0 0 22px rgba(249, 115, 22, 0.35);
+    transform: scaleY(1);
+    filter: brightness(1);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(239, 68, 68, 0.92), 0 0 38px rgba(251, 146, 60, 0.65);
+    transform: scaleY(1.16);
+    filter: brightness(1.22);
+  }
+}
+
+.animate-timer-urgent-pulse {
+  animation: timer-urgent-pulse 0.58s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes timer-shimmer-rush {
+  0% {
+    transform: translateX(-120%) skewX(-24deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-24deg);
+  }
+}
+
+.animate-timer-shimmer-rush {
+  animation: timer-shimmer-rush 0.85s linear infinite;
+}
+
+@keyframes timer-edge-flare {
+  0%, 100% {
+    transform: translate(-50%, -50%) scale(0.85);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.38);
+    opacity: 1;
+  }
+}
+
+.animate-timer-edge-flare {
+  animation: timer-edge-flare 0.42s ease-in-out infinite;
+}
+
+@keyframes timer-ember-rise-a {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+    transform: translate3d(5px, -6px, 0) scale(1.15);
+  }
+  70% {
+    opacity: 0.85;
+    transform: translate3d(14px, -22px, 0) scale(0.75);
+  }
+  100% {
+    transform: translate3d(20px, -34px, 0) scale(0.15);
+    opacity: 0;
+  }
+}
+
+@keyframes timer-ember-rise-b {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.45);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+    transform: translate3d(-4px, -8px, 0) scale(1.1);
+  }
+  72% {
+    opacity: 0.8;
+    transform: translate3d(6px, -25px, 0) scale(0.7);
+  }
+  100% {
+    transform: translate3d(12px, -38px, 0) scale(0.12);
+    opacity: 0;
+  }
+}
+
+@keyframes timer-ember-rise-c {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.95;
+    transform: translate3d(9px, 3px, 0) scale(1.05);
+  }
+  70% {
+    opacity: 0.75;
+    transform: translate3d(20px, -11px, 0) scale(0.65);
+  }
+  100% {
+    transform: translate3d(28px, -20px, 0) scale(0.1);
+    opacity: 0;
+  }
+}
+
+@keyframes timer-ember-drop {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.95;
+    transform: translate3d(7px, 6px, 0) scale(1.02);
+  }
+  100% {
+    transform: translate3d(18px, 16px, 0) scale(0.12);
+    opacity: 0;
+  }
+}
+
+.animate-timer-ember-1 {
+  animation: timer-ember-rise-a 0.78s ease-out infinite;
+}
+.animate-timer-ember-2 {
+  animation: timer-ember-rise-b 0.92s 0.14s ease-out infinite;
+}
+.animate-timer-ember-3 {
+  animation: timer-ember-rise-c 0.72s 0.26s ease-out infinite;
+}
+.animate-timer-ember-4 {
+  animation: timer-ember-rise-a 0.86s 0.4s ease-out infinite;
+}
+.animate-timer-ember-5 {
+  animation: timer-ember-rise-b 0.68s 0.52s ease-out infinite;
+}
+.animate-timer-ember-6 {
+  animation: timer-ember-drop 0.76s 0.2s ease-out infinite;
+}
+.animate-timer-ember-7 {
+  animation: timer-ember-rise-c 0.88s 0.62s ease-out infinite;
+}
+
+/* ========================================================
+   PROFILE STAT BADGE SUBTLE HOVER SCALE & GLOW SWEEP
+   ======================================================== */
+
+.stat-badge-hover {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 280ms ease,
+    border-color 240ms ease,
+    background-color 240ms ease;
+}
+
+.stat-badge-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 48%,
+    transparent 76%
+  );
+  transform: translateX(-135%) skewX(-18deg);
+  transition: transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.stat-badge-hover:hover::after {
+  transform: translateX(135%) skewX(-18deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stat-badge-hover {
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+  .stat-badge-hover:hover {
+    transform: none !important;
+  }
+  .stat-badge-hover::after {
+    display: none;
+  }
+}
+
+
+
+
+
