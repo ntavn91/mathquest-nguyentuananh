@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { CharacterData } from '../types/game';
+import { PopoverSpringDialog } from './ModalSpringMotion';
 import {
   Sparkles,
   Heart,
@@ -51,40 +52,221 @@ interface TopHUDProps {
   onSwitchProfile: () => void;
 }
 
-const CounterSparkles: React.FC<{ tone: 'teal' | 'amber' }> = ({ tone }) => {
-  const fillPrimary = tone === 'amber' ? '#fde68a' : '#99f6e4';
-  const fillAccent = tone === 'amber' ? '#fbbf24' : '#2dd4bf';
+interface FloatingRewardParticle {
+  id: number;
+  delta: number;
+  lane: 0 | 1 | 2;
+}
+
+interface SmoothCounterState {
+  value: number;
+  isRolling: boolean;
+  direction: 'up' | 'down' | 'idle';
+}
+
+function useSmoothCounter(target: number, characterId: string, baseDuration = 540): SmoothCounterState {
+  const [state, setState] = useState<SmoothCounterState>({
+    value: target,
+    isRolling: false,
+    direction: 'idle',
+  });
+  const currentValRef = useRef<number>(target);
+  const lastCharIdRef = useRef<string>(characterId);
+
+  useEffect(() => {
+    if (lastCharIdRef.current !== characterId) {
+      lastCharIdRef.current = characterId;
+      currentValRef.current = target;
+      setState({ value: target, isRolling: false, direction: 'idle' });
+      return;
+    }
+
+    const from = currentValRef.current;
+    const delta = target - from;
+    if (delta === 0) return;
+
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) {
+      currentValRef.current = target;
+      setState({ value: target, isRolling: false, direction: 'idle' });
+      return;
+    }
+
+    const direction: 'up' | 'down' = delta > 0 ? 'up' : 'down';
+    // Scale duration gracefully with delta size so both small and huge rewards roll smoothly
+    const adaptiveDuration = Math.min(
+      1150,
+      Math.max(baseDuration, baseDuration + Math.log10(Math.abs(delta) + 1) * 190)
+    );
+
+    let rafId = 0;
+    const startTime = performance.now();
+    setState({ value: from, isRolling: true, direction });
+
+    const tick = (now: number) => {
+      const progress = Math.min(1, (now - startTime) / adaptiveDuration);
+      // Silky quartic ease-out for crisp initial acceleration and smooth landing
+      const eased = 1 - Math.pow(1 - progress, 4);
+      const next = Math.round(from + delta * eased);
+      currentValRef.current = next;
+
+      if (progress < 1) {
+        setState({ value: next, isRolling: true, direction });
+        rafId = window.requestAnimationFrame(tick);
+      } else {
+        currentValRef.current = target;
+        setState({ value: target, isRolling: false, direction: 'idle' });
+      }
+    };
+
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [target, characterId, baseDuration]);
+
+  return state;
+}
+
+const CounterSparkles: React.FC<{ tone: 'teal' | 'amber' | 'rose' }> = ({ tone }) => {
+  const fillPrimary =
+    tone === 'amber' ? '#fef08a' : tone === 'rose' ? '#fecdd3' : '#ccfbf1';
+  const fillAccent =
+    tone === 'amber' ? '#fbbf24' : tone === 'rose' ? '#fb7185' : '#2dd4bf';
+  const bloomClass =
+    tone === 'amber'
+      ? 'bg-amber-400/45 shadow-[0_0_24px_8px_rgba(251,191,36,0.55)]'
+      : tone === 'rose'
+      ? 'bg-rose-400/35 shadow-[0_0_20px_6px_rgba(251,113,133,0.45)]'
+      : 'bg-teal-400/45 shadow-[0_0_24px_8px_rgba(45,212,191,0.55)]';
+  const ringClass =
+    tone === 'amber'
+      ? 'border-amber-300/85 shadow-[0_0_16px_rgba(251,191,36,0.75)]'
+      : tone === 'rose'
+      ? 'border-rose-300/75 shadow-[0_0_14px_rgba(251,113,133,0.65)]'
+      : 'border-teal-300/85 shadow-[0_0_16px_rgba(45,212,191,0.75)]';
+  const outerRingClass =
+    tone === 'amber'
+      ? 'border-yellow-200/50'
+      : tone === 'rose'
+      ? 'border-rose-300/45'
+      : 'border-cyan-200/50';
+  const orbBrightClass =
+    tone === 'amber'
+      ? 'bg-yellow-200 shadow-[0_0_10px_2px_rgba(251,191,36,0.95)]'
+      : tone === 'rose'
+      ? 'bg-rose-200 shadow-[0_0_9px_2px_rgba(251,113,133,0.9)]'
+      : 'bg-cyan-200 shadow-[0_0_10px_2px_rgba(45,212,191,0.95)]';
+  const orbCoreClass =
+    tone === 'amber'
+      ? 'bg-amber-400 shadow-[0_0_10px_2px_rgba(245,158,11,0.95)]'
+      : tone === 'rose'
+      ? 'bg-rose-400 shadow-[0_0_8px_2px_rgba(244,63,94,0.85)]'
+      : 'bg-emerald-300 shadow-[0_0_10px_2px_rgba(16,185,129,0.95)]';
 
   return (
     <span className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-visible z-30">
+      {/* Radiant Luminous Core Bloom */}
+      <span
+        className={`absolute inset-0 rounded-full blur-md animate-hud-core-bloom ${bloomClass}`}
+        aria-hidden="true"
+      />
+      {/* Dual Staggered Shockwave Rings */}
+      <span
+        className={`absolute -inset-1 rounded-xl border-2 animate-hud-ring-expand ${ringClass}`}
+        aria-hidden="true"
+      />
+      <span
+        className={`absolute -inset-1.5 rounded-xl border animate-hud-ring-expand-outer ${outerRingClass}`}
+        aria-hidden="true"
+      />
+      {/* 4-Point Star Sparkles */}
       <svg
         viewBox="0 0 16 16"
-        className="w-3 h-3 absolute animate-hud-sparkle-1"
+        className="w-3.5 h-3.5 absolute animate-hud-sparkle-1 drop-shadow-[0_0_6px_rgba(255,255,255,0.8)]"
         aria-hidden="true"
       >
         <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill={fillPrimary} />
       </svg>
       <svg
         viewBox="0 0 16 16"
-        className="w-2.5 h-2.5 absolute animate-hud-sparkle-2"
+        className="w-3 h-3 absolute animate-hud-sparkle-2 drop-shadow-[0_0_6px_rgba(255,255,255,0.75)]"
         aria-hidden="true"
       >
         <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill={fillAccent} />
       </svg>
       <svg
         viewBox="0 0 16 16"
-        className="w-2 h-2 absolute animate-hud-sparkle-3"
+        className="w-2.5 h-2.5 absolute animate-hud-sparkle-3"
         aria-hidden="true"
       >
         <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill={fillPrimary} />
       </svg>
       <svg
         viewBox="0 0 16 16"
-        className="w-2 h-2 absolute animate-hud-sparkle-4"
+        className="w-2.5 h-2.5 absolute animate-hud-sparkle-4"
         aria-hidden="true"
       >
         <path d="M8 0L9.8 6.2L16 8L9.8 9.8L8 16L6.2 9.8L0 8L6.2 6.2Z" fill={fillAccent} />
       </svg>
+      {/* 8-Way Glowing Radial Particle Orbs */}
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-burst-orb-1 ${orbBrightClass}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-burst-orb-2 ${orbCoreClass}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-burst-orb-3 ${orbCoreClass}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-burst-orb-4 ${orbBrightClass}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-burst-orb-5 ${orbBrightClass}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-burst-orb-6 ${orbCoreClass}`} aria-hidden="true" />
+      <span className={`w-1 h-1 rounded-full absolute animate-hud-burst-orb-7 ${orbBrightClass}`} aria-hidden="true" />
+      <span className={`w-1 h-1 rounded-full absolute animate-hud-burst-orb-8 ${orbCoreClass}`} aria-hidden="true" />
+      {/* Glowing Drifting Reward Motes */}
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-mote-left ${orbCoreClass}`} aria-hidden="true" />
+      <span className={`w-1.5 h-1.5 rounded-full absolute animate-hud-mote-right ${orbBrightClass}`} aria-hidden="true" />
+    </span>
+  );
+};
+
+const FloatingNumberParticles: React.FC<{
+  particles: FloatingRewardParticle[];
+  kind: 'exp' | 'gold';
+}> = ({ particles, kind }) => {
+  if (particles.length === 0) return null;
+
+  return (
+    <span className="pointer-events-none absolute top-full left-1/2 mt-1 z-50 overflow-visible">
+      {particles.map((p) => {
+        const isGain = p.delta > 0;
+        const laneClass =
+          p.lane === 0
+            ? 'animate-hud-num-particle-0'
+            : p.lane === 1
+            ? 'animate-hud-num-particle-1'
+            : 'animate-hud-num-particle-2';
+
+        const pillTone = !isGain
+          ? 'bg-rose-950/95 dawn:bg-rose-100 border-rose-400/80 dawn:border-rose-400 text-rose-200 dawn:text-rose-800 shadow-[0_6px_18px_rgba(244,63,94,0.4)]'
+          : kind === 'gold'
+          ? 'bg-amber-950/95 dawn:bg-amber-100 border-amber-400/90 dawn:border-amber-500 text-amber-200 dawn:text-amber-950 shadow-[0_6px_20px_rgba(251,191,36,0.55)]'
+          : 'bg-teal-950/95 dawn:bg-teal-100 border-teal-400/90 dawn:border-teal-500 text-teal-200 dawn:text-teal-950 shadow-[0_6px_20px_rgba(45,212,191,0.55)]';
+
+        const formattedText =
+          kind === 'gold'
+            ? `${isGain ? '+' : ''}${p.delta.toLocaleString()}G`
+            : `${isGain ? '+' : ''}${p.delta.toLocaleString()} EXP`;
+
+        return (
+          <span
+            key={p.id}
+            className={`absolute top-0 left-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-black font-mono tabular-nums whitespace-nowrap backdrop-blur-md ${pillTone} ${laneClass}`}
+          >
+            {kind === 'gold' ? (
+              <Coins className="w-3 h-3 shrink-0 text-amber-300 dawn:text-amber-700" />
+            ) : (
+              <Sparkles className="w-3 h-3 shrink-0 text-teal-300 dawn:text-teal-700" />
+            )}
+            <span>{formattedText}</span>
+          </span>
+        );
+      })}
     </span>
   );
 };
@@ -110,14 +292,30 @@ export const TopHUD: React.FC<TopHUDProps> = ({
   const { profile, stats, titles } = character;
   const { title: currentSystemTitle, nextExp, currentLevelExp } = calculateLevelFromExp(stats.exp);
 
+  const expCounter = useSmoothCounter(stats.exp, profile.characterId, 560);
+  const goldCounter = useSmoothCounter(stats.gold, profile.characterId, 560);
+  const displayedExp = expCounter.value;
+  const displayedGold = goldCounter.value;
+
   const [showVolumePopup, setShowVolumePopup] = useState(false);
   const [levelPulse, setLevelPulse] = useState(false);
-  const [goldPulse, setGoldPulse] = useState(false);
-  const [expBurst, setExpBurst] = useState<{ delta: number; key: number } | null>(null);
-  const [goldBurst, setGoldBurst] = useState<{ delta: number; key: number } | null>(null);
+  const [expPulseKey, setExpPulseKey] = useState<number>(0);
+  const [expPulseActive, setExpPulseActive] = useState(false);
+  const [goldPulseKey, setGoldPulseKey] = useState<number>(0);
+  const [goldPulseState, setGoldPulseState] = useState<'idle' | 'gain' | 'spend'>('idle');
+  const [expParticles, setExpParticles] = useState<FloatingRewardParticle[]>([]);
+  const [goldParticles, setGoldParticles] = useState<FloatingRewardParticle[]>([]);
+
+  const prevCharIdRef = useRef<string>(profile.characterId);
   const prevLevelRef = useRef<number>(stats.level);
   const prevExpRef = useRef<number>(stats.exp);
   const prevGoldRef = useRef<number>(stats.gold);
+  const particleIdRef = useRef<number>(1);
+  const expLaneRef = useRef<number>(0);
+  const goldLaneRef = useRef<number>(0);
+  const expPulseTimeoutRef = useRef<number | null>(null);
+  const goldPulseTimeoutRef = useRef<number | null>(null);
+  const particleTimersRef = useRef<Set<number>>(new Set());
   const desktopAudioRef = useRef<HTMLDivElement>(null);
   const mobileAudioRef = useRef<HTMLDivElement>(null);
 
@@ -164,8 +362,8 @@ export const TopHUD: React.FC<TopHUDProps> = ({
   };
 
   const renderAudioDropdown = () => (
-    <div
-      className="absolute right-0 top-12 w-72 p-3.5 rounded-2xl bg-[#152033]/98 dawn:bg-[#fffaf0]/98 backdrop-blur-xl border border-slate-600/80 dawn:border-amber-300/80 shadow-[0_18px_45px_rgba(2,6,23,0.75)] dawn:shadow-[0_18px_45px_rgba(120,76,20,0.22)] z-50 animate-in fade-in zoom-in-95"
+    <PopoverSpringDialog
+      className="absolute right-0 top-12 w-72 p-3.5 rounded-2xl bg-[#152033]/98 dawn:bg-[#fffaf0]/98 backdrop-blur-xl border border-slate-600/80 dawn:border-amber-300/80 shadow-[0_18px_45px_rgba(2,6,23,0.75)] dawn:shadow-[0_18px_45px_rgba(120,76,20,0.22)] z-50 origin-top-right"
       role="dialog"
       aria-label="Audio Settings"
     >
@@ -363,42 +561,97 @@ export const TopHUD: React.FC<TopHUDProps> = ({
           Test SFX
         </button>
       </div>
-    </div>
+    </PopoverSpringDialog>
   );
 
+  // Clean up any pending particle or pulse timers on unmount
   useEffect(() => {
+    const timers = particleTimersRef.current;
+    return () => {
+      timers.forEach((id) => window.clearTimeout(id));
+      timers.clear();
+      if (expPulseTimeoutRef.current !== null) window.clearTimeout(expPulseTimeoutRef.current);
+      if (goldPulseTimeoutRef.current !== null) window.clearTimeout(goldPulseTimeoutRef.current);
+    };
+  }, []);
+
+  // Reset trackers cleanly when switching hero profiles so no false reward burst triggers
+  useEffect(() => {
+    if (prevCharIdRef.current !== profile.characterId) {
+      prevCharIdRef.current = profile.characterId;
+      prevLevelRef.current = stats.level;
+      prevExpRef.current = stats.exp;
+      prevGoldRef.current = stats.gold;
+      setExpParticles([]);
+      setGoldParticles([]);
+      setExpPulseActive(false);
+      setGoldPulseState('idle');
+    }
+  }, [profile.characterId, stats.level, stats.exp, stats.gold]);
+
+  useEffect(() => {
+    if (prevCharIdRef.current !== profile.characterId) return;
     if (prevLevelRef.current !== stats.level) {
       prevLevelRef.current = stats.level;
       setLevelPulse(true);
-      const timer = window.setTimeout(() => setLevelPulse(false), 700);
+      const timer = window.setTimeout(() => setLevelPulse(false), 720);
       return () => window.clearTimeout(timer);
     }
-  }, [stats.level]);
+  }, [stats.level, profile.characterId]);
 
   useEffect(() => {
+    if (prevCharIdRef.current !== profile.characterId) return;
     const delta = stats.exp - prevExpRef.current;
     if (delta !== 0) {
       prevExpRef.current = stats.exp;
-      setExpBurst({ delta, key: Date.now() });
-      const timer = window.setTimeout(() => setExpBurst(null), 950);
-      return () => window.clearTimeout(timer);
+      const nextId = ++particleIdRef.current;
+      const lane = (expLaneRef.current++ % 3) as 0 | 1 | 2;
+      setExpPulseKey(nextId);
+      setExpPulseActive(true);
+      setExpParticles((prev) => [...prev.slice(-4), { id: nextId, delta, lane }]);
+
+      if (expPulseTimeoutRef.current !== null) {
+        window.clearTimeout(expPulseTimeoutRef.current);
+      }
+      expPulseTimeoutRef.current = window.setTimeout(() => {
+        setExpPulseActive(false);
+        expPulseTimeoutRef.current = null;
+      }, 820);
+
+      const removeTimer = window.setTimeout(() => {
+        setExpParticles((prev) => prev.filter((item) => item.id !== nextId));
+        particleTimersRef.current.delete(removeTimer);
+      }, 1420);
+      particleTimersRef.current.add(removeTimer);
     }
-  }, [stats.exp]);
+  }, [stats.exp, profile.characterId]);
 
   useEffect(() => {
+    if (prevCharIdRef.current !== profile.characterId) return;
     const delta = stats.gold - prevGoldRef.current;
     if (delta !== 0) {
       prevGoldRef.current = stats.gold;
-      setGoldPulse(true);
-      setGoldBurst({ delta, key: Date.now() });
-      const pulseTimer = window.setTimeout(() => setGoldPulse(false), 680);
-      const burstTimer = window.setTimeout(() => setGoldBurst(null), 950);
-      return () => {
-        window.clearTimeout(pulseTimer);
-        window.clearTimeout(burstTimer);
-      };
+      const nextId = ++particleIdRef.current;
+      const lane = (goldLaneRef.current++ % 3) as 0 | 1 | 2;
+      setGoldPulseKey(nextId);
+      setGoldPulseState(delta > 0 ? 'gain' : 'spend');
+      setGoldParticles((prev) => [...prev.slice(-4), { id: nextId, delta, lane }]);
+
+      if (goldPulseTimeoutRef.current !== null) {
+        window.clearTimeout(goldPulseTimeoutRef.current);
+      }
+      goldPulseTimeoutRef.current = window.setTimeout(() => {
+        setGoldPulseState('idle');
+        goldPulseTimeoutRef.current = null;
+      }, 820);
+
+      const removeTimer = window.setTimeout(() => {
+        setGoldParticles((prev) => prev.filter((item) => item.id !== nextId));
+        particleTimersRef.current.delete(removeTimer);
+      }, 1420);
+      particleTimersRef.current.add(removeTimer);
     }
-  }, [stats.gold]);
+  }, [stats.gold, profile.characterId]);
 
   const expProgressPercent = Math.min(
     100,
@@ -470,92 +723,91 @@ export const TopHUD: React.FC<TopHUDProps> = ({
             </div>
 
             {/* EXP Bar */}
-            <div className="relative flex flex-col min-w-[88px] lg:min-w-[106px]">
-              {expBurst && expBurst.delta > 0 && (
-                <CounterSparkles key={`exp-spark-${expBurst.key}`} tone="teal" />
+            <div className="relative flex flex-col min-w-[88px] lg:min-w-[106px] overflow-visible">
+              {expPulseActive && (
+                <CounterSparkles key={`exp-spark-${expPulseKey}`} tone="teal" />
               )}
-              {expBurst && (
-                <span
-                  key={`exp-delta-${expBurst.key}`}
-                  className="pointer-events-none absolute -top-4 right-0 z-30 text-[10px] font-black font-mono tabular-nums text-teal-300 dawn:text-teal-700 drop-shadow-[0_0_8px_rgba(45,212,191,0.9)] animate-hud-delta-float"
-                >
-                  {expBurst.delta > 0 ? `+${expBurst.delta} EXP` : `${expBurst.delta} EXP`}
-                </span>
-              )}
-              <div className="flex items-center justify-between text-[11px] mb-1">
-                <span className="flex items-center gap-1 text-teal-400 dawn:text-teal-700 font-bold">
-                  <Sparkles
-                    className={`w-3 h-3 transition-transform ${
-                      expBurst ? 'text-teal-200 scale-125' : ''
-                    }`}
-                  />
-                  EXP
-                </span>
-                <span
-                  key={`exp-val-${expBurst?.key || 'idle'}`}
-                  className={`font-mono font-semibold tabular-nums text-[11px] inline-block ${
-                    expBurst
-                      ? 'text-teal-200 dawn:text-teal-800 animate-hud-exp-bounce'
-                      : 'text-slate-200 dawn:text-stone-800'
-                  }`}
-                >
-                  {stats.exp}/{nextExp}
-                </span>
-              </div>
+              <FloatingNumberParticles particles={expParticles} kind="exp" />
               <div
-                className={`w-full h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all duration-300 ${
-                  expBurst
-                    ? 'border-teal-400/80 shadow-[0_0_12px_rgba(45,212,191,0.5)]'
-                    : 'border-slate-700 dawn:border-stone-300'
-                }`}
+                key={`exp-pill-${expPulseKey}`}
+                className={`flex flex-col ${expPulseActive ? 'animate-hud-pill-bounce-teal' : ''}`}
               >
+                <div className="flex items-center justify-between text-[11px] mb-1">
+                  <span className="flex items-center gap-1 text-teal-400 dawn:text-teal-700 font-bold">
+                    <Sparkles
+                      className={`w-3 h-3 transition-transform duration-300 ${
+                        expPulseActive || expCounter.isRolling
+                          ? 'text-teal-200 dawn:text-teal-600 scale-125 rotate-12 drop-shadow-[0_0_6px_rgba(45,212,191,0.9)]'
+                          : ''
+                      }`}
+                    />
+                    EXP
+                  </span>
+                  <span
+                    key={`exp-val-${expPulseKey}`}
+                    className={`font-mono font-semibold tabular-nums text-[11px] inline-block transition-colors duration-200 ${
+                      expPulseActive || expCounter.isRolling
+                        ? 'text-teal-200 dawn:text-teal-800 drop-shadow-[0_0_8px_rgba(45,212,191,0.85)] animate-hud-exp-bounce'
+                        : 'text-slate-200 dawn:text-stone-800'
+                    }`}
+                  >
+                    {displayedExp.toLocaleString()}/{nextExp.toLocaleString()}
+                  </span>
+                </div>
                 <div
-                  className={`h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-cyan-300 transition-all duration-300 ${
-                    expBurst ? 'brightness-125' : ''
+                  className={`w-full h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all duration-300 ${
+                    expPulseActive || expCounter.isRolling
+                      ? 'border-teal-400/90 shadow-[0_0_16px_rgba(45,212,191,0.75)]'
+                      : 'border-slate-700 dawn:border-stone-300'
                   }`}
-                  style={{ width: `${expProgressPercent}%` }}
-                />
+                >
+                  <div
+                    className={`h-full bg-gradient-to-r from-teal-500 via-emerald-400 to-cyan-300 transition-all duration-500 ${
+                      expPulseActive || expCounter.isRolling ? 'brightness-125' : ''
+                    }`}
+                    style={{ width: `${expProgressPercent}%` }}
+                  />
+                </div>
               </div>
             </div>
 
             {/* Gold Coin */}
-            <div className="relative">
-              {goldBurst && goldBurst.delta > 0 && (
-                <CounterSparkles key={`gold-spark-${goldBurst.key}`} tone="amber" />
+            <div className="relative overflow-visible">
+              {goldPulseState !== 'idle' && (
+                <CounterSparkles
+                  key={`gold-spark-${goldPulseKey}`}
+                  tone={goldPulseState === 'gain' ? 'amber' : 'rose'}
+                />
               )}
-              {goldBurst && (
-                <span
-                  key={`gold-delta-${goldBurst.key}`}
-                  className={`pointer-events-none absolute -top-4 right-1 z-30 text-[10px] font-black font-mono tabular-nums animate-hud-delta-float ${
-                    goldBurst.delta > 0
-                      ? 'text-amber-300 dawn:text-amber-700 drop-shadow-[0_0_8px_rgba(251,191,36,0.9)]'
-                      : 'text-rose-300 dawn:text-rose-700 drop-shadow-[0_0_6px_rgba(244,63,94,0.75)]'
-                  }`}
-                >
-                  {goldBurst.delta > 0 ? `+${goldBurst.delta}G` : `${goldBurst.delta}G`}
-                </span>
-              )}
+              <FloatingNumberParticles particles={goldParticles} kind="gold" />
               <div
+                key={`gold-pill-${goldPulseKey}`}
                 className={`relative overflow-hidden flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 dawn:from-amber-100 dawn:via-yellow-50 dawn:to-amber-100 border border-amber-400/40 dawn:border-amber-400/80 text-amber-300 dawn:text-amber-900 font-bold text-xs lg:text-sm transition-transform ${
-                  goldPulse
-                    ? goldBurst && goldBurst.delta < 0
-                      ? 'animate-hud-counter-spend'
-                      : 'animate-hud-gold-burst'
+                  goldPulseState === 'gain'
+                    ? 'animate-hud-pill-bounce-amber border-amber-300 dawn:border-amber-500'
+                    : goldPulseState === 'spend'
+                    ? 'animate-hud-counter-spend border-rose-400/70'
                     : 'animate-gold-glow'
                 }`}
               >
-                <Coins className="w-3.5 h-3.5 text-amber-400 dawn:text-amber-600 fill-amber-500/20 animate-coin-glint relative z-10" />
+                <Coins
+                  className={`w-3.5 h-3.5 text-amber-400 dawn:text-amber-600 fill-amber-500/20 relative z-10 transition-transform duration-300 ${
+                    goldPulseState === 'gain' || (goldCounter.isRolling && goldCounter.direction === 'up')
+                      ? 'scale-125 -rotate-12 drop-shadow-[0_0_8px_rgba(251,191,36,0.95)]'
+                      : 'animate-coin-glint'
+                  }`}
+                />
                 <span
-                  key={`gold-val-${goldBurst?.key || 'idle'}`}
-                  className={`font-mono tabular-nums relative z-10 inline-block drop-shadow-[0_0_6px_rgba(251,191,36,0.35)] ${
-                    goldBurst
-                      ? goldBurst.delta > 0
-                        ? 'animate-hud-gold-bounce text-amber-100 dawn:text-amber-950'
-                        : 'animate-hud-counter-spend text-amber-200 dawn:text-amber-900'
-                      : ''
+                  key={`gold-val-${goldPulseKey}`}
+                  className={`font-mono tabular-nums relative z-10 inline-block transition-colors duration-200 ${
+                    goldPulseState === 'gain' || (goldCounter.isRolling && goldCounter.direction === 'up')
+                      ? 'animate-hud-gold-bounce text-amber-100 dawn:text-amber-950 drop-shadow-[0_0_10px_rgba(251,191,36,0.9)]'
+                      : goldPulseState === 'spend' || (goldCounter.isRolling && goldCounter.direction === 'down')
+                      ? 'animate-hud-counter-spend text-rose-200 dawn:text-rose-800'
+                      : 'drop-shadow-[0_0_6px_rgba(251,191,36,0.35)]'
                   }`}
                 >
-                  {stats.gold.toLocaleString()}
+                  {displayedGold.toLocaleString()}
                 </span>
               </div>
             </div>
@@ -793,27 +1045,36 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                 </span>
               </div>
 
-              <div className="relative">
-                {goldBurst && goldBurst.delta > 0 && (
-                  <CounterSparkles key={`m-gold-spark-${goldBurst.key}`} tone="amber" />
+              <div className="relative overflow-visible">
+                {goldPulseState !== 'idle' && (
+                  <CounterSparkles
+                    key={`m-gold-spark-${goldPulseKey}`}
+                    tone={goldPulseState === 'gain' ? 'amber' : 'rose'}
+                  />
                 )}
+                <FloatingNumberParticles particles={goldParticles} kind="gold" />
                 <div
+                  key={`m-gold-pill-${goldPulseKey}`}
                   className={`flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 dawn:from-amber-100 dawn:to-yellow-50 border border-amber-400/40 dawn:border-amber-400 text-amber-300 dawn:text-amber-900 text-xs font-bold ${
-                    goldPulse
-                      ? goldBurst && goldBurst.delta < 0
-                        ? 'animate-hud-counter-spend'
-                        : 'animate-hud-gold-burst'
+                    goldPulseState === 'gain'
+                      ? 'animate-hud-pill-bounce-amber border-amber-300 dawn:border-amber-500'
+                      : goldPulseState === 'spend'
+                      ? 'animate-hud-counter-spend border-rose-400/70'
                       : 'animate-gold-glow'
                   }`}
                 >
                   <Coins className="w-3 h-3 text-amber-400 dawn:text-amber-600 fill-amber-400/30 animate-coin-glint" />
                   <span
-                    key={`m-gold-val-${goldBurst?.key || 'idle'}`}
+                    key={`m-gold-val-${goldPulseKey}`}
                     className={`font-mono text-[11px] tabular-nums inline-block ${
-                      goldBurst && goldBurst.delta > 0 ? 'animate-hud-gold-bounce' : ''
+                      goldPulseState === 'gain' || (goldCounter.isRolling && goldCounter.direction === 'up')
+                        ? 'animate-hud-gold-bounce text-amber-100 dawn:text-amber-950 drop-shadow-[0_0_8px_rgba(251,191,36,0.85)]'
+                        : goldPulseState === 'spend'
+                        ? 'text-rose-200 dawn:text-rose-800'
+                        : ''
                     }`}
                   >
-                    {stats.gold.toLocaleString()}
+                    {displayedGold.toLocaleString()}
                   </span>
                 </div>
               </div>
@@ -857,16 +1118,16 @@ export const TopHUD: React.FC<TopHUDProps> = ({
           </div>
 
           {/* Mobile Quick Audio & EXP Bar Row */}
-          <div className="relative mt-2 flex items-center gap-2">
+          <div className="relative mt-2 flex items-center gap-2 overflow-visible">
             <div
               className={`flex-1 h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all ${
-                expBurst
-                  ? 'border-teal-400/80 shadow-[0_0_10px_rgba(45,212,191,0.5)]'
+                expPulseActive
+                  ? 'border-teal-400/90 shadow-[0_0_12px_rgba(45,212,191,0.6)]'
                   : 'border-slate-800 dawn:border-stone-300'
               }`}
             >
               <div
-                className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-300"
+                className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-500"
                 style={{ width: `${expProgressPercent}%` }}
               />
             </div>
@@ -884,19 +1145,20 @@ export const TopHUD: React.FC<TopHUDProps> = ({
               <span>SFX</span>
             </button>
 
-            <div className="relative shrink-0">
-              {expBurst && expBurst.delta > 0 && (
-                <CounterSparkles key={`m-exp-spark-${expBurst.key}`} tone="teal" />
+            <div className="relative shrink-0 overflow-visible">
+              {expPulseActive && (
+                <CounterSparkles key={`m-exp-spark-${expPulseKey}`} tone="teal" />
               )}
+              <FloatingNumberParticles particles={expParticles} kind="exp" />
               <span
-                key={`m-exp-val-${expBurst?.key || 'idle'}`}
+                key={`m-exp-val-${expPulseKey}`}
                 className={`text-[10px] font-mono font-bold tabular-nums inline-block ${
-                  expBurst
-                    ? 'text-teal-200 dawn:text-teal-800 animate-hud-exp-bounce'
+                  expPulseActive || expCounter.isRolling
+                    ? 'text-teal-200 dawn:text-teal-800 drop-shadow-[0_0_8px_rgba(45,212,191,0.85)] animate-hud-exp-bounce'
                     : 'text-teal-400/90 dawn:text-teal-700'
                 }`}
               >
-                {stats.exp} EXP
+                {displayedExp.toLocaleString()} EXP
               </span>
             </div>
           </div>

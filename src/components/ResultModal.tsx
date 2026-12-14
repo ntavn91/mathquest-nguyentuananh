@@ -4,6 +4,7 @@
  */
 
 import React, { useEffect } from 'react';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 import {
   CheckCircle2,
   XCircle,
@@ -38,6 +39,14 @@ export type ResultType =
   | 'parallel_correct'
   | 'parallel_wrong';
 
+export interface TalentResultHighlights {
+  critMultiplier?: number;
+  expBonusPct?: number;
+  goldBonusPct?: number;
+  aegisBlocked?: boolean;
+  streakHealed?: boolean;
+}
+
 interface ResultModalProps {
   type: ResultType;
   expGained: number;
@@ -45,6 +54,7 @@ interface ResultModalProps {
   hpLost: number;
   gameMode: GameMode;
   speedrunResult?: SpeedrunEvaluation | null;
+  talentHighlights?: TalentResultHighlights | null;
   canUseSecondChance: boolean;
   onUseSecondChance: () => void;
   onContinue: () => void;
@@ -59,6 +69,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   hpLost,
   gameMode,
   speedrunResult,
+  talentHighlights,
   canUseSecondChance,
   onUseSecondChance,
   onContinue,
@@ -80,7 +91,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
   }, [isSuccess, expGained, goldGained]);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden">
+    <ModalBackdrop className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden">
       {/* Chapter Background Behind Result */}
       {bgImage && (
         <img
@@ -96,7 +107,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
       <div className="absolute inset-0 bg-slate-950/45 dawn:bg-stone-900/35 backdrop-blur-xs pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(15,23,42,0.7)_100%)] dawn:bg-[radial-gradient(ellipse_at_center,transparent_45%,rgba(45,28,12,0.45)_100%)] pointer-events-none" />
 
-      <div className="max-w-md w-full bg-[#1C293B]/95 dawn:bg-[#fffaf0]/97 backdrop-blur-md border border-purple-500/40 dawn:border-amber-400/80 rounded-3xl p-6 sm:p-8 shadow-2xl dawn:shadow-amber-950/20 text-center animate-in fade-in zoom-in-95 relative z-10 overflow-hidden">
+      <ModalSpringDialog className="max-w-md w-full bg-[#1C293B]/95 dawn:bg-[#fffaf0]/97 backdrop-blur-md border border-purple-500/40 dawn:border-amber-400/80 rounded-3xl p-6 sm:p-8 shadow-2xl dawn:shadow-amber-950/20 text-center relative z-10 overflow-hidden">
         {/* Status Presentation */}
         {isSuccess ? (
           <div className="relative mb-4 flex flex-col items-center justify-center">
@@ -115,9 +126,33 @@ export const ResultModal: React.FC<ResultModalProps> = ({
               </div>
 
               {gameMode === 'challenge' && type === 'correct' && (
-                <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase mb-3 shadow">
+                <div className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-black text-[10px] tracking-wider uppercase mb-2 shadow">
                   <Flame className="w-3 h-3" />
                   <span>2x CHALLENGE BONUS ACTIVE!</span>
+                </div>
+              )}
+
+              {talentHighlights?.critMultiplier && type === 'correct' && (
+                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-gradient-to-r from-purple-600 via-fuchsia-500 to-amber-500 text-white font-black text-[10px] tracking-wider uppercase mb-2 shadow-lg shadow-purple-500/40">
+                  <Zap className="w-3 h-3 fill-amber-200 text-amber-200" />
+                  <span>TALENT CRITICAL STRIKE · {talentHighlights.critMultiplier.toFixed(2)}x REWARDS!</span>
+                </div>
+              )}
+
+              {(talentHighlights?.expBonusPct || talentHighlights?.streakHealed) && type === 'correct' && (
+                <div className="flex items-center justify-center gap-1.5 flex-wrap mb-2.5">
+                  {talentHighlights.expBonusPct && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/20 dawn:bg-teal-100 border border-cyan-400/50 dawn:border-teal-400 text-cyan-200 dawn:text-teal-900 font-bold text-[10px]">
+                      <Sparkles className="w-2.5 h-2.5" />
+                      +{talentHighlights.expBonusPct}% Talent EXP
+                    </span>
+                  )}
+                  {talentHighlights.streakHealed && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 dawn:bg-emerald-100 border border-emerald-400/50 dawn:border-emerald-500 text-emerald-200 dawn:text-emerald-900 font-bold text-[10px]">
+                      <Heart className="w-2.5 h-2.5 fill-current" />
+                      Immortal Scholar +1 HP
+                    </span>
+                  )}
                 </div>
               )}
 
@@ -167,7 +202,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             : type === 'parallel_correct'
             ? 'PARALLEL WORLD PURIFIED!'
             : type === 'shield_saved'
-            ? 'PROTECTED BY HEARTGUARD!'
+            ? talentHighlights?.aegisBlocked
+              ? 'DEFLECTED BY AEGIS WARD!'
+              : 'PROTECTED BY HEARTGUARD!'
             : type === 'skipped'
             ? 'STAGE SAFELY SKIPPED'
             : type === 'timeout'
@@ -182,7 +219,9 @@ export const ResultModal: React.FC<ResultModalProps> = ({
             : type === 'parallel_correct'
             ? 'This previously missed question has been completely purified and removed from the Parallel World!'
             : type === 'shield_saved'
-            ? 'Heartguard Talisman absorbed the backlash! You lost no HP, advanced the stage, and avoided the Parallel World.'
+            ? talentHighlights?.aegisBlocked
+              ? 'Your Aegis Ward talent passively deflected the backlash! You lost 0 HP, advanced the stage, and avoided the Parallel World.'
+              : 'Heartguard Talisman absorbed the backlash! You lost no HP, advanced the stage, and avoided the Parallel World.'
             : type === 'skipped'
             ? 'Your Stage Pass Token opened a safe path forward to the next challenge.'
             : type === 'timeout'
@@ -377,7 +416,7 @@ export const ResultModal: React.FC<ResultModalProps> = ({
         >
           <span>{isGameOver ? 'CONTINUE (GAME OVER)' : 'CONTINUE JOURNEY →'}</span>
         </button>
-      </div>
-    </div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

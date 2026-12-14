@@ -7,6 +7,7 @@ import React from 'react';
 import { Skull, RotateCcw, UserPlus, Sparkles, Layers, Printer } from 'lucide-react';
 import { CharacterData } from '../types/game';
 import { sound } from '../utils/sound';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 
 interface GameOverModalProps {
   character: CharacterData;
@@ -22,8 +23,8 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
   onOpenResultReport,
 }) => {
   return (
-    <div className="fixed inset-0 z-50 bg-[#101827]/95 dawn:bg-[#f5ede0]/85 backdrop-blur-xl flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-[#1C293B] dawn:bg-[#fffaf0] border border-rose-600/50 dawn:border-rose-400 rounded-3xl p-6 sm:p-8 shadow-2xl dawn:shadow-rose-950/15 text-center animate-in zoom-in-95">
+    <ModalBackdrop className="fixed inset-0 z-50 bg-[#101827]/95 dawn:bg-[#f5ede0]/85 backdrop-blur-xl flex items-center justify-center p-4">
+      <ModalSpringDialog className="max-w-md w-full bg-[#1C293B] dawn:bg-[#fffaf0] border border-rose-600/50 dawn:border-rose-400 rounded-3xl p-6 sm:p-8 shadow-2xl dawn:shadow-rose-950/15 text-center">
         <div className="w-16 h-16 rounded-2xl bg-rose-950/80 dawn:bg-rose-100 border-2 border-rose-500 flex items-center justify-center text-rose-500 dawn:text-rose-700 mx-auto mb-4 shadow-xl shadow-rose-950/50 dawn:shadow-rose-900/15">
           <Skull className="w-9 h-9" />
         </div>
@@ -97,7 +98,7 @@ export const GameOverModal: React.FC<GameOverModalProps> = ({
             <span>BACK TO PROFILES</span>
           </button>
         </div>
-      </div>
-    </div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

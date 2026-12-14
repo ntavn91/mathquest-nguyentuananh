@@ -35,6 +35,12 @@ import {
 } from './utils/questionEngine';
 import { triggerRewardParticles } from './utils/particles';
 import { appendBattleLog, createBattleLogEntry } from './utils/battleLog';
+import {
+  canUpgradeTalent,
+  computeTalentBonuses,
+  getTalentRank,
+  TALENT_MAP,
+} from './data/talents';
 
 // Components
 import { WelcomeScreen } from './components/WelcomeScreen';
@@ -143,6 +149,13 @@ export default function App() {
   const [goldGained, setGoldGained] = useState<number>(0);
   const [hpLost, setHpLost] = useState<number>(0);
   const [speedrunResult, setSpeedrunResult] = useState<SpeedrunEvaluation | null>(null);
+  const [talentHighlights, setTalentHighlights] = useState<{
+    critMultiplier?: number;
+    expBonusPct?: number;
+    goldBonusPct?: number;
+    aegisBlocked?: boolean;
+    streakHealed?: boolean;
+  } | null>(null);
 
   // Story Modal state
   const [storyContent, setStoryContent] = useState<{
@@ -623,7 +636,10 @@ export default function App() {
       const parallelStageKey = `${currentFailedRecord.sourceChapterId}-${currentFailedRecord.sourceStageId}`;
       // Parallel World Resolution
       if (isCorrect) {
-        sound.playCorrect();
+        sound.playCorrect(undefined, {
+          streak: (activeChar.records?.currentStreak || 0) + 1,
+          isChallenge: currentMode === 'challenge',
+        });
         setSaveData((prev) => {
           const char = prev.characters[prev.activeCharacterId!];
           const prevRecs = char.records || {
@@ -764,9 +780,9 @@ export default function App() {
     }
 
     // Main Journey Resolution
-    if (isCorrect) {
-      sound.playCorrect();
+    const talentBonuses = computeTalentBonuses(activeChar);
 
+    if (isCorrect) {
       const stageKey = `${activeChapterId}-${activeStageId}`;
       const isReplay = activeChar.journey.completedStages.includes(stageKey);
 
@@ -775,10 +791,37 @@ export default function App() {
 
       // Normal Mode: First clear = 100 EXP / 100 Gold; Replay = 10 EXP / 10 Gold
       // Challenge Mode: Double rewards (2x EXP & 2x Gold)
-      const baseExp =
+      const rawBaseExp =
         (isReplay ? (hasAncientTome ? 12 : 10) : hasAncientTome ? 115 : 100) * modeMultiplier;
-      const baseGoldCore =
+      const rawBaseGoldCore =
         (isReplay ? (hasLuckyPouch ? 11 : 10) : hasLuckyPouch ? 110 : 100) * modeMultiplier;
+
+      // Apply Talent Tree passive EXP/Gold multipliers & Critical Strike chance roll
+      const previewNextStreak = (activeChar.records?.currentStreak || 0) + 1;
+      const streakExpBonus = Math.min(
+        talentBonuses.maxStreakExpBonus,
+        talentBonuses.streakExpPerWin * previewNextStreak
+      );
+      const totalTalentExpBonus = talentBonuses.expMultiplierBonus + streakExpBonus;
+      const totalTalentGoldBonus = talentBonuses.goldMultiplierBonus;
+
+      const effectiveCritChance = Math.min(
+        0.95,
+        talentBonuses.critChance +
+          (currentIsBoss || activeCardType === 'dark' ? talentBonuses.bossDarkExtraCritChance : 0)
+      );
+      const didTalentCrit = effectiveCritChance > 0 && Math.random() < effectiveCritChance;
+      const critFactor = didTalentCrit ? talentBonuses.critRewardMultiplier : 1;
+
+      sound.playCorrect(undefined, {
+        streak: previewNextStreak,
+        isCrit: didTalentCrit,
+        isBoss: currentIsBoss,
+        isChallenge: currentMode === 'challenge',
+      });
+
+      const baseExp = Math.round(rawBaseExp * (1 + totalTalentExpBonus) * critFactor);
+      const baseGoldCore = Math.round(rawBaseGoldCore * (1 + totalTalentGoldBonus) * critFactor);
 
       // Speedrun Timer evaluation & bonus gold calculation
       const isSpeedrunActive = Boolean(activeChar.speedrunMode) && typeof elapsedMs === 'number';
@@ -805,7 +848,12 @@ export default function App() {
       const hpGain = levelsDiff > 0 ? levelsDiff * hpPerLevel : 0;
 
       const newMaxHp = activeChar.stats.maxHp + hpGain;
-      const newHp = Math.min(newMaxHp, activeChar.stats.hp + hpGain);
+      const preHealHp = Math.min(newMaxHp, activeChar.stats.hp + hpGain);
+      const streakHealed =
+        talentBonuses.streakHealEnabled &&
+        previewNextStreak % 3 === 0 &&
+        preHealHp < newMaxHp;
+      const newHp = streakHealed ? Math.min(newMaxHp, preHealHp + 1) : preHealHp;
 
       if (levelGained) {
         setLevelUpData({
@@ -869,7 +917,7 @@ export default function App() {
           streakAfter: nextStreak,
           expDelta: baseExp,
           goldDelta: baseGold,
-          hpDelta: 0,
+          hpDelta: streakHealed ? 1 : 0,
           elapsedMs,
         });
 
@@ -934,14 +982,28 @@ export default function App() {
       setGoldGained(baseGold);
       setHpLost(0);
       setSpeedrunResult(speedEval);
+      setTalentHighlights(
+        didTalentCrit || totalTalentExpBonus > 0 || totalTalentGoldBonus > 0 || streakHealed
+          ? {
+              critMultiplier: didTalentCrit ? talentBonuses.critRewardMultiplier : undefined,
+              expBonusPct: totalTalentExpBonus > 0 ? Math.round(totalTalentExpBonus * 100) : undefined,
+              goldBonusPct: totalTalentGoldBonus > 0 ? Math.round(totalTalentGoldBonus * 100) : undefined,
+              streakHealed,
+            }
+          : null
+      );
     } else {
       // Wrong or timeout
       setSpeedrunResult(null);
       sound.playWrong();
 
       const stageKey = `${activeChapterId}-${activeStageId}`;
+      const aegisBlocked =
+        !hasShield &&
+        talentBonuses.aegisWardChance > 0 &&
+        Math.random() < talentBonuses.aegisWardChance;
 
-      if (hasShield) {
+      if (hasShield || aegisBlocked) {
         setSaveData((prev) => {
           const char = prev.characters[prev.activeCharacterId!];
           const completed = char.journey.completedStages.includes(stageKey)
@@ -1012,7 +1074,9 @@ export default function App() {
         setExpGained(0);
         setGoldGained(0);
         setHpLost(0);
+        setTalentHighlights(aegisBlocked ? { aegisBlocked: true } : null);
       } else {
+        setTalentHighlights(null);
         const newHp = Math.max(0, activeChar.stats.hp - 1);
         const stages = STAGES_BY_CHAPTER[activeChapterId] || [];
         const currentStage = stages.find((s) => s.stageId === activeStageId) || stages[0];
@@ -1166,7 +1230,6 @@ export default function App() {
     });
 
     if (levelsDiff > 0) {
-      sound.playLevelUp();
       setLevelUpData({
         level: newLevel,
         title: newTitle,
@@ -1461,6 +1524,85 @@ export default function App() {
     });
   };
 
+  // Unlock or upgrade a node in the Hero Talent Tree
+  const handleUpgradeTalent = (talentId: string) => {
+    if (!activeChar || !canUpgradeTalent(activeChar, talentId)) return;
+    const nodeDef = TALENT_MAP[talentId];
+    if (!nodeDef) return;
+
+    setSaveData((prev) => {
+      if (!prev.activeCharacterId) return prev;
+      const char = prev.characters[prev.activeCharacterId];
+      if (!char || !canUpgradeTalent(char, talentId)) return prev;
+
+      const currentRank = getTalentRank(char, talentId);
+      const nextRanks = {
+        ...(char.talents?.ranks || {}),
+        [talentId]: currentRank + 1,
+      };
+
+      const isVitality = talentId === 'vital_bastion';
+      const nextMaxHp = isVitality ? char.stats.maxHp + 1 : char.stats.maxHp;
+      const nextHp = isVitality ? Math.min(nextMaxHp, char.stats.hp + 1) : char.stats.hp;
+
+      return {
+        ...prev,
+        characters: {
+          ...prev.characters,
+          [char.profile.characterId]: {
+            ...char,
+            stats: {
+              ...char.stats,
+              maxHp: nextMaxHp,
+              hp: nextHp,
+            },
+            talents: {
+              ...char.talents,
+              ranks: nextRanks,
+            },
+          },
+        },
+      };
+    });
+
+    showToast(`Unlocked ${nodeDef.name}! Passive talent buff is now active.`, 'success');
+  };
+
+  // Reset all spent Skill Points in the Hero Talent Tree
+  const handleResetTalents = () => {
+    if (!activeChar) return;
+    setSaveData((prev) => {
+      if (!prev.activeCharacterId) return prev;
+      const char = prev.characters[prev.activeCharacterId];
+      if (!char) return prev;
+
+      const prevVitalityRanks = getTalentRank(char, 'vital_bastion');
+      const nextMaxHp = Math.max(3, char.stats.maxHp - prevVitalityRanks);
+      const nextHp = Math.min(nextMaxHp, Math.max(1, char.stats.hp));
+
+      return {
+        ...prev,
+        characters: {
+          ...prev.characters,
+          [char.profile.characterId]: {
+            ...char,
+            stats: {
+              ...char.stats,
+              maxHp: nextMaxHp,
+              hp: nextHp,
+            },
+            talents: {
+              ranks: {},
+              respecCount: (char.talents?.respecCount || 0) + 1,
+            },
+          },
+        },
+      };
+    });
+
+    showToast('Talent Tree reset! All Skill Points have been refunded.', 'success');
+  };
+
   // Add new custom title (consumes 1 freedom_seal)
   const handleAddNewCustomTitle = (newTitle: string) => {
     if (!activeChar) return;
@@ -1723,6 +1865,8 @@ export default function App() {
                 onAddNewCustomTitle={handleAddNewCustomTitle}
                 onSelectCustomTitle={handleSelectCustomTitle}
                 onOpenResultReport={() => setShowResultReport(true)}
+                onUpgradeTalent={handleUpgradeTalent}
+                onResetTalents={handleResetTalents}
               />
             )}
 
@@ -1798,6 +1942,7 @@ export default function App() {
                 hpLost={hpLost}
                 gameMode={activeChar.gameMode || 'normal'}
                 speedrunResult={speedrunResult}
+                talentHighlights={talentHighlights}
                 canUseSecondChance={
                   !isSecondChanceAttempt &&
                   (resultType === 'wrong' || resultType === 'timeout') &&

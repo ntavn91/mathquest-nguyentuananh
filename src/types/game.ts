@@ -206,6 +206,11 @@ export interface DailyQuestState {
   lastActiveDateKey?: string;
 }
 
+export interface CharacterTalents {
+  ranks: Record<string, number>;
+  respecCount?: number;
+}
+
 export interface CharacterData {
   profile: CharacterProfile;
   stats: CharacterStats;
@@ -214,6 +219,7 @@ export interface CharacterData {
   records?: CharacterRecords;
   dailyQuests?: DailyQuestState;
   achievements?: Record<string, UnlockedAchievementRecord>;
+  talents?: CharacterTalents;
   titles: {
     systemTitleId: string;
     customTitle: string | null;

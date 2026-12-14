@@ -69,6 +69,22 @@ export const CORRECT_SFX_PRESETS: SfxPresetInfo<Exclude<CorrectSfxPreset, 'custo
   { id: 'arcade_victory', label: 'Pixel Power-Up', subtitle: 'Upbeat retro victory' },
 ];
 
+export type ModalSfxPreset =
+  | 'arcane_portal'
+  | 'crystal_bloom'
+  | 'parchment_unfurl'
+  | 'celestial_veil'
+  | 'retro_warp'
+  | 'custom';
+
+export const MODAL_SFX_PRESETS: SfxPresetInfo<Exclude<ModalSfxPreset, 'custom'>>[] = [
+  { id: 'arcane_portal', label: 'Arcane Portal', subtitle: 'Ethereal whoosh & rune shimmer' },
+  { id: 'crystal_bloom', label: 'Crystal Bloom', subtitle: 'Rising & settling quartz chime' },
+  { id: 'parchment_unfurl', label: 'Tome Scroll', subtitle: 'Warm wooden unfurl & hush' },
+  { id: 'celestial_veil', label: 'Celestial Veil', subtitle: 'Luminous astral harmonic swell' },
+  { id: 'retro_warp', label: 'Pixel Menu', subtitle: 'Snappy 8-bit pop & dismiss' },
+];
+
 const VALID_CLICK_PRESETS = new Set<ClickSfxPreset>([
   ...CLICK_SFX_PRESETS.map((p) => p.id),
   'custom',
@@ -76,6 +92,11 @@ const VALID_CLICK_PRESETS = new Set<ClickSfxPreset>([
 
 const VALID_CORRECT_PRESETS = new Set<CorrectSfxPreset>([
   ...CORRECT_SFX_PRESETS.map((p) => p.id),
+  'custom',
+]);
+
+const VALID_MODAL_PRESETS = new Set<ModalSfxPreset>([
+  ...MODAL_SFX_PRESETS.map((p) => p.id),
   'custom',
 ]);
 
@@ -94,15 +115,22 @@ class SoundEngine {
   private ambientPreset: AmbientTrackPreset = 'auto';
   private clickSfxPreset: ClickSfxPreset = 'arcane_crystal';
   private correctSfxPreset: CorrectSfxPreset = 'celestial_arpeggio';
+  private modalSfxPreset: ModalSfxPreset = 'arcane_portal';
   private customClickAudioUrl: string | null = null;
   private customClickAudioName: string | null = null;
   private customCorrectAudioUrl: string | null = null;
   private customCorrectAudioName: string | null = null;
+  private customModalOpenAudioUrl: string | null = null;
+  private customModalOpenAudioName: string | null = null;
+  private customModalCloseAudioUrl: string | null = null;
+  private customModalCloseAudioName: string | null = null;
   private isBgmPlaying: boolean = false;
   private customAudio: HTMLAudioElement | null = null;
   private isCustomBgmPlaying: boolean = false;
   private lastSfxTimestamp: number = 0;
   private lastVolumeTickTimestamp: number = 0;
+  private lastModalOpenTimestamp: number = 0;
+  private lastModalCloseTimestamp: number = 0;
 
   constructor() {
     try {
@@ -151,6 +179,29 @@ class SoundEngine {
           savedCorrectPreset === 'custom' && !this.customCorrectAudioUrl
             ? 'celestial_arpeggio'
             : savedCorrectPreset;
+      }
+
+      const savedModalPreset = localStorage.getItem('mq_sfx_modal_preset') as ModalSfxPreset | null;
+      const savedCustomModalOpenData = localStorage.getItem('mq_sfx_modal_open_custom_data');
+      const savedCustomModalOpenName = localStorage.getItem('mq_sfx_modal_open_custom_name');
+      if (savedCustomModalOpenData) {
+        this.customModalOpenAudioUrl = savedCustomModalOpenData;
+        this.customModalOpenAudioName = savedCustomModalOpenName || 'Custom Open';
+      }
+      const savedCustomModalCloseData = localStorage.getItem('mq_sfx_modal_close_custom_data');
+      const savedCustomModalCloseName = localStorage.getItem('mq_sfx_modal_close_custom_name');
+      if (savedCustomModalCloseData) {
+        this.customModalCloseAudioUrl = savedCustomModalCloseData;
+        this.customModalCloseAudioName = savedCustomModalCloseName || 'Custom Close';
+      }
+      if (savedModalPreset && VALID_MODAL_PRESETS.has(savedModalPreset)) {
+        const hasAnyCustomModal = Boolean(
+          this.customModalOpenAudioUrl || this.customModalCloseAudioUrl
+        );
+        this.modalSfxPreset =
+          savedModalPreset === 'custom' && !hasAnyCustomModal
+            ? 'arcane_portal'
+            : savedModalPreset;
       }
     } catch {
       // Ignore storage access errors
@@ -370,6 +421,27 @@ class SoundEngine {
     }
   }
 
+  public getModalSfxPreset(): ModalSfxPreset {
+    return this.modalSfxPreset;
+  }
+
+  public setModalSfxPreset(preset: ModalSfxPreset) {
+    if (!VALID_MODAL_PRESETS.has(preset)) return;
+    if (
+      preset === 'custom' &&
+      !this.customModalOpenAudioUrl &&
+      !this.customModalCloseAudioUrl
+    ) {
+      return;
+    }
+    this.modalSfxPreset = preset;
+    try {
+      localStorage.setItem('mq_sfx_modal_preset', preset);
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
   public getCustomClickAudioName(): string | null {
     return this.customClickAudioName;
   }
@@ -378,8 +450,16 @@ class SoundEngine {
     return this.customCorrectAudioName;
   }
 
+  public getCustomModalOpenAudioName(): string | null {
+    return this.customModalOpenAudioName;
+  }
+
+  public getCustomModalCloseAudioName(): string | null {
+    return this.customModalCloseAudioName;
+  }
+
   public setCustomSfxAudio(
-    kind: 'click' | 'correct',
+    kind: 'click' | 'correct' | 'modal_open' | 'modal_close',
     audioUrl: string,
     fileName: string,
     persistDataUrl: boolean = true
@@ -399,7 +479,7 @@ class SoundEngine {
       } catch {
         // Ignore quota errors (still works for current session)
       }
-    } else {
+    } else if (kind === 'correct') {
       this.customCorrectAudioUrl = audioUrl;
       this.customCorrectAudioName = fileName;
       this.correctSfxPreset = 'custom';
@@ -414,10 +494,40 @@ class SoundEngine {
       } catch {
         // Ignore quota errors (still works for current session)
       }
+    } else if (kind === 'modal_open') {
+      this.customModalOpenAudioUrl = audioUrl;
+      this.customModalOpenAudioName = fileName;
+      this.modalSfxPreset = 'custom';
+      try {
+        localStorage.setItem('mq_sfx_modal_preset', 'custom');
+        localStorage.setItem('mq_sfx_modal_open_custom_name', fileName);
+        if (persistDataUrl) {
+          localStorage.setItem('mq_sfx_modal_open_custom_data', audioUrl);
+        } else {
+          localStorage.removeItem('mq_sfx_modal_open_custom_data');
+        }
+      } catch {
+        // Ignore quota errors
+      }
+    } else {
+      this.customModalCloseAudioUrl = audioUrl;
+      this.customModalCloseAudioName = fileName;
+      this.modalSfxPreset = 'custom';
+      try {
+        localStorage.setItem('mq_sfx_modal_preset', 'custom');
+        localStorage.setItem('mq_sfx_modal_close_custom_name', fileName);
+        if (persistDataUrl) {
+          localStorage.setItem('mq_sfx_modal_close_custom_data', audioUrl);
+        } else {
+          localStorage.removeItem('mq_sfx_modal_close_custom_data');
+        }
+      } catch {
+        // Ignore quota errors
+      }
     }
   }
 
-  public clearCustomSfxAudio(kind: 'click' | 'correct') {
+  public clearCustomSfxAudio(kind: 'click' | 'correct' | 'modal_open' | 'modal_close') {
     if (kind === 'click') {
       this.customClickAudioUrl = null;
       this.customClickAudioName = null;
@@ -431,7 +541,7 @@ class SoundEngine {
       } catch {
         // Ignore storage errors
       }
-    } else {
+    } else if (kind === 'correct') {
       this.customCorrectAudioUrl = null;
       this.customCorrectAudioName = null;
       if (this.correctSfxPreset === 'custom') {
@@ -441,6 +551,32 @@ class SoundEngine {
         localStorage.removeItem('mq_sfx_correct_custom_data');
         localStorage.removeItem('mq_sfx_correct_custom_name');
         localStorage.setItem('mq_sfx_correct_preset', this.correctSfxPreset);
+      } catch {
+        // Ignore storage errors
+      }
+    } else if (kind === 'modal_open') {
+      this.customModalOpenAudioUrl = null;
+      this.customModalOpenAudioName = null;
+      if (this.modalSfxPreset === 'custom' && !this.customModalCloseAudioUrl) {
+        this.modalSfxPreset = 'arcane_portal';
+      }
+      try {
+        localStorage.removeItem('mq_sfx_modal_open_custom_data');
+        localStorage.removeItem('mq_sfx_modal_open_custom_name');
+        localStorage.setItem('mq_sfx_modal_preset', this.modalSfxPreset);
+      } catch {
+        // Ignore storage errors
+      }
+    } else {
+      this.customModalCloseAudioUrl = null;
+      this.customModalCloseAudioName = null;
+      if (this.modalSfxPreset === 'custom' && !this.customModalOpenAudioUrl) {
+        this.modalSfxPreset = 'arcane_portal';
+      }
+      try {
+        localStorage.removeItem('mq_sfx_modal_close_custom_data');
+        localStorage.removeItem('mq_sfx_modal_close_custom_name');
+        localStorage.setItem('mq_sfx_modal_preset', this.modalSfxPreset);
       } catch {
         // Ignore storage errors
       }
@@ -481,6 +617,248 @@ class SoundEngine {
 
   public previewClickSfx(preset?: ClickSfxPreset) {
     this.playClick('primary', preset);
+  }
+
+  // Smooth, atmospheric modal open/close sound effects (synthesized presets or user-uploaded clips)
+  public playModalOpen(presetOverride?: ModalSfxPreset, skipDebounce: boolean = false) {
+    const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!skipDebounce && nowMs - this.lastModalOpenTimestamp < 85) return;
+    this.lastModalOpenTimestamp = nowMs;
+    this.markSfxPlayed();
+
+    const activePreset = presetOverride || this.modalSfxPreset;
+    if (activePreset === 'custom' && this.customModalOpenAudioUrl) {
+      this.playCustomClip(this.customModalOpenAudioUrl, () =>
+        this.synthesizeModalPreset('arcane_portal', 'open')
+      );
+      return;
+    }
+
+    const synthPreset: Exclude<ModalSfxPreset, 'custom'> =
+      activePreset === 'custom' ? 'arcane_portal' : activePreset;
+    this.synthesizeModalPreset(synthPreset, 'open');
+  }
+
+  public playModalClose(presetOverride?: ModalSfxPreset, skipDebounce: boolean = false) {
+    const nowMs = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    if (!skipDebounce && nowMs - this.lastModalCloseTimestamp < 85) return;
+    this.lastModalCloseTimestamp = nowMs;
+    this.markSfxPlayed();
+
+    const activePreset = presetOverride || this.modalSfxPreset;
+    if (activePreset === 'custom' && this.customModalCloseAudioUrl) {
+      this.playCustomClip(this.customModalCloseAudioUrl, () =>
+        this.synthesizeModalPreset('arcane_portal', 'close')
+      );
+      return;
+    }
+
+    const synthPreset: Exclude<ModalSfxPreset, 'custom'> =
+      activePreset === 'custom' ? 'arcane_portal' : activePreset;
+    this.synthesizeModalPreset(synthPreset, 'close');
+  }
+
+  public previewModalOpenSfx(preset?: ModalSfxPreset) {
+    this.playModalOpen(preset, true);
+  }
+
+  public previewModalCloseSfx(preset?: ModalSfxPreset) {
+    this.playModalClose(preset, true);
+  }
+
+  private synthesizeModalPreset(
+    preset: Exclude<ModalSfxPreset, 'custom'>,
+    action: 'open' | 'close'
+  ) {
+    this.withAudioContext((ctx, dest) => {
+      try {
+        const now = ctx.currentTime;
+        const isOpen = action === 'open';
+        const vol = this.volume;
+
+        if (preset === 'crystal_bloom') {
+          // Rising or descending luminous quartz chime triad
+          const notes = isOpen ? [523.25, 659.25, 987.77] : [783.99, 587.33, 392.0];
+          notes.forEach((freq, idx) => {
+            const start = now + idx * (isOpen ? 0.038 : 0.032);
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, start);
+            osc.frequency.exponentialRampToValueAtTime(
+              freq * (isOpen ? 1.012 : 0.985),
+              start + 0.22
+            );
+
+            gain.gain.setValueAtTime(0.0008, start);
+            gain.gain.linearRampToValueAtTime(vol * (isOpen ? 0.22 : 0.17) * (1 - idx * 0.12), start + 0.012);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + (isOpen ? 0.28 : 0.21));
+
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start(start);
+            osc.stop(start + 0.3);
+          });
+          return;
+        }
+
+        if (preset === 'parchment_unfurl') {
+          // Soft filtered breath/scroll sweep + warm wooden tap
+          const duration = isOpen ? 0.2 : 0.16;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const noiseBuf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = noiseBuf.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            const env = Math.sin((i / bufferSize) * Math.PI);
+            data[i] = (Math.random() * 2 - 1) * env * 0.55;
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = noiseBuf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.Q.setValueAtTime(1.8, now);
+          filter.frequency.setValueAtTime(isOpen ? 680 : 1450, now);
+          filter.frequency.exponentialRampToValueAtTime(isOpen ? 1750 : 520, now + duration);
+
+          const noiseGain = ctx.createGain();
+          noiseGain.gain.setValueAtTime(0.001, now);
+          noiseGain.gain.linearRampToValueAtTime(vol * 0.26, now + duration * 0.35);
+          noiseGain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          noise.connect(filter);
+          filter.connect(noiseGain);
+          noiseGain.connect(dest);
+          noise.start(now);
+          noise.stop(now + duration + 0.02);
+
+          // Warm wooden book/scroll accent
+          const wood = ctx.createOscillator();
+          const woodGain = ctx.createGain();
+          wood.type = 'triangle';
+          const woodStart = isOpen ? now + 0.02 : now + 0.055;
+          wood.frequency.setValueAtTime(isOpen ? 240 : 210, woodStart);
+          wood.frequency.exponentialRampToValueAtTime(isOpen ? 340 : 115, woodStart + 0.09);
+          woodGain.gain.setValueAtTime(0.001, woodStart);
+          woodGain.gain.linearRampToValueAtTime(vol * 0.24, woodStart + 0.008);
+          woodGain.gain.exponentialRampToValueAtTime(0.0008, woodStart + 0.11);
+          wood.connect(woodGain);
+          woodGain.connect(dest);
+          wood.start(woodStart);
+          wood.stop(woodStart + 0.12);
+          return;
+        }
+
+        if (preset === 'celestial_veil') {
+          // Ethereal harmonic fifth swell on open, gentle descending veil on close
+          const freqs = isOpen ? [293.66, 440.0, 659.25] : [587.33, 440.0, 293.66];
+          freqs.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = idx === 2 ? 'sine' : 'triangle';
+            const t0 = now + idx * 0.028;
+            osc.frequency.setValueAtTime(f * (isOpen ? 0.94 : 1.02), t0);
+            osc.frequency.exponentialRampToValueAtTime(f * (isOpen ? 1.0 : 0.93), t0 + 0.32);
+
+            gain.gain.setValueAtTime(0.0008, t0);
+            gain.gain.linearRampToValueAtTime(vol * 0.14 * (1 - idx * 0.15), t0 + 0.06);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t0 + (isOpen ? 0.36 : 0.28));
+
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start(t0);
+            osc.stop(t0 + 0.38);
+          });
+          return;
+        }
+
+        if (preset === 'retro_warp') {
+          // Crisp 8-bit menu pop-in / dismiss arpeggio
+          const steps = isOpen ? [330, 494, 659] : [587, 392, 262];
+          steps.forEach((f, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'square';
+            const t0 = now + idx * 0.036;
+            osc.frequency.setValueAtTime(f, t0);
+
+            const lpf = ctx.createBiquadFilter();
+            lpf.type = 'lowpass';
+            lpf.frequency.setValueAtTime(2200, t0);
+
+            gain.gain.setValueAtTime(0.0008, t0);
+            gain.gain.linearRampToValueAtTime(vol * 0.12, t0 + 0.006);
+            gain.gain.exponentialRampToValueAtTime(0.0008, t0 + 0.065);
+
+            osc.connect(lpf);
+            lpf.connect(gain);
+            gain.connect(dest);
+            osc.start(t0);
+            osc.stop(t0 + 0.075);
+          });
+          return;
+        }
+
+        // Default: 'arcane_portal' — airy magical sweep + crystalline harmonic settle
+        const sweepDur = isOpen ? 0.22 : 0.17;
+        const bufLen = Math.floor(ctx.sampleRate * sweepDur);
+        const airBuf = ctx.createBuffer(1, bufLen, ctx.sampleRate);
+        const airData = airBuf.getChannelData(0);
+        for (let i = 0; i < bufLen; i++) {
+          const t = i / bufLen;
+          airData[i] = (Math.random() * 2 - 1) * Math.sin(t * Math.PI) * 0.4;
+        }
+        const airSrc = ctx.createBufferSource();
+        airSrc.buffer = airBuf;
+        const airFilter = ctx.createBiquadFilter();
+        airFilter.type = 'bandpass';
+        airFilter.Q.setValueAtTime(2.6, now);
+        airFilter.frequency.setValueAtTime(isOpen ? 420 : 1800, now);
+        airFilter.frequency.exponentialRampToValueAtTime(isOpen ? 1950 : 380, now + sweepDur);
+
+        const airGain = ctx.createGain();
+        airGain.gain.setValueAtTime(0.001, now);
+        airGain.gain.linearRampToValueAtTime(vol * 0.22, now + sweepDur * 0.35);
+        airGain.gain.exponentialRampToValueAtTime(0.0008, now + sweepDur);
+
+        airSrc.connect(airFilter);
+        airFilter.connect(airGain);
+        airGain.connect(dest);
+        airSrc.start(now);
+        airSrc.stop(now + sweepDur + 0.02);
+
+        // Harmonic body glide
+        const body = ctx.createOscillator();
+        const bodyGain = ctx.createGain();
+        body.type = 'sine';
+        body.frequency.setValueAtTime(isOpen ? 290 : 540, now);
+        body.frequency.exponentialRampToValueAtTime(isOpen ? 587.33 : 246.94, now + sweepDur);
+        bodyGain.gain.setValueAtTime(0.001, now);
+        bodyGain.gain.linearRampToValueAtTime(vol * 0.22, now + 0.025);
+        bodyGain.gain.exponentialRampToValueAtTime(0.0008, now + sweepDur + 0.06);
+        body.connect(bodyGain);
+        bodyGain.connect(dest);
+        body.start(now);
+        body.stop(now + sweepDur + 0.08);
+
+        // Crystalline harmonic sparkle overtone
+        const glint = ctx.createOscillator();
+        const glintGain = ctx.createGain();
+        glint.type = 'triangle';
+        const glintStart = now + (isOpen ? 0.055 : 0.015);
+        glint.frequency.setValueAtTime(isOpen ? 880 : 659.25, glintStart);
+        glint.frequency.exponentialRampToValueAtTime(isOpen ? 1318.5 : 392.0, glintStart + 0.16);
+        glintGain.gain.setValueAtTime(0.0008, glintStart);
+        glintGain.gain.linearRampToValueAtTime(vol * (isOpen ? 0.14 : 0.1), glintStart + 0.015);
+        glintGain.gain.exponentialRampToValueAtTime(0.0008, glintStart + 0.19);
+        glint.connect(glintGain);
+        glintGain.connect(dest);
+        glint.start(glintStart);
+        glint.stop(glintStart + 0.21);
+      } catch {
+        // Ignore audio synthesis errors
+      }
+    });
   }
 
   private synthesizeClickPreset(
@@ -1097,27 +1475,105 @@ class SoundEngine {
     }
   }
 
-  public playCorrect(presetOverride?: CorrectSfxPreset) {
+  public playCorrect(
+    presetOverride?: CorrectSfxPreset,
+    context?: {
+      streak?: number;
+      isCrit?: boolean;
+      isBoss?: boolean;
+      isChallenge?: boolean;
+    }
+  ) {
     this.markSfxPlayed();
     const activePreset = presetOverride || this.correctSfxPreset;
 
     if (activePreset === 'custom' && this.customCorrectAudioUrl) {
       this.playCustomClip(this.customCorrectAudioUrl, () =>
-        this.synthesizeCorrectPreset('celestial_arpeggio')
+        this.synthesizeCorrectPreset('celestial_arpeggio', context)
       );
+      if (context?.isCrit || context?.isBoss) {
+        this.synthesizeCorrectAccent(context);
+      }
       return;
     }
 
     const synthPreset: Exclude<CorrectSfxPreset, 'custom'> =
       activePreset === 'custom' ? 'celestial_arpeggio' : activePreset;
-    this.synthesizeCorrectPreset(synthPreset);
+    this.synthesizeCorrectPreset(synthPreset, context);
   }
 
   public previewCorrectSfx(preset?: CorrectSfxPreset) {
     this.playCorrect(preset);
   }
 
-  private synthesizeCorrectPreset(preset: Exclude<CorrectSfxPreset, 'custom'>) {
+  private synthesizeCorrectAccent(context: {
+    streak?: number;
+    isCrit?: boolean;
+    isBoss?: boolean;
+    isChallenge?: boolean;
+  }) {
+    this.withAudioContext((ctx, dest) => {
+      try {
+        const now = ctx.currentTime;
+        const streakShift = Math.min(7, Math.max(0, (context.streak ?? 1) - 1));
+        const pitchFactor = Math.pow(2, streakShift / 12);
+
+        if (context.isCrit || context.isChallenge) {
+          // Sparkling harmonic crown overtones for Critical Strikes / Challenge solves
+          [1567.98, 2093.0, 2637.02].forEach((baseFreq, idx) => {
+            const start = now + 0.14 + idx * 0.04;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(baseFreq * Math.min(1.26, pitchFactor), start);
+
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(this.volume * (context.isCrit ? 0.24 : 0.16), start + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.44);
+
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start(start);
+            osc.stop(start + 0.46);
+          });
+        }
+
+        if (context.isBoss) {
+          // Triumphant fifth bass foundation for Boss clears
+          [130.81, 196.0, 261.63].forEach((freq, idx) => {
+            const start = now + idx * 0.035;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, start);
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.26, start + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.62);
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start(start);
+            osc.stop(start + 0.65);
+          });
+        }
+      } catch {
+        // Fallback
+      }
+    });
+  }
+
+  private synthesizeCorrectPreset(
+    preset: Exclude<CorrectSfxPreset, 'custom'>,
+    context?: {
+      streak?: number;
+      isCrit?: boolean;
+      isBoss?: boolean;
+      isChallenge?: boolean;
+    }
+  ) {
+    // Dynamic pitch lift scaling cleanly with streak (up to +7 semitones / perfect 5th)
+    const streakSemitones = Math.min(7, Math.max(0, (context?.streak ?? 1) - 1));
+    const pitchMult = Math.pow(2, streakSemitones / 12);
+
     this.withAudioContext((ctx, dest) => {
       try {
         const now = ctx.currentTime;
@@ -1125,7 +1581,8 @@ class SoundEngine {
         if (preset === 'arcane_flare') {
           // Shimmering D-major 9th arcane surge + sparkling top octave shimmer
           const notes = [587.33, 739.99, 880.0, 1174.66, 1318.51];
-          notes.forEach((freq, idx) => {
+          notes.forEach((baseFreq, idx) => {
+            const freq = baseFreq * pitchMult;
             const start = now + idx * 0.045;
             const osc = ctx.createOscillator();
             const filter = ctx.createBiquadFilter();
@@ -1148,10 +1605,7 @@ class SoundEngine {
             osc.start(start);
             osc.stop(start + 0.5);
           });
-          return;
-        }
-
-        if (preset === 'royal_fanfare') {
+        } else if (preset === 'royal_fanfare') {
           // Triumphant brass-like triad flourish (G4 -> B4 -> D5 -> G5)
           const sequence = [
             { freq: 392.0, offset: 0, dur: 0.16 },
@@ -1160,7 +1614,8 @@ class SoundEngine {
             { freq: 783.99, offset: 0.24, dur: 0.48 },
             { freq: 987.77, offset: 0.24, dur: 0.48 },
           ];
-          sequence.forEach(({ freq, offset, dur }) => {
+          sequence.forEach(({ freq: baseFreq, offset, dur }) => {
+            const freq = baseFreq * pitchMult;
             const start = now + offset;
             const osc = ctx.createOscillator();
             const filter = ctx.createBiquadFilter();
@@ -1182,13 +1637,11 @@ class SoundEngine {
             osc.start(start);
             osc.stop(start + dur + 0.02);
           });
-          return;
-        }
-
-        if (preset === 'solar_bells') {
+        } else if (preset === 'solar_bells') {
           // Luminous pentatonic golden temple bells (F5 -> G5 -> A5 -> C6 -> F6)
           const notes = [698.46, 783.99, 880.0, 1046.5, 1396.91];
-          notes.forEach((freq, idx) => {
+          notes.forEach((baseFreq, idx) => {
+            const freq = baseFreq * pitchMult;
             const start = now + idx * 0.055;
             const osc = ctx.createOscillator();
             const harmonic = ctx.createOscillator();
@@ -1217,13 +1670,11 @@ class SoundEngine {
             harmonic.start(start);
             harmonic.stop(start + 0.26);
           });
-          return;
-        }
-
-        if (preset === 'arcade_victory') {
+        } else if (preset === 'arcade_victory') {
           // Crisp upbeat 8-bit power-up flourish (C5 -> E5 -> G5 -> B5 -> C6)
           const steps = [523.25, 659.25, 783.99, 987.77, 1046.5];
-          steps.forEach((freq, idx) => {
+          steps.forEach((baseFreq, idx) => {
+            const freq = baseFreq * pitchMult;
             const start = now + idx * 0.055;
             const dur = idx === steps.length - 1 ? 0.28 : 0.075;
             const osc = ctx.createOscillator();
@@ -1240,31 +1691,35 @@ class SoundEngine {
             osc.start(start);
             osc.stop(start + dur + 0.01);
           });
-          return;
+        } else {
+          // Default: 'celestial_arpeggio' (C5 -> E5 -> G5 -> C6)
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((baseFreq, idx) => {
+            const freq = baseFreq * pitchMult;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = freq;
+
+            const start = now + idx * 0.068;
+            gain.gain.setValueAtTime(0.001, start);
+            gain.gain.linearRampToValueAtTime(this.volume * 0.52, start + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
+
+            osc.connect(gain);
+            gain.connect(dest);
+            osc.start(start);
+            osc.stop(start + 0.37);
+          });
         }
-
-        // Default: 'celestial_arpeggio' (C5 -> E5 -> G5 -> C6)
-        const notes = [523.25, 659.25, 783.99, 1046.5];
-        notes.forEach((freq, idx) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.value = freq;
-
-          const start = now + idx * 0.07;
-          gain.gain.setValueAtTime(0, start);
-          gain.gain.linearRampToValueAtTime(this.volume * 0.52, start + 0.02);
-          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.36);
-
-          osc.connect(gain);
-          gain.connect(dest);
-          osc.start(start);
-          osc.stop(start + 0.37);
-        });
       } catch {
         // Fallback
       }
     });
+
+    if (context && (context.isCrit || context.isBoss || context.isChallenge)) {
+      this.synthesizeCorrectAccent(context);
+    }
   }
 
   // Critical Strike "Sát Thương Tri Thức": Heavy blade slash + sub-bass punch + crystal chime
@@ -1361,92 +1816,122 @@ class SoundEngine {
     }
   }
 
-  public playLevelUp() {
+  public playLevelUp(context?: { level?: number; isMilestone?: boolean }) {
     this.markSfxPlayed();
-    if (this.isMuted || !this.sfxEnabled) return;
-    this.initContext();
-    if (!this.ctx) return;
+    const level = context?.level ?? 2;
+    const isLegendary = Boolean(context?.isMilestone) || level >= 10;
+    const isEpic = !isLegendary && level >= 7;
+    const isRare = !isLegendary && !isEpic && level >= 4;
 
-    try {
-      const now = this.ctx.currentTime;
+    // Progressively lift key center by hero tier (C -> D -> E -> F major)
+    const semitoneLift = isLegendary ? 5 : isEpic ? 4 : isRare ? 2 : 0;
+    const transpose = Math.pow(2, semitoneLift / 12);
 
-      // Layer 1: Sub-bass triumphant foundation (C2 -> C3)
-      const subOsc = this.ctx.createOscillator();
-      const subGain = this.ctx.createGain();
-      subOsc.type = 'sine';
-      subOsc.frequency.setValueAtTime(65.41, now);
-      subOsc.frequency.exponentialRampToValueAtTime(130.81, now + 0.3);
-      subGain.gain.setValueAtTime(0, now);
-      subGain.gain.linearRampToValueAtTime(this.volume * 0.45, now + 0.05);
-      subGain.gain.exponentialRampToValueAtTime(0.001, now + 1.2);
-      subOsc.connect(subGain);
-      subGain.connect(this.ctx.destination);
-      subOsc.start(now);
-      subOsc.stop(now + 1.2);
+    this.withAudioContext((ctx, dest) => {
+      try {
+        const now = ctx.currentTime;
 
-      // Layer 2: Heroic Brass Fanfare: C4 -> E4 -> G4 -> C5 -> E5 -> G5 (sustained chord triumph)
-      const brassNotes = [
-        { freq: 261.63, time: 0, dur: 0.2 },
-        { freq: 329.63, time: 0.12, dur: 0.2 },
-        { freq: 392.00, time: 0.24, dur: 0.2 },
-        { freq: 523.25, time: 0.36, dur: 0.3 },
-        { freq: 659.25, time: 0.50, dur: 0.35 },
-        { freq: 783.99, time: 0.65, dur: 1.4 },  // High G5 triumphant finish
-        { freq: 1046.50, time: 0.65, dur: 1.4 }, // Octave C6 support
-      ];
+        // Layer 1: Sub-bass triumphant foundation
+        const subOsc = ctx.createOscillator();
+        const subGain = ctx.createGain();
+        subOsc.type = 'sine';
+        subOsc.frequency.setValueAtTime(65.41 * transpose, now);
+        subOsc.frequency.exponentialRampToValueAtTime(130.81 * transpose, now + 0.3);
+        subGain.gain.setValueAtTime(0.001, now);
+        subGain.gain.linearRampToValueAtTime(this.volume * (isLegendary ? 0.5 : 0.42), now + 0.05);
+        subGain.gain.exponentialRampToValueAtTime(0.001, now + (isLegendary ? 1.45 : 1.2));
+        subOsc.connect(subGain);
+        subGain.connect(dest);
+        subOsc.start(now);
+        subOsc.stop(now + (isLegendary ? 1.48 : 1.22));
 
-      brassNotes.forEach(({ freq, time, dur }) => {
-        if (!this.ctx) return;
-        const start = now + time;
-        const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
-        const gain = this.ctx.createGain();
+        // Layer 2: Heroic Brass Fanfare
+        const brassNotes = [
+          { freq: 261.63, time: 0, dur: 0.2 },
+          { freq: 329.63, time: 0.11, dur: 0.2 },
+          { freq: 392.0, time: 0.22, dur: 0.2 },
+          { freq: 523.25, time: 0.33, dur: 0.3 },
+          { freq: 659.25, time: 0.46, dur: 0.35 },
+          { freq: 783.99, time: 0.6, dur: isLegendary ? 1.55 : 1.35 },
+          { freq: 1046.5, time: 0.6, dur: isLegendary ? 1.55 : 1.35 },
+        ];
+        if (isEpic || isLegendary) {
+          brassNotes.push({ freq: 1318.51, time: 0.68, dur: 1.45 });
+        }
 
-        osc.type = 'sawtooth';
-        osc.frequency.value = freq;
+        brassNotes.forEach(({ freq: baseFreq, time, dur }) => {
+          const freq = baseFreq * transpose;
+          const start = now + time;
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
 
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(1800, start);
-        filter.frequency.exponentialRampToValueAtTime(800, start + dur);
+          osc.type = 'sawtooth';
+          osc.frequency.value = freq;
 
-        gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(this.volume * 0.5, start + 0.03);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(isLegendary ? 2300 : 1850, start);
+          filter.frequency.exponentialRampToValueAtTime(850, start + dur);
 
-        osc.connect(filter);
-        filter.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(start);
-        osc.stop(start + dur);
-      });
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(this.volume * 0.38, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + dur);
 
-      // Layer 3: Shimmering Angelic Bell Arpeggio
-      const chimeNotes = [1046.5, 1318.5, 1567.98, 2093.0];
-      chimeNotes.forEach((freq, idx) => {
-        if (!this.ctx) return;
-        const start = now + 0.65 + idx * 0.08;
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = freq;
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(dest);
+          osc.start(start);
+          osc.stop(start + dur + 0.02);
+        });
 
-        gain.gain.setValueAtTime(0, start);
-        gain.gain.linearRampToValueAtTime(this.volume * 0.4, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.8);
+        // Layer 3: Shimmering Angelic Bell Arpeggio (richer & extended for higher tiers)
+        const chimeNotes = isLegendary
+          ? [1046.5, 1318.5, 1567.98, 2093.0, 2637.02, 3135.96]
+          : isEpic
+          ? [1046.5, 1318.5, 1567.98, 2093.0, 2637.02]
+          : [1046.5, 1318.5, 1567.98, 2093.0];
 
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start(start);
-        osc.stop(start + 0.8);
-      });
-    } catch {
-      // Fallback
-    }
+        chimeNotes.forEach((baseFreq, idx) => {
+          const freq = baseFreq * Math.min(1.26, transpose);
+          const start = now + 0.6 + idx * 0.072;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(this.volume * 0.34, start + 0.018);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.85);
+
+          osc.connect(gain);
+          gain.connect(dest);
+          osc.start(start);
+          osc.stop(start + 0.87);
+        });
+      } catch {
+        // Fallback
+      }
+    });
   }
 
-  // Rich RPG item purchase sound: gold coin cascade + tailored acquisition chime
-  public playBuyItem(itemType: 'active' | 'passive' | 'heal' = 'active') {
+  // Rich RPG item purchase sound: dynamic gold coin cascade + tier-scaled acquisition chime
+  public playBuyItem(
+    itemType: 'active' | 'passive' | 'heal' = 'active',
+    context?: {
+      price?: number;
+      rarity?: 'standard' | 'rare' | 'relic';
+    }
+  ) {
     this.markSfxPlayed();
+    const price = context?.price ?? 0;
+    const rarity =
+      context?.rarity ??
+      (itemType === 'passive' || price >= 400
+        ? 'relic'
+        : price >= 200
+        ? 'rare'
+        : 'standard');
+
     this.withAudioContext((ctx, dest) => {
       try {
         const now = ctx.currentTime;
@@ -1455,24 +1940,33 @@ class SoundEngine {
         const thudOsc = ctx.createOscillator();
         const thudGain = ctx.createGain();
         thudOsc.type = 'triangle';
-        thudOsc.frequency.setValueAtTime(165, now);
+        thudOsc.frequency.setValueAtTime(rarity === 'relic' ? 145 : 165, now);
         thudOsc.frequency.exponentialRampToValueAtTime(52, now + 0.11);
-        thudGain.gain.setValueAtTime(this.volume * 0.42, now);
-        thudGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.11);
+        thudGain.gain.setValueAtTime(this.volume * (rarity === 'relic' ? 0.46 : 0.4), now);
+        thudGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.12);
         thudOsc.connect(thudGain);
         thudGain.connect(dest);
         thudOsc.start(now);
-        thudOsc.stop(now + 0.12);
+        thudOsc.stop(now + 0.13);
 
-        // 2. Realistic metallic gold-coin cascade (fundamental + inharmonic metallic overtone)
+        // 2. Dynamic metallic gold-coin cascade scaled by item rarity / price
         const coinClinks =
-          itemType === 'passive'
+          rarity === 'relic'
             ? [
-                { freq: 2349.32, time: 0.015 },
-                { freq: 2959.96, time: 0.055 },
-                { freq: 3520.0, time: 0.095 },
-                { freq: 4186.01, time: 0.145 },
-                { freq: 4698.63, time: 0.2 },
+                { freq: 2349.32, time: 0.012 },
+                { freq: 2793.83, time: 0.048 },
+                { freq: 3135.96, time: 0.084 },
+                { freq: 3520.0, time: 0.122 },
+                { freq: 4186.01, time: 0.162 },
+                { freq: 4698.63, time: 0.205 },
+              ]
+            : rarity === 'rare'
+            ? [
+                { freq: 2489.02, time: 0.015 },
+                { freq: 2959.96, time: 0.052 },
+                { freq: 3520.0, time: 0.094 },
+                { freq: 4186.01, time: 0.138 },
+                { freq: 4434.92, time: 0.184 },
               ]
             : [
                 { freq: 2489.02, time: 0.015 },
@@ -1515,15 +2009,17 @@ class SoundEngine {
 
         // 3. Tailored magical acquisition chime
         const chimeNotes =
-          itemType === 'passive'
+          itemType === 'passive' || rarity === 'relic'
             ? [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98] // Radiant C major relic arpeggio
             : itemType === 'heal'
             ? [587.33, 739.99, 880.0, 1174.66, 1479.98] // Warm restorative D major harp shimmer
+            : rarity === 'rare'
+            ? [659.25, 830.61, 987.77, 1318.51, 1661.22] // Bright E major rare charm
             : [783.99, 987.77, 1174.66, 1567.98]; // Snappy G major item acquisition chime
 
         chimeNotes.forEach((freq, idx) => {
-          const start = now + 0.11 + idx * (itemType === 'passive' ? 0.055 : 0.06);
-          const dur = idx === chimeNotes.length - 1 ? 0.52 : 0.3;
+          const start = now + 0.11 + idx * (rarity === 'relic' ? 0.052 : 0.058);
+          const dur = idx === chimeNotes.length - 1 ? (rarity === 'relic' ? 0.62 : 0.5) : 0.3;
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = itemType === 'heal' ? 'sine' : 'triangle';

@@ -5,6 +5,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 import {
   QuestionVariant,
   QuestionOption,
@@ -12,7 +13,7 @@ import {
   GameMode,
   BattleLogEntry,
 } from '../types/game';
-import { LatexRenderer } from '../utils/katexRenderer';
+import { LatexRenderer, stripLatexForSpeech } from '../utils/katexRenderer';
 import {
   Clock,
   Shield,
@@ -32,6 +33,7 @@ import { sound } from '../utils/sound';
 import { formatSpeedrunTime, getLiveSpeedrunTier } from '../data/speedrun';
 import { HeroPortraitArcaneFrame, QuestionCardArcaneAura } from './ArcaneGameplayEffects';
 import { BattleLogPanel } from './BattleLogPanel';
+import { computeTalentBonuses } from '../data/talents';
 
 interface QuestionModalProps {
   variant: QuestionVariant;
@@ -81,12 +83,22 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
   const hasSpeechSupport =
     typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
 
-  // Base time based on hero class, Time Dilation passive (+2s), and Challenge Mode (-5s, min 15s)
+  const talentBonuses = computeTalentBonuses(character);
+  const activeCritPct = Math.round(
+    Math.min(
+      0.95,
+      talentBonuses.critChance +
+        (isBoss || cardType === 'dark' ? talentBonuses.bossDarkExtraCritChance : 0)
+    ) * 100
+  );
+
+  // Base time based on hero class, Time Dilation passive (+2s), Chrono Focus / Immortal Scholar talents, and Challenge Mode (-5s, min 15s)
   const getBaseTimeSeconds = (): number => {
     let t = character.profile.heroClass === 'mage' ? 30 : 20;
     if (character.inventory.passiveItems['wisdom_watch']) {
       t += 2;
     }
+    t += talentBonuses.bonusTimerSeconds;
     if (isChallenge) {
       t = Math.max(15, t - 5);
     }
@@ -131,7 +143,7 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
     if (!hasSpeechSupport || !variant.vocabDefinition) return;
     try {
       window.speechSynthesis.cancel();
-      const utterance = new SpeechSynthesisUtterance(variant.vocabDefinition);
+      const utterance = new SpeechSynthesisUtterance(stripLatexForSpeech(variant.vocabDefinition));
       utterance.lang = 'en-US';
       utterance.rate = 0.94;
       window.speechSynthesis.speak(utterance);
@@ -298,7 +310,7 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
   const resolvedBattleLog = battleLog ?? character.records?.battleLog ?? [];
 
   return (
-    <div
+    <ModalBackdrop
       className={`fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-6 overflow-y-auto ${
         screenShaking ? 'animate-shake' : ''
       }`}
@@ -327,7 +339,7 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
         </div>
       )}
 
-      <div className="max-w-4xl w-full bg-[#1C293B]/95 dawn:bg-[#fffaf0]/97 backdrop-blur-md border border-purple-500/40 dawn:border-amber-400/80 rounded-3xl p-4 sm:p-7 shadow-2xl dawn:shadow-amber-950/20 my-auto animate-in fade-in zoom-in-95 max-h-[96vh] overflow-y-auto relative z-10">
+      <ModalSpringDialog className="max-w-4xl w-full bg-[#1C293B]/95 dawn:bg-[#fffaf0]/97 backdrop-blur-md border border-purple-500/40 dawn:border-amber-400/80 rounded-3xl p-4 sm:p-7 shadow-2xl dawn:shadow-amber-950/20 my-auto max-h-[96vh] overflow-y-auto relative z-10">
         {/* Top Header Row */}
         <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-700/60 dawn:border-amber-200/90 flex-wrap gap-2">
           <div className="flex items-center gap-2 flex-wrap">
@@ -361,6 +373,29 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
               {isChallenge && <Flame className="w-3.5 h-3.5 text-amber-400 dawn:text-amber-600" />}
               {isChallenge ? 'CHALLENGE · 2x REWARDS' : 'NORMAL · 1x'}
             </span>
+
+            {talentBonuses.totalSpentPoints > 0 && !isParallelWorld && (
+              <span
+                className="text-[11px] px-2.5 py-1 rounded-full font-bold flex items-center gap-1.5 border bg-purple-500/15 dawn:bg-purple-100 border-purple-400/45 dawn:border-purple-400 text-purple-200 dawn:text-purple-900"
+                title="Active Hero Talent Tree Buffs"
+              >
+                <Zap className="w-3 h-3 text-amber-400 dawn:text-amber-600" />
+                <span>
+                  {[
+                    talentBonuses.bonusTimerSeconds > 0 ? `+${talentBonuses.bonusTimerSeconds}s` : null,
+                    talentBonuses.expMultiplierBonus > 0
+                      ? `+${Math.round(talentBonuses.expMultiplierBonus * 100)}% EXP`
+                      : null,
+                    activeCritPct > 0 ? `${activeCritPct}% Crit` : null,
+                    talentBonuses.aegisWardChance > 0
+                      ? `${Math.round(talentBonuses.aegisWardChance * 100)}% Ward`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')}
+                </span>
+              </span>
+            )}
           </div>
 
           {/* Speedrun Live Stopwatch + Countdown Timer Display */}
@@ -643,7 +678,7 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
         )}
 
         {/* Question Frame with Magical Floating Particle Trails & Arcane Runes */}
-        <div className="relative mb-5">
+        <div key={variant.variantId} className="relative mb-5 animate-question-card-zoom-in">
           <QuestionCardArcaneAura
             cardType={cardType}
             isBoss={isBoss}
@@ -651,7 +686,7 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
             answerStatus={answerStatus}
           />
           <div
-            className={`relative z-10 p-5 sm:p-7 rounded-2xl bg-slate-950/92 dawn:bg-[#f7ecda] border shadow-inner text-center transition-colors duration-300 ${
+            className={`relative z-10 overflow-hidden p-5 sm:p-7 rounded-2xl bg-slate-950/92 dawn:bg-[#f7ecda] border shadow-inner text-center transition-colors duration-300 ${
               answerStatus === 'correct'
                 ? 'border-emerald-400/70 dawn:border-emerald-500'
                 : answerStatus === 'wrong'
@@ -663,71 +698,78 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
                 : 'border-purple-400/40 dawn:border-purple-400/70'
             }`}
           >
-          {variant.isVocabQuestion ? (
-            <div className="space-y-4">
-              <div className="flex items-center justify-center gap-2 flex-wrap">
-                {variant.vocabPos && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 dawn:bg-cyan-100 border border-cyan-400/40 dawn:border-cyan-400 text-cyan-300 dawn:text-cyan-900 text-xs font-bold uppercase">
-                    {variant.vocabPos}
-                  </span>
-                )}
-                {variant.vocabLetterCount && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-slate-800 dawn:bg-[#fffaf0] border border-slate-700 dawn:border-amber-300 text-slate-300 dawn:text-stone-700 text-xs font-mono font-semibold">
-                    {variant.vocabLetterCount} letters
-                  </span>
-                )}
-              </div>
-
-              {isChallenge && !revealChallengeText && !isResolving ? (
-                <div className="py-3 space-y-3">
-                  <p className="text-sm text-amber-300 dawn:text-amber-800 font-bold uppercase tracking-wider">
-                    Challenge Listening Clue — Listen carefully &amp; choose the matching English math term!
-                  </p>
-                  <div className="flex items-center justify-center gap-2.5 flex-wrap">
-                    <button
-                      type="button"
-                      onClick={speakVocabClue}
-                      className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg cursor-pointer active:scale-95"
-                    >
-                      <Volume2 className="w-4 h-4" />
-                      <span>Replay Audio Clue</span>
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setRevealChallengeText(true)}
-                      className="px-3.5 py-2.5 rounded-xl bg-slate-800 dawn:bg-[#fffaf0] hover:bg-slate-700 dawn:hover:bg-amber-50 border border-slate-700 dawn:border-amber-300 text-slate-300 dawn:text-stone-800 font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Eye className="w-3.5 h-3.5" />
-                      <span>Show Text Clue</span>
-                    </button>
+            {/* Subtle entrance shimmer sweep */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent via-white/10 dawn:via-amber-200/45 to-transparent animate-question-card-sheen"
+            />
+            <div className="relative z-10 animate-question-content-reveal">
+              {variant.isVocabQuestion ? (
+                <div className="space-y-4">
+                  <div className="flex items-center justify-center gap-2 flex-wrap">
+                    {variant.vocabPos && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 dawn:bg-cyan-100 border border-cyan-400/40 dawn:border-cyan-400 text-cyan-300 dawn:text-cyan-900 text-xs font-bold uppercase">
+                        {variant.vocabPos}
+                      </span>
+                    )}
+                    {variant.vocabLetterCount && (
+                      <span className="px-2.5 py-0.5 rounded-full bg-slate-800 dawn:bg-[#fffaf0] border border-slate-700 dawn:border-amber-300 text-slate-300 dawn:text-stone-700 text-xs font-mono font-semibold">
+                        {variant.vocabLetterCount} letters
+                      </span>
+                    )}
                   </div>
+
+                  {isChallenge && !revealChallengeText && !isResolving ? (
+                    <div className="py-3 space-y-3">
+                      <p className="text-sm text-amber-300 dawn:text-amber-800 font-bold uppercase tracking-wider">
+                        Challenge Listening Clue — Listen carefully &amp; choose the matching English math term!
+                      </p>
+                      <div className="flex items-center justify-center gap-2.5 flex-wrap">
+                        <button
+                          type="button"
+                          onClick={speakVocabClue}
+                          className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg cursor-pointer active:scale-95"
+                        >
+                          <Volume2 className="w-4 h-4" />
+                          <span>Replay Audio Clue</span>
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setRevealChallengeText(true)}
+                          className="px-3.5 py-2.5 rounded-xl bg-slate-800 dawn:bg-[#fffaf0] hover:bg-slate-700 dawn:hover:bg-amber-50 border border-slate-700 dawn:border-amber-300 text-slate-300 dawn:text-stone-800 font-semibold text-xs flex items-center gap-1.5 cursor-pointer"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                          <span>Show Text Clue</span>
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      <p className="text-xs uppercase tracking-wider font-bold text-slate-400 dawn:text-stone-600">
+                        Which English mathematical term matches this definition?
+                      </p>
+                      <div className="text-lg sm:text-xl md:text-2xl text-white dawn:text-stone-900 font-semibold leading-relaxed">
+                        &ldquo;<LatexRenderer content={variant.vocabDefinition || variant.questionLatex} />&rdquo;
+                      </div>
+                      {hasSpeechSupport && (
+                        <button
+                          type="button"
+                          onClick={speakVocabClue}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 dawn:bg-[#fffaf0] hover:bg-slate-700 dawn:hover:bg-cyan-50 border border-slate-700 dawn:border-cyan-400 text-cyan-300 dawn:text-cyan-800 text-xs font-semibold cursor-pointer transition-all"
+                        >
+                          <Volume2 className="w-3.5 h-3.5" />
+                          <span>Listen to Clue</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
                 </div>
               ) : (
-                <div className="space-y-3">
-                  <p className="text-xs uppercase tracking-wider font-bold text-slate-400 dawn:text-stone-600">
-                    Which English mathematical term matches this definition?
-                  </p>
-                  <p className="text-lg sm:text-xl md:text-2xl text-white dawn:text-stone-900 font-semibold leading-relaxed">
-                    &ldquo;{variant.vocabDefinition}&rdquo;
-                  </p>
-                  {hasSpeechSupport && (
-                    <button
-                      type="button"
-                      onClick={speakVocabClue}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/90 dawn:bg-[#fffaf0] hover:bg-slate-700 dawn:hover:bg-cyan-50 border border-slate-700 dawn:border-cyan-400 text-cyan-300 dawn:text-cyan-800 text-xs font-semibold cursor-pointer transition-all"
-                    >
-                      <Volume2 className="w-3.5 h-3.5" />
-                      <span>Listen to Clue</span>
-                    </button>
-                  )}
+                <div className="text-base sm:text-lg md:text-xl text-white dawn:text-stone-900 font-medium leading-relaxed overflow-x-auto py-2">
+                  <LatexRenderer content={variant.questionLatex} />
                 </div>
               )}
             </div>
-          ) : (
-            <div className="text-base sm:text-lg md:text-xl text-white dawn:text-stone-900 font-medium leading-relaxed overflow-x-auto py-2">
-              <LatexRenderer content={variant.questionLatex} />
-            </div>
-          )}
           </div>
         </div>
 
@@ -832,11 +874,10 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
                 </span>
 
                 <div className="text-sm sm:text-base font-medium overflow-x-auto py-1">
-                  {variant.isVocabQuestion ? (
-                    <span className="font-semibold tracking-wide">{opt.latex}</span>
-                  ) : (
-                    <LatexRenderer content={opt.latex} />
-                  )}
+                  <LatexRenderer
+                    content={opt.latex}
+                    className={variant.isVocabQuestion ? 'font-semibold tracking-wide' : ''}
+                  />
                 </div>
               </button>
             );
@@ -860,7 +901,7 @@ export const QuestionModal: React.FC<QuestionModalProps> = ({
           isBoss={isBoss}
           speedrunMode={speedrunMode}
         />
-      </div>
-    </div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

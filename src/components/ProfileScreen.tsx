@@ -23,6 +23,7 @@ import {
 import { sound } from '../utils/sound';
 import { HERO_PORTRAITS } from '../utils/heroAssets';
 import { AestheticThemeMode, MysticalThemeToggle } from './MysticalThemeToggle';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 
 interface ProfileScreenProps {
   activeCharacter: CharacterData | null;
@@ -147,8 +148,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
             {/* Replacement Warning Modal */}
             {showReplaceWarning && (
-              <div className="fixed inset-0 z-50 bg-black/80 dawn:bg-stone-900/55 backdrop-blur-sm flex items-center justify-center p-4">
-                <div className="max-w-md w-full bg-[#1C293B] dawn:bg-[#fffaf0] border border-amber-500/40 dawn:border-amber-400 rounded-2xl p-6 shadow-2xl animate-in fade-in zoom-in-95">
+              <ModalBackdrop className="fixed inset-0 z-50 bg-black/80 dawn:bg-stone-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+                <ModalSpringDialog className="max-w-md w-full bg-[#1C293B] dawn:bg-[#fffaf0] border border-amber-500/40 dawn:border-amber-400 rounded-2xl p-6 shadow-2xl">
                   <div className="flex items-center gap-3 text-amber-400 dawn:text-amber-700 mb-3">
                     <AlertTriangle className="w-6 h-6 shrink-0" />
                     <h4 className="font-bold text-lg text-white dawn:text-stone-900">CREATE NEW HERO?</h4>
@@ -180,8 +181,8 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
                       Continue Creating
                     </button>
                   </div>
-                </div>
-              </div>
+                </ModalSpringDialog>
+              </ModalBackdrop>
             )}
 
             {/* Profile Cards Grid */}

@@ -10,6 +10,7 @@ import { calculateLevelFromExp } from '../data/titles';
 import { HERO_PORTRAITS } from '../utils/heroAssets';
 import { Printer, Download, X, Award, CheckCircle2, Sparkles } from 'lucide-react';
 import { sound } from '../utils/sound';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 
 interface ResultReportModalProps {
   character: CharacterData;
@@ -446,8 +447,8 @@ export const ResultReportModal: React.FC<ResultReportModalProps> = ({ character,
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#0B1120]/90 dawn:bg-[#f5ede0]/82 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto print:bg-white print:p-0 print:static print:block">
-      <div className="max-w-4xl w-full bg-[#1C293B] dawn:bg-[#fffaf0] border border-amber-400/50 dawn:border-amber-400/90 rounded-3xl p-4 sm:p-6 shadow-2xl dawn:shadow-amber-950/20 my-auto flex flex-col max-h-[94vh] print:max-h-none print:border-0 print:shadow-none print:bg-white print:p-0">
+    <ModalBackdrop className="fixed inset-0 z-50 bg-[#0B1120]/90 dawn:bg-[#f5ede0]/82 backdrop-blur-md flex items-center justify-center p-3 sm:p-6 overflow-y-auto print:bg-white print:p-0 print:static print:block print:!opacity-100">
+      <ModalSpringDialog className="max-w-4xl w-full bg-[#1C293B] dawn:bg-[#fffaf0] border border-amber-400/50 dawn:border-amber-400/90 rounded-3xl p-4 sm:p-6 shadow-2xl dawn:shadow-amber-950/20 my-auto flex flex-col max-h-[94vh] print:max-h-none print:border-0 print:shadow-none print:bg-white print:p-0 print:!transform-none print:!opacity-100">
         {/* Modal Header (Hidden when printing) */}
         <div className="flex items-center justify-between pb-4 mb-4 border-b border-slate-700/80 dawn:border-amber-200/90 gap-3 print:hidden">
           <div className="flex items-center gap-3">
@@ -523,7 +524,7 @@ export const ResultReportModal: React.FC<ResultReportModalProps> = ({ character,
             </button>
           </div>
         </div>
-      </div>
-    </div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

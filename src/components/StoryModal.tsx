@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { BookOpen, ArrowRight, Crown, Sparkles, Swords } from 'lucide-react';
 import { sound } from '../utils/sound';
 import { triggerBossDefeatBurst } from '../utils/particles';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 
 interface StoryModalProps {
   title: string;
@@ -51,7 +52,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({
   };
 
   return (
-    <div
+    <ModalBackdrop
       key={`story-overlay-${fxKey}`}
       className={`fixed inset-0 z-50 bg-[#0b1220]/92 dawn:bg-[#f5ede0]/82 backdrop-blur-md flex items-center justify-center p-4 overflow-hidden ${
         isBossDefeat ? 'animate-boss-screen-shake' : ''
@@ -68,8 +69,9 @@ export const StoryModal: React.FC<StoryModalProps> = ({
         </>
       )}
 
-      <div
-        className={`relative z-20 max-w-2xl w-full bg-[#162235]/95 dawn:bg-[#fffaf0]/97 rounded-3xl p-6 sm:p-9 shadow-2xl dawn:shadow-amber-950/20 overflow-hidden animate-in fade-in zoom-in-95 ${
+      <ModalSpringDialog
+        initialScale={isBossDefeat ? 0.84 : 0.88}
+        className={`relative z-20 max-w-2xl w-full bg-[#162235]/95 dawn:bg-[#fffaf0]/97 rounded-3xl p-6 sm:p-9 shadow-2xl dawn:shadow-amber-950/20 overflow-hidden ${
           isBossDefeat
             ? 'border-2 border-amber-400/75 dawn:border-amber-500 shadow-[0_0_65px_rgba(245,158,11,0.35)]'
             : 'border border-purple-500/40 dawn:border-amber-400/80'
@@ -223,7 +225,7 @@ export const StoryModal: React.FC<StoryModalProps> = ({
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
-      </div>
-    </div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

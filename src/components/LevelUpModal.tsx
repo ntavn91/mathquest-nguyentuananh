@@ -7,6 +7,7 @@ import React, { useEffect, useState, useRef } from 'react';
 import confetti from 'canvas-confetti';
 import { Award, Heart, Sparkles, ArrowRight, Flame } from 'lucide-react';
 import { sound } from '../utils/sound';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 
 interface LevelUpModalProps {
   level: number;
@@ -29,7 +30,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   const triggerFireworkBurst = (originX = 0.5, originY = 0.5, count = 55) => {
-    sound.playLevelUp();
+    sound.playLevelUp({ level, isMilestone: level >= 10 || level % 5 === 0 });
     confetti({
       particleCount: count,
       angle: originX < 0.4 ? 60 : originX > 0.6 ? 120 : 90,
@@ -45,7 +46,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   };
 
   useEffect(() => {
-    sound.playLevelUp();
+    sound.playLevelUp({ level, isMilestone: level >= 10 || level % 5 === 0 });
 
     confetti({
       particleCount: 80,
@@ -199,8 +200,11 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
   }, []);
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#101827]/95 dawn:bg-[#f5ede0]/85 backdrop-blur-xl flex items-center justify-center p-4">
-      <div className="max-w-md w-full bg-[#1C293B] dawn:bg-[#fffaf0] border-2 border-amber-400/90 dawn:border-amber-500 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-amber-500/30 dawn:shadow-amber-950/20 text-center animate-in zoom-in-95 relative overflow-hidden">
+    <ModalBackdrop className="fixed inset-0 z-50 bg-[#101827]/95 dawn:bg-[#f5ede0]/85 backdrop-blur-xl flex items-center justify-center p-4">
+      <ModalSpringDialog
+        initialScale={0.82}
+        className="max-w-md w-full bg-[#1C293B] dawn:bg-[#fffaf0] border-2 border-amber-400/90 dawn:border-amber-500 rounded-3xl p-6 sm:p-8 shadow-2xl shadow-amber-500/30 dawn:shadow-amber-950/20 text-center relative overflow-hidden"
+      >
         <canvas ref={canvasRef} className="absolute inset-0 w-full h-full pointer-events-none z-0" />
 
         <div className="absolute top-6 left-1/2 -translate-x-1/2 w-56 h-56 bg-radial from-amber-400/40 via-yellow-500/15 to-transparent blur-3xl pointer-events-none animate-pulse" />
@@ -294,7 +298,7 @@ export const LevelUpModal: React.FC<LevelUpModalProps> = ({
             <ArrowRight className="w-4 h-4" />
           </button>
         </div>
-      </div>
-    </div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

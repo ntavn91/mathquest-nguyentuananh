@@ -263,7 +263,7 @@ export const BattleLogPanel: React.FC<BattleLogPanelProps> = ({
                     <div className="text-xs text-slate-100 dawn:text-stone-900 bg-slate-950/70 dawn:bg-[#f7ecda]/80 border border-slate-800/80 dawn:border-amber-200/80 rounded-lg px-2.5 py-1.5 mb-2 overflow-x-auto">
                       {entry.isVocabQuestion ? (
                         <span className="italic text-slate-200 dawn:text-stone-800">
-                          &ldquo;{entry.vocabDefinition || entry.questionLatex}&rdquo;
+                          &ldquo;<LatexRenderer content={entry.vocabDefinition || entry.questionLatex} />&rdquo;
                         </span>
                       ) : (
                         <LatexRenderer content={entry.questionLatex} />
@@ -282,11 +282,7 @@ export const BattleLogPanel: React.FC<BattleLogPanelProps> = ({
                         >
                           <span className="font-bold opacity-80">You ({entry.selectedOptionId}):</span>
                           <span className="font-semibold">
-                            {entry.isVocabQuestion ? (
-                              entry.selectedOptionLatex
-                            ) : (
-                              <LatexRenderer content={entry.selectedOptionLatex} />
-                            )}
+                            <LatexRenderer content={entry.selectedOptionLatex} />
                           </span>
                         </div>
                       )}
@@ -297,11 +293,7 @@ export const BattleLogPanel: React.FC<BattleLogPanelProps> = ({
                             Answer ({entry.correctOptionId}):
                           </span>
                           <span className="font-semibold">
-                            {entry.isVocabQuestion ? (
-                              entry.correctOptionLatex
-                            ) : (
-                              <LatexRenderer content={entry.correctOptionLatex} />
-                            )}
+                            <LatexRenderer content={entry.correctOptionLatex} />
                           </span>
                         </div>
                       )}
@@ -324,7 +316,9 @@ export const BattleLogPanel: React.FC<BattleLogPanelProps> = ({
                       {entry.explanationHint && (
                         <div className="flex items-start gap-1.5 pt-1 mt-1 border-t border-slate-800/80 dawn:border-amber-200/80 font-sans text-[11px] text-purple-200/90 dawn:text-purple-900">
                           <Lightbulb className="w-3.5 h-3.5 text-purple-400 dawn:text-purple-700 shrink-0 mt-0.5" />
-                          <span>{entry.explanationHint}</span>
+                          <span>
+                            <LatexRenderer content={entry.explanationHint} />
+                          </span>
                         </div>
                       )}
                     </div>

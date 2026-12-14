@@ -16,6 +16,7 @@ import {
 import { GameMode, HeroClass } from '../types/game';
 import { Sun, Moon, Sparkles, HelpCircle, RotateCcw, Flame } from 'lucide-react';
 import { sound } from '../utils/sound';
+import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
 
 interface CardSelectModalProps {
   heroClass: HeroClass;
@@ -710,12 +711,7 @@ export const CardSelectModal: React.FC<CardSelectModalProps> = ({
   const remainingInDeck = Math.max(0, cards.length - dealtCount);
 
   return (
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ duration: 0.24 }}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden"
-    >
+    <ModalBackdrop className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-hidden">
       {/* Chapter Background Behind Card Selection */}
       {bgImage && (
         <img
@@ -728,16 +724,7 @@ export const CardSelectModal: React.FC<CardSelectModalProps> = ({
       <div className="absolute inset-0 bg-slate-950/45 dawn:bg-stone-900/35 backdrop-blur-xs pointer-events-none" />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(15,23,42,0.72)_100%)] dawn:bg-[radial-gradient(ellipse_at_center,transparent_42%,rgba(45,28,12,0.45)_100%)] pointer-events-none" />
 
-      <motion.div
-        initial={reducedMotion ? { opacity: 0 } : { opacity: 0, scale: 0.94, y: 24 }}
-        animate={{ opacity: 1, scale: 1, y: 0 }}
-        transition={
-          reducedMotion
-            ? { duration: 0.2 }
-            : { type: 'spring', stiffness: 270, damping: 24 }
-        }
-        className="relative z-10 max-w-2xl w-full bg-[#182334]/95 dawn:bg-[#fffaf0]/96 backdrop-blur-md border border-purple-500/35 dawn:border-amber-400/80 rounded-3xl p-6 sm:p-8 shadow-2xl dawn:shadow-amber-950/20 text-center"
-      >
+      <ModalSpringDialog className="relative z-10 max-w-2xl w-full bg-[#182334]/95 dawn:bg-[#fffaf0]/96 backdrop-blur-md border border-purple-500/35 dawn:border-amber-400/80 rounded-3xl p-6 sm:p-8 shadow-2xl dawn:shadow-amber-950/20 text-center">
         {/* Clean Unboxed Header Metadata */}
         <motion.div
           initial={{ opacity: 0, y: -8 }}
@@ -899,7 +886,7 @@ export const CardSelectModal: React.FC<CardSelectModalProps> = ({
             </motion.button>
           )}
         </AnimatePresence>
-      </motion.div>
-    </motion.div>
+      </ModalSpringDialog>
+    </ModalBackdrop>
   );
 };

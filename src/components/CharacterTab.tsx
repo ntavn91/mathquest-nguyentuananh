@@ -23,11 +23,15 @@ import {
   Flame,
   Star,
   Printer,
+  GitBranch,
+  User,
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 import { HERO_PORTRAITS } from '../utils/heroAssets';
 import { AchievementShowcase } from './AchievementShowcase';
 import { CustomSoundStudio } from './CustomSoundStudio';
+import { TalentTreePanel } from './TalentTreePanel';
+import { getAvailableSkillPoints, getSpentSkillPoints } from '../data/talents';
 
 interface CharacterTabProps {
   character: CharacterData;
@@ -35,6 +39,8 @@ interface CharacterTabProps {
   onAddNewCustomTitle: (newTitle: string) => void;
   onSelectCustomTitle: (title: string) => void;
   onOpenResultReport: () => void;
+  onUpgradeTalent: (talentId: string) => void;
+  onResetTalents: () => void;
 }
 
 export const CharacterTab: React.FC<CharacterTabProps> = ({
@@ -42,10 +48,16 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
   onAddNewCustomTitle,
   onSelectCustomTitle,
   onOpenResultReport,
+  onUpgradeTalent,
+  onResetTalents,
 }) => {
   const { profile, stats, titles, inventory, journey } = character;
   const { title: systemTitle, nextExp } = calculateLevelFromExp(stats.exp);
   const totalStages = getTotalStagesCount();
+  const availableSkillPoints = getAvailableSkillPoints(character);
+  const spentSkillPoints = getSpentSkillPoints(character);
+
+  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'talents'>('overview');
 
   const [newTitleInput, setNewTitleInput] = useState('');
   const [isAddingTitle, setIsAddingTitle] = useState(false);
@@ -175,11 +187,83 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
         </div>
       </div>
 
-      {/* Trophy Hall & Unlockable Achievement Badges */}
-      <AchievementShowcase character={character} />
+      {/* Character Sub-Tab Navigation: Hero Overview vs. Talent Tree */}
+      <div
+        role="tablist"
+        aria-label="Character Sections"
+        className="flex items-center gap-2.5 p-1.5 rounded-2xl bg-slate-900/90 dawn:bg-[#f3e7d3]/95 border border-slate-700/80 dawn:border-amber-300/85 shadow-xl dawn:shadow-amber-900/10 mb-7 w-full sm:w-fit"
+      >
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubTab === 'overview'}
+          onClick={() => {
+            sound.playClick('tab');
+            setActiveSubTab('overview');
+          }}
+          className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+            activeSubTab === 'overview'
+              ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-950/50'
+              : 'text-slate-300 dawn:text-stone-700 hover:bg-slate-800/80 dawn:hover:bg-[#fffaf0]/80 hover:text-white dawn:hover:text-stone-950'
+          }`}
+        >
+          <User className="w-4 h-4" />
+          <span>Hero Overview</span>
+        </button>
 
-      {/* Custom Sound Effects Studio (Button Clicks & Correct Answer Chimes) */}
-      <CustomSoundStudio />
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubTab === 'talents'}
+          onClick={() => {
+            sound.playClick('tab');
+            setActiveSubTab('talents');
+          }}
+          className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer relative ${
+            activeSubTab === 'talents'
+              ? 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-slate-950 shadow-lg shadow-amber-950/40'
+              : 'text-slate-300 dawn:text-stone-700 hover:bg-slate-800/80 dawn:hover:bg-[#fffaf0]/80 hover:text-white dawn:hover:text-stone-950'
+          }`}
+        >
+          <GitBranch className="w-4 h-4" />
+          <span>Talent Tree</span>
+          {availableSkillPoints > 0 ? (
+            <span
+              className={`px-2 py-0.5 rounded-full text-[10px] font-black font-mono tabular-nums ${
+                activeSubTab === 'talents'
+                  ? 'bg-slate-950 text-amber-300'
+                  : 'bg-amber-500 text-slate-950 animate-pulse shadow-[0_0_10px_rgba(251,191,36,0.75)]'
+              }`}
+            >
+              {availableSkillPoints} SP
+            </span>
+          ) : spentSkillPoints > 0 ? (
+            <span
+              className={`px-2 py-0.5 rounded-full text-[10px] font-bold font-mono tabular-nums ${
+                activeSubTab === 'talents'
+                  ? 'bg-slate-950/85 text-amber-200'
+                  : 'bg-slate-800 dawn:bg-amber-100 text-slate-300 dawn:text-amber-900'
+              }`}
+            >
+              {spentSkillPoints}
+            </span>
+          ) : null}
+        </button>
+      </div>
+
+      {activeSubTab === 'talents' ? (
+        <TalentTreePanel
+          character={character}
+          onUpgradeTalent={onUpgradeTalent}
+          onResetTalents={onResetTalents}
+        />
+      ) : (
+        <>
+          {/* Trophy Hall & Unlockable Achievement Badges */}
+          <AchievementShowcase character={character} />
+
+          {/* Custom Sound Effects Studio (Button Clicks, Correct Chimes & Modal SFX) */}
+          <CustomSoundStudio />
 
       {/* Custom Titles Management Panel */}
       <div className="bg-slate-900/90 dawn:bg-[#fffaf0]/95 border border-amber-500/30 dawn:border-amber-300/80 rounded-3xl p-6 sm:p-7 backdrop-blur-md shadow-xl dawn:shadow-amber-900/10 mb-8">
@@ -471,6 +555,8 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
           </div>
         </div>
       </div>
+        </>
+      )}
     </div>
   );
 };

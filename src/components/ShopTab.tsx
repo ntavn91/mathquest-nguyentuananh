@@ -121,7 +121,13 @@ export const ShopTab: React.FC<ShopTabProps> = ({ character, onBuyItem }) => {
 
     const soundType =
       item.id === 'life_stone' ? 'heal' : item.category === 'passive' ? 'passive' : 'active';
-    sound.playBuyItem(soundType);
+    const rarity =
+      item.category === 'passive' || effectivePrice >= 400
+        ? 'relic'
+        : effectivePrice >= 200
+        ? 'rare'
+        : 'standard';
+    sound.playBuyItem(soundType, { price: effectivePrice, rarity });
     setTimeout(() => sound.playTing(), 110);
     if (item.id === 'life_stone') {
       setTimeout(() => sound.playHeal(), 220);
