@@ -60,8 +60,9 @@ import { LeaderboardTab } from './components/LeaderboardTab';
 import { ResultReportModal } from './components/ResultReportModal';
 import { DailyQuestModal } from './components/DailyQuestModal';
 import { ChapterGalleryModal } from './components/ChapterGalleryModal';
+import { QuickStatsModal } from './components/QuickStatsModal';
 import { AestheticThemeMode } from './components/MysticalThemeToggle';
-import { Trophy } from 'lucide-react';
+import { Trophy, X } from 'lucide-react';
 import {
   applyAnswerToDailyQuests,
   applyDailyRiddleSolved,
@@ -100,10 +101,12 @@ export default function App() {
     }
   });
   const [showResultReport, setShowResultReport] = useState<boolean>(false);
+  const [showQuickStats, setShowQuickStats] = useState<boolean>(false);
   const [showDailyQuests, setShowDailyQuests] = useState<boolean>(false);
   const [showRealmGallery, setShowRealmGallery] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<{ text: string; tone: 'success' | 'error' } | null>(null);
   const [achievementToast, setAchievementToast] = useState<AchievementDefinition | null>(null);
+  const [isAchievementToastPaused, setIsAchievementToastPaused] = useState<boolean>(false);
 
   const showToast = (text: string, tone: 'success' | 'error' = 'success') => {
     setToastMessage({ text, tone });
@@ -333,12 +336,19 @@ export default function App() {
 
     const featured = newlyUnlocked[0];
     sound.playUnlockTitle();
+    setIsAchievementToastPaused(false);
     setAchievementToast(featured);
+  }, [activeChar]);
+
+  // Auto-dismiss Achievement Unlocked toast after 4.5s of no interaction (pauses while hovered/focused)
+  useEffect(() => {
+    if (!achievementToast || isAchievementToastPaused) return;
+    const toastId = achievementToast.id;
     const timer = window.setTimeout(() => {
-      setAchievementToast((cur) => (cur?.id === featured.id ? null : cur));
+      setAchievementToast((cur) => (cur?.id === toastId ? null : cur));
     }, 4500);
     return () => window.clearTimeout(timer);
-  }, [activeChar]);
+  }, [achievementToast, isAchievementToastPaused]);
 
   // Switch Character Profile
   const handleSelectCharacter = (charId: string) => {
@@ -1683,34 +1693,69 @@ export default function App() {
         </div>
       )}
 
-      {/* Achievement Unlocked Banner */}
+      {/* Achievement Unlocked Banner (auto-dismisses after 4.5s without interaction) */}
       {achievementToast && (
-        <div className="fixed bottom-20 md:bottom-6 right-5 z-[65] max-w-sm animate-in fade-in slide-in-from-bottom-4 print:hidden">
-          <button
-            type="button"
-            onClick={() => {
-              setAchievementToast(null);
-              if (currentScreen === 'HUB') {
-                setActiveHubTab('character');
-              }
-            }}
-            className="w-full text-left flex items-center gap-3 px-4 py-3 rounded-2xl bg-gradient-to-r from-amber-950/95 via-slate-900/95 to-purple-950/95 dawn:from-amber-50/98 dawn:via-[#fffaf0]/98 dawn:to-purple-50/98 border-2 border-amber-400/80 dawn:border-amber-500/80 shadow-[0_14px_40px_rgba(245,158,11,0.35)] backdrop-blur-xl cursor-pointer hover:border-amber-300 transition"
-          >
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center shrink-0 shadow-md">
-              <Trophy className="w-5 h-5" />
+        <div
+          key={achievementToast.id}
+          onMouseEnter={() => setIsAchievementToastPaused(true)}
+          onMouseLeave={() => setIsAchievementToastPaused(false)}
+          onFocus={() => setIsAchievementToastPaused(true)}
+          onBlur={() => setIsAchievementToastPaused(false)}
+          className="fixed bottom-20 md:bottom-6 right-5 z-[65] max-w-sm animate-in fade-in slide-in-from-bottom-4 print:hidden"
+        >
+          <div className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-950/95 via-slate-900/95 to-purple-950/95 dawn:from-amber-50/98 dawn:via-[#fffaf0]/98 dawn:to-purple-50/98 border-2 border-amber-400/80 dawn:border-amber-500/80 shadow-[0_14px_40px_rgba(245,158,11,0.35)] backdrop-blur-xl hover:border-amber-300 transition">
+            <div className="flex items-center gap-2 pr-2.5">
+              <button
+                type="button"
+                onClick={() => {
+                  setAchievementToast(null);
+                  setIsAchievementToastPaused(false);
+                  if (currentScreen === 'HUB') {
+                    setActiveHubTab('character');
+                  }
+                }}
+                className="flex-1 min-w-0 text-left flex items-center gap-3 px-4 py-3 cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-yellow-500 text-slate-950 flex items-center justify-center shrink-0 shadow-md">
+                  <Trophy className="w-5 h-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-[10px] font-black uppercase tracking-wider text-amber-300 dawn:text-amber-800">
+                    {achievementToast.kind === 'trophy' ? 'Trophy Unlocked!' : 'Achievement Unlocked!'}
+                  </div>
+                  <div className="text-sm font-black font-rpg text-white dawn:text-stone-900 truncate">
+                    {achievementToast.title}
+                  </div>
+                  <div className="text-[11px] text-slate-300 dawn:text-stone-600 truncate">
+                    {achievementToast.description}
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  setAchievementToast(null);
+                  setIsAchievementToastPaused(false);
+                }}
+                aria-label="Dismiss achievement notification"
+                className="p-1.5 rounded-lg text-slate-400 dawn:text-stone-500 hover:text-white dawn:hover:text-stone-900 hover:bg-white/10 dawn:hover:bg-amber-200/60 transition cursor-pointer shrink-0"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <div className="min-w-0">
-              <div className="text-[10px] font-black uppercase tracking-wider text-amber-300 dawn:text-amber-800">
-                {achievementToast.kind === 'trophy' ? 'Trophy Unlocked!' : 'Achievement Unlocked!'}
-              </div>
-              <div className="text-sm font-black font-rpg text-white dawn:text-stone-900 truncate">
-                {achievementToast.title}
-              </div>
-              <div className="text-[11px] text-slate-300 dawn:text-stone-600 truncate">
-                {achievementToast.description}
-              </div>
+
+            {/* Subtle Auto-Dismiss Countdown Bar */}
+            <div className="h-1 w-full bg-amber-950/60 dawn:bg-amber-200/70 overflow-hidden">
+              <div
+                className="h-full w-full bg-gradient-to-r from-amber-400 via-yellow-300 to-teal-300 dawn:from-amber-500 dawn:via-orange-400 dawn:to-amber-600 achievement-toast-bar"
+                style={{
+                  animationPlayState: isAchievementToastPaused ? 'paused' : 'running',
+                }}
+              />
             </div>
-          </button>
+          </div>
         </div>
       )}
 
@@ -1787,6 +1832,7 @@ export default function App() {
             onToggleTheme={handleToggleTheme}
             onExportSave={handleExportSave}
             onOpenResultReport={() => setShowResultReport(true)}
+            onOpenQuickStats={() => setShowQuickStats(true)}
             onOpenRealmGallery={() => setShowRealmGallery(true)}
             onSwitchProfile={() => setCurrentScreen('PROFILE')}
           />
@@ -2110,6 +2156,15 @@ export default function App() {
             });
             setShowRealmGallery(false);
           }}
+        />
+      )}
+
+      {/* Modal: Quick Stats Overview (Accuracy, Total Questions & Speedrun Statistics) */}
+      {showQuickStats && activeChar && (
+        <QuickStatsModal
+          character={activeChar}
+          onClose={() => setShowQuickStats(false)}
+          onOpenResultReport={() => setShowResultReport(true)}
         />
       )}
     </div>

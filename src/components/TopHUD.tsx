@@ -27,6 +27,7 @@ import {
   SlidersHorizontal,
   Music,
   Images,
+  BarChart3,
 } from 'lucide-react';
 import { sound, AMBIENT_TRACK_PRESETS, AmbientTrackPreset } from '../utils/sound';
 import { calculateLevelFromExp } from '../data/titles';
@@ -51,6 +52,7 @@ interface TopHUDProps {
   onToggleTheme: () => void;
   onExportSave: () => void;
   onOpenResultReport: () => void;
+  onOpenQuickStats?: () => void;
   onOpenRealmGallery?: () => void;
   onSwitchProfile: () => void;
 }
@@ -256,18 +258,42 @@ const FloatingNumberParticles: React.FC<{
             ? `${isGain ? '+' : ''}${p.delta.toLocaleString()}G`
             : `${isGain ? '+' : ''}${p.delta.toLocaleString()} EXP`;
 
+        const sparkColor =
+          kind === 'gold'
+            ? 'text-amber-300 dawn:text-amber-600 drop-shadow-[0_0_6px_rgba(251,191,36,0.95)]'
+            : 'text-teal-300 dawn:text-teal-600 drop-shadow-[0_0_6px_rgba(45,212,191,0.95)]';
+        const dotColor =
+          kind === 'gold'
+            ? 'bg-amber-300 shadow-[0_0_8px_2px_rgba(251,191,36,0.95)]'
+            : 'bg-teal-300 shadow-[0_0_8px_2px_rgba(45,212,191,0.95)]';
+
         return (
-          <span
-            key={p.id}
-            className={`absolute top-0 left-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-black font-mono tabular-nums whitespace-nowrap backdrop-blur-md ${pillTone} ${laneClass}`}
-          >
-            {kind === 'gold' ? (
-              <Coins className="w-3 h-3 shrink-0 text-amber-300 dawn:text-amber-700" />
-            ) : (
-              <Sparkles className="w-3 h-3 shrink-0 text-teal-300 dawn:text-teal-700" />
+          <React.Fragment key={p.id}>
+            {isGain && (
+              <>
+                <span
+                  className={`absolute top-0 left-0 text-[10px] font-black leading-none select-none animate-hud-float-spark-left ${sparkColor}`}
+                  aria-hidden="true"
+                >
+                  ✦
+                </span>
+                <span
+                  className={`absolute top-0 left-0 w-1.5 h-1.5 rounded-full animate-hud-float-spark-right ${dotColor}`}
+                  aria-hidden="true"
+                />
+              </>
             )}
-            <span>{formattedText}</span>
-          </span>
+            <span
+              className={`absolute top-0 left-0 inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[11px] font-black font-mono tabular-nums whitespace-nowrap backdrop-blur-md ${pillTone} ${laneClass}`}
+            >
+              {kind === 'gold' ? (
+                <Coins className="w-3 h-3 shrink-0 text-amber-300 dawn:text-amber-700" />
+              ) : (
+                <Sparkles className="w-3 h-3 shrink-0 text-teal-300 dawn:text-teal-700" />
+              )}
+              <span>{formattedText}</span>
+            </span>
+          </React.Fragment>
         );
       })}
     </span>
@@ -290,6 +316,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
   onToggleTheme,
   onExportSave,
   onOpenResultReport,
+  onOpenQuickStats,
   onOpenRealmGallery,
   onSwitchProfile,
 }) => {
@@ -567,26 +594,50 @@ export const TopHUD: React.FC<TopHUDProps> = ({
         </button>
       </div>
 
-      {/* Chapter Background Gallery Shortcut */}
-      {onOpenRealmGallery && (
-        <div className="mt-3 pt-2.5 border-t border-slate-700/70 dawn:border-amber-200/90">
-          <button
-            type="button"
-            onClick={() => {
-              sound.playClick();
-              setShowVolumePopup(false);
-              onOpenRealmGallery();
-            }}
-            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-purple-500/20 via-indigo-500/15 to-amber-500/20 dawn:from-amber-100 dawn:via-orange-50 dawn:to-purple-100 hover:from-purple-500/30 hover:to-amber-500/30 dawn:hover:from-amber-200/80 dawn:hover:to-purple-200/80 border border-purple-400/40 dawn:border-amber-400/75 text-xs font-bold text-slate-100 dawn:text-stone-900 transition cursor-pointer"
-          >
-            <span className="flex items-center gap-2 min-w-0">
-              <Images className="w-3.5 h-3.5 text-amber-300 dawn:text-amber-700 shrink-0" />
-              <span className="truncate">Realm Artwork Gallery</span>
-            </span>
-            <span className="text-[10px] font-mono tabular-nums text-amber-300 dawn:text-amber-800 shrink-0">
-              {unlockedRealmsCount}/4
-            </span>
-          </button>
+      {/* Quick Shortcuts: Quick Stats & Realm Gallery */}
+      {(onOpenQuickStats || onOpenRealmGallery) && (
+        <div className="mt-3 pt-2.5 border-t border-slate-700/70 dawn:border-amber-200/90 space-y-1.5">
+          {onOpenQuickStats && (
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setShowVolumePopup(false);
+                onOpenQuickStats();
+              }}
+              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-teal-500/20 via-sky-500/15 to-indigo-500/20 dawn:from-teal-100 dawn:via-sky-50 dawn:to-indigo-100 hover:from-teal-500/30 hover:to-indigo-500/30 dawn:hover:from-teal-200/80 dawn:hover:to-indigo-200/80 border border-teal-400/40 dawn:border-teal-400/75 text-xs font-bold text-slate-100 dawn:text-stone-900 transition cursor-pointer"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <BarChart3 className="w-3.5 h-3.5 text-teal-300 dawn:text-teal-700 shrink-0" />
+                <span className="truncate">Quick Stats & Speedruns</span>
+              </span>
+              <span className="text-[10px] font-mono tabular-nums text-teal-300 dawn:text-teal-800 shrink-0">
+                {(character.records?.totalAnswered ?? 0) > 0
+                  ? `${Math.round(((character.records?.totalCorrect ?? 0) / (character.records?.totalAnswered ?? 1)) * 100)}%`
+                  : '—'}
+              </span>
+            </button>
+          )}
+
+          {onOpenRealmGallery && (
+            <button
+              type="button"
+              onClick={() => {
+                sound.playClick();
+                setShowVolumePopup(false);
+                onOpenRealmGallery();
+              }}
+              className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-purple-500/20 via-indigo-500/15 to-amber-500/20 dawn:from-amber-100 dawn:via-orange-50 dawn:to-purple-100 hover:from-purple-500/30 hover:to-amber-500/30 dawn:hover:from-amber-200/80 dawn:hover:to-purple-200/80 border border-purple-400/40 dawn:border-amber-400/75 text-xs font-bold text-slate-100 dawn:text-stone-900 transition cursor-pointer"
+            >
+              <span className="flex items-center gap-2 min-w-0">
+                <Images className="w-3.5 h-3.5 text-amber-300 dawn:text-amber-700 shrink-0" />
+                <span className="truncate">Realm Artwork Gallery</span>
+              </span>
+              <span className="text-[10px] font-mono tabular-nums text-amber-300 dawn:text-amber-800 shrink-0">
+                {unlockedRealmsCount}/4
+              </span>
+            </button>
+          )}
         </div>
       )}
     </PopoverSpringDialog>
@@ -635,16 +686,18 @@ export const TopHUD: React.FC<TopHUDProps> = ({
       const nextId = ++particleIdRef.current;
       const lane = (expLaneRef.current++ % 3) as 0 | 1 | 2;
       setExpPulseKey(nextId);
-      setExpPulseActive(true);
       setExpParticles((prev) => [...prev.slice(-4), { id: nextId, delta, lane }]);
 
-      if (expPulseTimeoutRef.current !== null) {
-        window.clearTimeout(expPulseTimeoutRef.current);
+      if (delta > 0) {
+        setExpPulseActive(true);
+        if (expPulseTimeoutRef.current !== null) {
+          window.clearTimeout(expPulseTimeoutRef.current);
+        }
+        expPulseTimeoutRef.current = window.setTimeout(() => {
+          setExpPulseActive(false);
+          expPulseTimeoutRef.current = null;
+        }, 820);
       }
-      expPulseTimeoutRef.current = window.setTimeout(() => {
-        setExpPulseActive(false);
-        expPulseTimeoutRef.current = null;
-      }, 820);
 
       const removeTimer = window.setTimeout(() => {
         setExpParticles((prev) => prev.filter((item) => item.id !== nextId));
@@ -693,8 +746,22 @@ export const TopHUD: React.FC<TopHUDProps> = ({
       <header className="sticky top-0 z-40 w-full bg-[#1C293B]/95 dawn:bg-[#fffaf0]/95 backdrop-blur-md border-b border-slate-700/80 dawn:border-amber-300/75 shadow-xl dawn:shadow-[0_6px_28px_rgba(146,96,30,0.12)] transition-colors duration-500">
         {/* DESKTOP VIEW (md and up) */}
         <div className="hidden md:flex max-w-[1440px] mx-auto px-3 lg:px-5 py-2.5 items-center justify-between gap-2.5">
-          {/* Left: Avatar, Name, Level, Title */}
-          <div className="flex items-center gap-2.5 min-w-0">
+          {/* Left: Avatar, Name, Level, Title (click opens Quick Stats) */}
+          <button
+            type="button"
+            onClick={() => {
+              if (!onOpenQuickStats) return;
+              sound.playClick('soft');
+              onOpenQuickStats();
+            }}
+            disabled={!onOpenQuickStats}
+            title={onOpenQuickStats ? 'View Quick Stats (Accuracy, Questions & Speedruns)' : undefined}
+            className={`flex items-center gap-2.5 min-w-0 text-left rounded-xl px-1.5 py-1 -mx-1.5 transition ${
+              onOpenQuickStats
+                ? 'cursor-pointer hover:bg-slate-800/60 dawn:hover:bg-amber-200/45 active:scale-[0.99]'
+                : 'cursor-default'
+            }`}
+          >
             <div className="relative shrink-0 overflow-visible">
               <TopHudPortraitArcaneHalo heroClass={profile.heroClass} />
               <div className="w-11 h-11 rounded-xl bg-slate-900 dawn:bg-amber-100 border-2 border-purple-500/70 dawn:border-amber-500/80 shadow-lg shadow-purple-950/50 dawn:shadow-amber-900/20 overflow-hidden relative z-10 group">
@@ -727,7 +794,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                 <span>{titles.customTitle ? titles.customTitle : currentSystemTitle}</span>
               </div>
             </div>
-          </div>
+          </button>
 
           {/* Center: HP, EXP, Gold Meters */}
           <div className="flex items-center gap-2.5 xl:gap-4 shrink-0">
@@ -783,7 +850,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                   </span>
                 </div>
                 <div
-                  className={`w-full h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all duration-300 ${
+                  className={`relative w-full h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all duration-300 ${
                     expPulseActive || expCounter.isRolling
                       ? 'border-teal-400/90 shadow-[0_0_16px_rgba(45,212,191,0.75)]'
                       : 'border-slate-700 dawn:border-stone-300'
@@ -795,6 +862,13 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                     }`}
                     style={{ width: `${expProgressPercent}%` }}
                   />
+                  {expPulseActive && (
+                    <span
+                      key={`exp-sheen-${expPulseKey}`}
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent animate-hud-pill-sheen"
+                      aria-hidden="true"
+                    />
+                  )}
                 </div>
               </div>
             </div>
@@ -818,6 +892,13 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                     : 'animate-gold-glow'
                 }`}
               >
+                {goldPulseState === 'gain' && (
+                  <span
+                    key={`gold-sheen-${goldPulseKey}`}
+                    className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-amber-100/75 to-transparent animate-hud-pill-sheen"
+                    aria-hidden="true"
+                  />
+                )}
                 <Coins
                   className={`w-3.5 h-3.5 text-amber-400 dawn:text-amber-600 fill-amber-500/20 relative z-10 transition-transform duration-300 ${
                     goldPulseState === 'gain' || (goldCounter.isRolling && goldCounter.direction === 'up')
@@ -994,6 +1075,22 @@ export const TopHUD: React.FC<TopHUDProps> = ({
 
             {/* Compact Utility Actions */}
             <div className="flex items-center gap-1">
+              {onOpenQuickStats && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onOpenQuickStats();
+                  }}
+                  className="flex items-center gap-1 px-2.5 py-2 rounded-xl bg-gradient-to-r from-teal-500/20 to-sky-500/20 dawn:from-teal-100/90 dawn:to-sky-100/90 hover:from-teal-500/30 hover:to-sky-500/30 border border-teal-400/50 dawn:border-teal-500/60 text-teal-200 dawn:text-teal-950 text-xs font-bold transition-all cursor-pointer shadow-sm active:scale-95 whitespace-nowrap"
+                  title="View Quick Stats (Lifetime Accuracy, Questions & Speedruns)"
+                  aria-label="Open Quick Stats"
+                >
+                  <BarChart3 className="w-3.5 h-3.5 text-teal-300 dawn:text-teal-700" />
+                  <span className="hidden 2xl:inline">Stats</span>
+                </button>
+              )}
+
               <button
                 onClick={() => {
                   sound.playClick();
@@ -1034,8 +1131,20 @@ export const TopHUD: React.FC<TopHUDProps> = ({
         {/* MOBILE VIEW (phones under 768px) */}
         <div className="md:hidden px-3 py-2">
           <div className="flex items-center justify-between gap-2">
-            {/* Hero Minimal Header */}
-            <div className="flex items-center gap-2 min-w-0">
+            {/* Hero Minimal Header (tap opens Quick Stats) */}
+            <button
+              type="button"
+              onClick={() => {
+                if (!onOpenQuickStats) return;
+                sound.playClick('soft');
+                onOpenQuickStats();
+              }}
+              disabled={!onOpenQuickStats}
+              title={onOpenQuickStats ? 'View Quick Stats' : undefined}
+              className={`flex items-center gap-2 min-w-0 text-left ${
+                onOpenQuickStats ? 'cursor-pointer active:scale-95 transition-transform' : ''
+              }`}
+            >
               <div className="relative shrink-0">
                 <div className="w-9 h-9 rounded-xl bg-slate-900 dawn:bg-amber-100 border border-purple-500/60 dawn:border-amber-500/70 overflow-hidden shadow relative">
                   <img
@@ -1062,7 +1171,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                   {titles.customTitle || currentSystemTitle}
                 </span>
               </div>
-            </div>
+            </button>
 
             {/* Meters: Compact HP & Gold */}
             <div className="flex items-center gap-1.5 shrink-0">
@@ -1083,7 +1192,7 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                 <FloatingNumberParticles particles={goldParticles} kind="gold" />
                 <div
                   key={`m-gold-pill-${goldPulseKey}`}
-                  className={`flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 dawn:from-amber-100 dawn:to-yellow-50 border border-amber-400/40 dawn:border-amber-400 text-amber-300 dawn:text-amber-900 text-xs font-bold ${
+                  className={`relative overflow-hidden flex items-center gap-1 px-2 py-1 rounded-lg bg-gradient-to-r from-slate-900 via-amber-950/30 to-slate-900 dawn:from-amber-100 dawn:to-yellow-50 border border-amber-400/40 dawn:border-amber-400 text-amber-300 dawn:text-amber-900 text-xs font-bold ${
                     goldPulseState === 'gain'
                       ? 'animate-hud-pill-bounce-amber border-amber-300 dawn:border-amber-500'
                       : goldPulseState === 'spend'
@@ -1091,10 +1200,17 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                       : 'animate-gold-glow'
                   }`}
                 >
-                  <Coins className="w-3 h-3 text-amber-400 dawn:text-amber-600 fill-amber-400/30 animate-coin-glint" />
+                  {goldPulseState === 'gain' && (
+                    <span
+                      key={`m-gold-sheen-${goldPulseKey}`}
+                      className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-amber-100/75 to-transparent animate-hud-pill-sheen"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <Coins className="w-3 h-3 text-amber-400 dawn:text-amber-600 fill-amber-400/30 relative z-10 animate-coin-glint" />
                   <span
                     key={`m-gold-val-${goldPulseKey}`}
-                    className={`font-mono text-[11px] tabular-nums inline-block ${
+                    className={`font-mono text-[11px] tabular-nums relative z-10 inline-block ${
                       goldPulseState === 'gain' || (goldCounter.isRolling && goldCounter.direction === 'up')
                         ? 'animate-hud-gold-bounce text-amber-100 dawn:text-amber-950 drop-shadow-[0_0_8px_rgba(251,191,36,0.85)]'
                         : goldPulseState === 'spend'
@@ -1108,8 +1224,23 @@ export const TopHUD: React.FC<TopHUDProps> = ({
               </div>
             </div>
 
-            {/* Mobile Theme Toggle + Audio + Exit */}
+            {/* Mobile Quick Stats + Theme Toggle + Audio + Exit */}
             <div className="flex items-center gap-1 shrink-0">
+              {onOpenQuickStats && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick();
+                    onOpenQuickStats();
+                  }}
+                  className="p-1.5 rounded-lg bg-teal-500/15 dawn:bg-teal-100 border border-teal-400/50 dawn:border-teal-400 text-teal-300 dawn:text-teal-800 cursor-pointer active:scale-95 transition"
+                  title="View Quick Stats"
+                  aria-label="Open Quick Stats"
+                >
+                  <BarChart3 className="w-3.5 h-3.5" />
+                </button>
+              )}
+
               <MysticalThemeToggle theme={themeMode} onToggle={onToggleTheme} compact />
 
               <div className="relative" ref={mobileAudioRef}>
@@ -1148,16 +1279,25 @@ export const TopHUD: React.FC<TopHUDProps> = ({
           {/* Mobile Quick Audio & EXP Bar Row */}
           <div className="relative mt-2 flex items-center gap-2 overflow-visible">
             <div
-              className={`flex-1 h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all ${
+              className={`relative flex-1 h-1.5 rounded-full bg-slate-900 dawn:bg-stone-200 overflow-hidden border transition-all ${
                 expPulseActive
                   ? 'border-teal-400/90 shadow-[0_0_12px_rgba(45,212,191,0.6)]'
                   : 'border-slate-800 dawn:border-stone-300'
               }`}
             >
               <div
-                className="h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-500"
+                className={`h-full bg-gradient-to-r from-teal-400 to-emerald-400 transition-all duration-500 ${
+                  expPulseActive || expCounter.isRolling ? 'brightness-125' : ''
+                }`}
                 style={{ width: `${expProgressPercent}%` }}
               />
+              {expPulseActive && (
+                <span
+                  key={`m-exp-sheen-${expPulseKey}`}
+                  className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/80 to-transparent animate-hud-pill-sheen"
+                  aria-hidden="true"
+                />
+              )}
             </div>
 
             <button
@@ -1178,16 +1318,21 @@ export const TopHUD: React.FC<TopHUDProps> = ({
                 <CounterSparkles key={`m-exp-spark-${expPulseKey}`} tone="teal" />
               )}
               <FloatingNumberParticles particles={expParticles} kind="exp" />
-              <span
-                key={`m-exp-val-${expPulseKey}`}
-                className={`text-[10px] font-mono font-bold tabular-nums inline-block ${
-                  expPulseActive || expCounter.isRolling
-                    ? 'text-teal-200 dawn:text-teal-800 drop-shadow-[0_0_8px_rgba(45,212,191,0.85)] animate-hud-exp-bounce'
-                    : 'text-teal-400/90 dawn:text-teal-700'
-                }`}
+              <div
+                key={`m-exp-pill-${expPulseKey}`}
+                className={expPulseActive ? 'animate-hud-pill-bounce-teal' : ''}
               >
-                {displayedExp.toLocaleString()} EXP
-              </span>
+                <span
+                  key={`m-exp-val-${expPulseKey}`}
+                  className={`text-[10px] font-mono font-bold tabular-nums inline-block ${
+                    expPulseActive || expCounter.isRolling
+                      ? 'text-teal-200 dawn:text-teal-800 drop-shadow-[0_0_8px_rgba(45,212,191,0.85)] animate-hud-exp-bounce'
+                      : 'text-teal-400/90 dawn:text-teal-700'
+                  }`}
+                >
+                  {displayedExp.toLocaleString()} EXP
+                </span>
+              </div>
             </div>
           </div>
         </div>
