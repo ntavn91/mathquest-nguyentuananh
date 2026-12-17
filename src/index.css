@@ -2146,3 +2146,406 @@ html.theme-dawn .modal-backdrop-pulse-secondary {
   }
 }
 
+/* ========================================================
+   LEVEL UP MODAL GLOWING AURA & CELEBRATORY ANIMATIONS
+   ======================================================== */
+
+@keyframes levelup-outer-aura-breathe {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.97) translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.92;
+    transform: scale(1.05) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes levelup-rays-spin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes levelup-shockwave-expand {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.78);
+  }
+  65% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(2.15);
+  }
+}
+
+@keyframes levelup-emblem-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes levelup-card-border-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 28px rgba(251, 191, 36, 0.28),
+      0 0 64px rgba(168, 85, 247, 0.18),
+      0 24px 60px rgba(2, 6, 23, 0.72);
+  }
+  50% {
+    box-shadow:
+      0 0 42px rgba(251, 191, 36, 0.5),
+      0 0 88px rgba(168, 85, 247, 0.3),
+      0 24px 60px rgba(2, 6, 23, 0.78);
+  }
+}
+
+@keyframes levelup-card-border-glow-dawn {
+  0%,
+  100% {
+    box-shadow:
+      0 0 26px rgba(245, 158, 11, 0.26),
+      0 0 56px rgba(251, 191, 36, 0.2),
+      0 22px 54px rgba(120, 76, 20, 0.22);
+  }
+  50% {
+    box-shadow:
+      0 0 40px rgba(245, 158, 11, 0.42),
+      0 0 76px rgba(168, 85, 247, 0.18),
+      0 22px 54px rgba(120, 76, 20, 0.28);
+  }
+}
+
+@keyframes levelup-sparkle-float {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: translate3d(0, 0, 0) scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(0, -8px, 0) scale(1.18) rotate(18deg);
+  }
+}
+
+.levelup-outer-aura {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(251, 191, 36, 0.42) 0%, rgba(245, 158, 11, 0.16) 36%, transparent 68%),
+    radial-gradient(circle at 24% 68%, rgba(45, 212, 191, 0.22) 0%, transparent 56%),
+    radial-gradient(circle at 76% 68%, rgba(168, 85, 247, 0.26) 0%, transparent 56%);
+  will-change: transform, opacity;
+  animation: levelup-outer-aura-breathe 3.6s ease-in-out infinite;
+}
+
+.levelup-outer-aura-milestone {
+  background:
+    radial-gradient(circle at 50% 32%, rgba(253, 224, 71, 0.52) 0%, rgba(245, 158, 11, 0.22) 34%, transparent 66%),
+    radial-gradient(circle at 20% 62%, rgba(56, 189, 248, 0.28) 0%, transparent 56%),
+    radial-gradient(circle at 80% 62%, rgba(192, 132, 252, 0.34) 0%, transparent 56%);
+}
+
+html.theme-dawn .levelup-outer-aura {
+  background:
+    radial-gradient(circle at 50% 34%, rgba(245, 158, 11, 0.34) 0%, rgba(251, 191, 36, 0.14) 38%, transparent 68%),
+    radial-gradient(circle at 24% 68%, rgba(13, 148, 136, 0.14) 0%, transparent 54%),
+    radial-gradient(circle at 76% 68%, rgba(147, 51, 234, 0.14) 0%, transparent 54%);
+}
+
+.levelup-aura-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(253, 224, 71, 0.2) 0deg 10deg,
+    transparent 10deg 26deg,
+    rgba(192, 132, 252, 0.12) 26deg 32deg,
+    transparent 32deg 45deg
+  );
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.35) 48%, transparent 72%);
+  -webkit-mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.9) 10%, rgba(0, 0, 0, 0.35) 48%, transparent 72%);
+  will-change: transform;
+  animation: levelup-rays-spin 22s linear infinite;
+}
+
+html.theme-dawn .levelup-aura-rays {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(217, 119, 6, 0.18) 0deg 10deg,
+    transparent 10deg 26deg,
+    rgba(245, 158, 11, 0.14) 26deg 32deg,
+    transparent 32deg 45deg
+  );
+}
+
+.levelup-card-glow {
+  animation: levelup-card-border-glow 3.2s ease-in-out infinite;
+}
+
+html.theme-dawn .levelup-card-glow {
+  animation: levelup-card-border-glow-dawn 3.2s ease-in-out infinite;
+}
+
+.levelup-emblem-aura {
+  background: radial-gradient(
+    circle,
+    rgba(253, 224, 71, 0.72) 0%,
+    rgba(245, 158, 11, 0.36) 42%,
+    rgba(168, 85, 247, 0.16) 68%,
+    transparent 78%
+  );
+  will-change: transform, opacity;
+  animation: levelup-emblem-aura-pulse 2.4s ease-in-out infinite;
+}
+
+.levelup-shockwave-ring {
+  will-change: transform, opacity;
+  animation: levelup-shockwave-expand 1.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.levelup-shockwave-ring-delayed {
+  will-change: transform, opacity;
+  animation: levelup-shockwave-expand 1.55s 0.24s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.levelup-ambient-ring {
+  will-change: transform, opacity;
+  animation: levelup-shockwave-expand 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.levelup-sparkle-float-1 {
+  animation: levelup-sparkle-float 2.6s ease-in-out infinite;
+}
+
+.levelup-sparkle-float-2 {
+  animation: levelup-sparkle-float 3.1s 0.5s ease-in-out infinite;
+}
+
+.levelup-sparkle-float-3 {
+  animation: levelup-sparkle-float 2.8s 1.05s ease-in-out infinite;
+}
+
+.levelup-sparkle-float-4 {
+  animation: levelup-sparkle-float 3.4s 1.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .levelup-outer-aura,
+  .levelup-aura-rays,
+  .levelup-card-glow,
+  .levelup-emblem-aura,
+  .levelup-shockwave-ring,
+  .levelup-shockwave-ring-delayed,
+  .levelup-ambient-ring,
+  .levelup-sparkle-float-1,
+  .levelup-sparkle-float-2,
+  .levelup-sparkle-float-3,
+  .levelup-sparkle-float-4 {
+    animation: none !important;
+  }
+  .levelup-shockwave-ring,
+  .levelup-shockwave-ring-delayed,
+  .levelup-ambient-ring {
+    opacity: 0;
+  }
+}
+
+/* ========================================================
+   MAPTAB MYSTICAL STAGE NODE GLOW & PULSE ANIMATIONS
+   ======================================================== */
+
+@keyframes map-node-active-breathe {
+  0%,
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+    filter: drop-shadow(0 0 8px var(--node-glow, rgba(34, 211, 238, 0.72)));
+  }
+  50% {
+    transform: scale(1.055) translate3d(0, -2px, 0);
+    filter: drop-shadow(0 0 18px var(--node-glow, rgba(34, 211, 238, 0.95)))
+      drop-shadow(0 0 6px rgba(255, 255, 255, 0.45));
+  }
+}
+
+@keyframes map-node-ripple {
+  0% {
+    opacity: 0.78;
+    transform: scale(0.86);
+  }
+  70% {
+    opacity: 0.22;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.62);
+  }
+}
+
+@keyframes map-node-aura-pulse {
+  0%,
+  100% {
+    opacity: 0.42;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.18);
+  }
+}
+
+@keyframes map-node-uncompleted-shimmer {
+  0%,
+  100% {
+    opacity: 0.84;
+    transform: scale(1);
+    filter: drop-shadow(0 4px 8px rgba(2, 6, 23, 0.7))
+      drop-shadow(0 0 4px var(--node-glow-soft, rgba(148, 163, 184, 0.25)));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.028);
+    filter: drop-shadow(0 4px 10px rgba(2, 6, 23, 0.75))
+      drop-shadow(0 0 11px var(--node-glow-soft, rgba(148, 163, 184, 0.55)));
+  }
+}
+
+@keyframes map-card-active-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 14px var(--node-glow-soft, rgba(34, 211, 238, 0.24)),
+      0 8px 22px rgba(2, 6, 23, 0.35);
+  }
+  50% {
+    box-shadow:
+      0 0 26px var(--node-glow, rgba(34, 211, 238, 0.48)),
+      0 10px 26px rgba(2, 6, 23, 0.42);
+  }
+}
+
+@keyframes map-card-uncompleted-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(148, 163, 184, 0);
+  }
+  50% {
+    box-shadow: 0 0 14px var(--node-glow-soft, rgba(148, 163, 184, 0.22));
+  }
+}
+
+.map-node-active-glow {
+  will-change: transform, filter;
+  animation: map-node-active-breathe 2.6s ease-in-out infinite;
+}
+
+.map-node-active-ring {
+  will-change: transform, opacity;
+  animation: map-node-ripple 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.map-node-active-ring-delayed {
+  will-change: transform, opacity;
+  animation: map-node-ripple 2.4s 1.2s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.map-node-active-aura {
+  will-change: transform, opacity;
+  animation: map-node-aura-pulse 2.8s ease-in-out infinite;
+}
+
+.map-node-uncompleted-pulse {
+  will-change: transform, opacity, filter;
+  animation: map-node-uncompleted-shimmer 3.8s ease-in-out infinite;
+}
+
+.map-card-active-glow {
+  animation: map-card-active-glow 2.8s ease-in-out infinite;
+}
+
+.map-card-uncompleted-pulse {
+  animation: map-card-uncompleted-pulse 3.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-node-active-glow,
+  .map-node-active-ring,
+  .map-node-active-ring-delayed,
+  .map-node-active-aura,
+  .map-node-uncompleted-pulse,
+  .map-card-active-glow,
+  .map-card-uncompleted-pulse {
+    animation: none !important;
+  }
+  .map-node-active-ring,
+  .map-node-active-ring-delayed {
+    opacity: 0;
+  }
+}
+
+/* ========================================================
+   MAPTAB STAGE FILTER BUTTONS FADE-IN & ACTIVE GLOW
+   ======================================================== */
+
+@keyframes map-filter-fade-in {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes map-filter-active-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 10px var(--filter-glow-soft, rgba(34, 211, 238, 0.3)),
+      0 0 2px var(--filter-glow, rgba(34, 211, 238, 0.55));
+  }
+  50% {
+    box-shadow:
+      0 0 18px var(--filter-glow, rgba(34, 211, 238, 0.65)),
+      0 0 6px var(--filter-glow-soft, rgba(34, 211, 238, 0.42));
+  }
+}
+
+.map-filter-btn-enter {
+  will-change: transform, opacity;
+  animation: map-filter-fade-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.map-filter-btn-active {
+  position: relative;
+  animation:
+    map-filter-fade-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both,
+    map-filter-active-glow 2.4s ease-in-out infinite;
+}
+
+html.theme-dawn .map-filter-btn-active {
+  animation:
+    map-filter-fade-in 0.36s cubic-bezier(0.22, 1, 0.36, 1) both,
+    map-filter-active-glow 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .map-filter-btn-enter,
+  .map-filter-btn-active {
+    animation: none !important;
+  }
+}
+
+
+
+

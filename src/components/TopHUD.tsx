@@ -26,12 +26,14 @@ import {
   ZapOff,
   SlidersHorizontal,
   Music,
+  Images,
 } from 'lucide-react';
 import { sound, AMBIENT_TRACK_PRESETS, AmbientTrackPreset } from '../utils/sound';
 import { calculateLevelFromExp } from '../data/titles';
 import { HERO_PORTRAITS } from '../utils/heroAssets';
 import { TopHudPortraitArcaneHalo } from './ArcaneGameplayEffects';
 import { AestheticThemeMode, MysticalThemeToggle } from './MysticalThemeToggle';
+import { getRealmGalleryStatuses } from './ChapterGalleryModal';
 
 interface TopHUDProps {
   character: CharacterData;
@@ -49,6 +51,7 @@ interface TopHUDProps {
   onToggleTheme: () => void;
   onExportSave: () => void;
   onOpenResultReport: () => void;
+  onOpenRealmGallery?: () => void;
   onSwitchProfile: () => void;
 }
 
@@ -287,9 +290,11 @@ export const TopHUD: React.FC<TopHUDProps> = ({
   onToggleTheme,
   onExportSave,
   onOpenResultReport,
+  onOpenRealmGallery,
   onSwitchProfile,
 }) => {
   const { profile, stats, titles } = character;
+  const unlockedRealmsCount = getRealmGalleryStatuses(character).filter((r) => r.isUnlocked).length;
   const { title: currentSystemTitle, nextExp, currentLevelExp } = calculateLevelFromExp(stats.exp);
 
   const expCounter = useSmoothCounter(stats.exp, profile.characterId, 560);
@@ -561,6 +566,29 @@ export const TopHUD: React.FC<TopHUDProps> = ({
           Test SFX
         </button>
       </div>
+
+      {/* Chapter Background Gallery Shortcut */}
+      {onOpenRealmGallery && (
+        <div className="mt-3 pt-2.5 border-t border-slate-700/70 dawn:border-amber-200/90">
+          <button
+            type="button"
+            onClick={() => {
+              sound.playClick();
+              setShowVolumePopup(false);
+              onOpenRealmGallery();
+            }}
+            className="w-full flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-gradient-to-r from-purple-500/20 via-indigo-500/15 to-amber-500/20 dawn:from-amber-100 dawn:via-orange-50 dawn:to-purple-100 hover:from-purple-500/30 hover:to-amber-500/30 dawn:hover:from-amber-200/80 dawn:hover:to-purple-200/80 border border-purple-400/40 dawn:border-amber-400/75 text-xs font-bold text-slate-100 dawn:text-stone-900 transition cursor-pointer"
+          >
+            <span className="flex items-center gap-2 min-w-0">
+              <Images className="w-3.5 h-3.5 text-amber-300 dawn:text-amber-700 shrink-0" />
+              <span className="truncate">Realm Artwork Gallery</span>
+            </span>
+            <span className="text-[10px] font-mono tabular-nums text-amber-300 dawn:text-amber-800 shrink-0">
+              {unlockedRealmsCount}/4
+            </span>
+          </button>
+        </div>
+      )}
     </PopoverSpringDialog>
   );
 

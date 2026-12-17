@@ -25,12 +25,14 @@ import {
   Printer,
   GitBranch,
   User,
+  Images,
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 import { HERO_PORTRAITS } from '../utils/heroAssets';
 import { AchievementShowcase } from './AchievementShowcase';
 import { CustomSoundStudio } from './CustomSoundStudio';
 import { TalentTreePanel } from './TalentTreePanel';
+import { ChapterCodexPanel } from './ChapterCodexPanel';
 import { getAvailableSkillPoints, getSpentSkillPoints } from '../data/talents';
 
 interface CharacterTabProps {
@@ -39,6 +41,7 @@ interface CharacterTabProps {
   onAddNewCustomTitle: (newTitle: string) => void;
   onSelectCustomTitle: (title: string) => void;
   onOpenResultReport: () => void;
+  onOpenRealmGallery?: () => void;
   onUpgradeTalent: (talentId: string) => void;
   onResetTalents: () => void;
 }
@@ -48,6 +51,7 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
   onAddNewCustomTitle,
   onSelectCustomTitle,
   onOpenResultReport,
+  onOpenRealmGallery,
   onUpgradeTalent,
   onResetTalents,
 }) => {
@@ -57,7 +61,7 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
   const availableSkillPoints = getAvailableSkillPoints(character);
   const spentSkillPoints = getSpentSkillPoints(character);
 
-  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'talents'>('overview');
+  const [activeSubTab, setActiveSubTab] = useState<'overview' | 'talents' | 'codex'>('overview');
 
   const [newTitleInput, setNewTitleInput] = useState('');
   const [isAddingTitle, setIsAddingTitle] = useState(false);
@@ -130,6 +134,20 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
               <Printer className="w-4 h-4" />
               <span>Print Result Certificate</span>
             </button>
+
+            {onOpenRealmGallery && (
+              <button
+                type="button"
+                onClick={() => {
+                  sound.playClick();
+                  onOpenRealmGallery();
+                }}
+                className="w-full max-w-xs py-2.5 px-4 rounded-xl bg-slate-800/90 dawn:bg-amber-50 hover:bg-slate-700/90 dawn:hover:bg-amber-100 text-teal-200 dawn:text-amber-900 border border-teal-500/40 dawn:border-amber-400/80 font-bold text-xs shadow-md flex items-center justify-center gap-2 cursor-pointer transition-all active:scale-95"
+              >
+                <Images className="w-4 h-4 text-teal-300 dawn:text-amber-700" />
+                <span>Realm Artwork Gallery</span>
+              </button>
+            )}
           </div>
         </div>
 
@@ -187,11 +205,11 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
         </div>
       </div>
 
-      {/* Character Sub-Tab Navigation: Hero Overview vs. Talent Tree */}
+      {/* Character Sub-Tab Navigation: Hero Overview vs. Talent Tree vs. Chapter Codex */}
       <div
         role="tablist"
         aria-label="Character Sections"
-        className="flex items-center gap-2.5 p-1.5 rounded-2xl bg-slate-900/90 dawn:bg-[#f3e7d3]/95 border border-slate-700/80 dawn:border-amber-300/85 shadow-xl dawn:shadow-amber-900/10 mb-7 w-full sm:w-fit"
+        className="flex flex-wrap items-center gap-2 p-1.5 rounded-2xl bg-slate-900/90 dawn:bg-[#f3e7d3]/95 border border-slate-700/80 dawn:border-amber-300/85 shadow-xl dawn:shadow-amber-900/10 mb-7 w-full sm:w-fit"
       >
         <button
           type="button"
@@ -201,7 +219,7 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
             sound.playClick('tab');
             setActiveSubTab('overview');
           }}
-          className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer ${
+          className={`flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
             activeSubTab === 'overview'
               ? 'bg-gradient-to-r from-purple-600 to-indigo-600 text-white shadow-lg shadow-purple-950/50'
               : 'text-slate-300 dawn:text-stone-700 hover:bg-slate-800/80 dawn:hover:bg-[#fffaf0]/80 hover:text-white dawn:hover:text-stone-950'
@@ -219,7 +237,7 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
             sound.playClick('tab');
             setActiveSubTab('talents');
           }}
-          className={`flex-1 sm:flex-none px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer relative ${
+          className={`flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer relative whitespace-nowrap ${
             activeSubTab === 'talents'
               ? 'bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500 text-slate-950 shadow-lg shadow-amber-950/40'
               : 'text-slate-300 dawn:text-stone-700 hover:bg-slate-800/80 dawn:hover:bg-[#fffaf0]/80 hover:text-white dawn:hover:text-stone-950'
@@ -249,6 +267,24 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
             </span>
           ) : null}
         </button>
+
+        <button
+          type="button"
+          role="tab"
+          aria-selected={activeSubTab === 'codex'}
+          onClick={() => {
+            sound.playClick('tab');
+            setActiveSubTab('codex');
+          }}
+          className={`flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer whitespace-nowrap ${
+            activeSubTab === 'codex'
+              ? 'bg-gradient-to-r from-teal-500 via-cyan-500 to-indigo-500 text-slate-950 shadow-lg shadow-teal-950/40'
+              : 'text-slate-300 dawn:text-stone-700 hover:bg-slate-800/80 dawn:hover:bg-[#fffaf0]/80 hover:text-white dawn:hover:text-stone-950'
+          }`}
+        >
+          <BookOpen className="w-4 h-4" />
+          <span>Chapter Codex</span>
+        </button>
       </div>
 
       {activeSubTab === 'talents' ? (
@@ -256,6 +292,11 @@ export const CharacterTab: React.FC<CharacterTabProps> = ({
           character={character}
           onUpgradeTalent={onUpgradeTalent}
           onResetTalents={onResetTalents}
+        />
+      ) : activeSubTab === 'codex' ? (
+        <ChapterCodexPanel
+          character={character}
+          onOpenRealmGallery={onOpenRealmGallery}
         />
       ) : (
         <>

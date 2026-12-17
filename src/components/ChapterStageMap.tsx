@@ -478,6 +478,48 @@ export const ChapterStageMap: React.FC<ChapterStageMapProps> = ({
               className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-10"
               style={{ left: `${xPercent}%`, top: `${yPx}px` }}
             >
+              {/* Mystical Radiant Halo & Expanding Pulse Rings for Active (Playable) Stage Node */}
+              {status === 'current' && (
+                <div
+                  aria-hidden="true"
+                  className={`absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[66%] pointer-events-none flex items-center justify-center ${
+                    stage.isBoss ? 'w-24 h-24 sm:w-28 sm:h-28' : 'w-20 h-20 sm:w-22 sm:h-22'
+                  }`}
+                >
+                  <span
+                    className="map-node-active-aura absolute inset-1 rounded-full blur-md"
+                    style={{
+                      background: `radial-gradient(circle, ${palette.pathGlow} 0%, transparent 72%)`,
+                    }}
+                  />
+                  <span
+                    className="map-node-active-ring absolute inset-2 rounded-full border-2"
+                    style={{ borderColor: palette.currentStroke }}
+                  />
+                  <span
+                    className="map-node-active-ring-delayed absolute inset-2 rounded-full border"
+                    style={{ borderColor: palette.pathActiveStart }}
+                  />
+                </div>
+              )}
+
+              {/* Subtle Dormant Runestone Aura for Uncompleted (Locked) Stage Nodes */}
+              {status === 'locked' && (
+                <div
+                  aria-hidden="true"
+                  className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-[66%] w-16 h-16 sm:w-18 sm:h-18 pointer-events-none flex items-center justify-center"
+                >
+                  <span
+                    className="map-node-active-aura absolute inset-1 rounded-full blur-md opacity-45"
+                    style={{
+                      background: `radial-gradient(circle, ${palette.lockedStroke} 0%, transparent 72%)`,
+                      animationDuration: '4.2s',
+                      animationDelay: `${(stage.stageId % 6) * 0.45}s`,
+                    }}
+                  />
+                </div>
+              )}
+
               {/* Rotating Magic Rune Rings for Boss Node */}
               {stage.isBoss && (
                 <div className="absolute -top-3 w-22 h-22 sm:w-24 sm:h-24 flex items-center justify-center pointer-events-none">
@@ -507,23 +549,46 @@ export const ChapterStageMap: React.FC<ChapterStageMapProps> = ({
                     ? 'scale-108 hover:scale-115'
                     : 'hover:scale-110'
                 }`}
-                style={{
-                  filter: isSelected
-                    ? palette.selectedRing
-                    : status === 'current'
-                    ? `drop-shadow(0 0 10px ${palette.pathGlow})`
-                    : 'drop-shadow(0 6px 10px rgba(2, 6, 23, 0.72))',
-                }}
+                style={
+                  {
+                    '--node-glow': stage.isBoss
+                      ? 'rgba(251, 191, 36, 0.88)'
+                      : palette.pathGlow,
+                    '--node-glow-soft': stage.isBoss
+                      ? 'rgba(251, 191, 36, 0.48)'
+                      : palette.lockedStroke,
+                    filter: isSelected
+                      ? palette.selectedRing
+                      : status === 'completed'
+                      ? 'drop-shadow(0 6px 10px rgba(2, 6, 23, 0.72))'
+                      : undefined,
+                  } as React.CSSProperties
+                }
               >
-                {/* Sculpted Chapter-Themed SVG Frame */}
-                <ThemedNodeFrame
-                  chapterId={chapterId}
-                  stageId={stage.stageId}
-                  status={status}
-                  isBoss={stage.isBoss}
-                  isSelected={isSelected}
-                  palette={palette}
-                />
+                {/* Sculpted Chapter-Themed SVG Frame with Active Glow or Uncompleted Mystical Pulse */}
+                <div
+                  className={`w-full h-full ${
+                    status === 'current'
+                      ? 'map-node-active-glow'
+                      : status === 'locked'
+                      ? 'map-node-uncompleted-pulse'
+                      : ''
+                  }`}
+                  style={
+                    status === 'locked'
+                      ? { animationDelay: `${(stage.stageId % 6) * 0.42}s` }
+                      : undefined
+                  }
+                >
+                  <ThemedNodeFrame
+                    chapterId={chapterId}
+                    stageId={stage.stageId}
+                    status={status}
+                    isBoss={stage.isBoss}
+                    isSelected={isSelected}
+                    palette={palette}
+                  />
+                </div>
 
                 {/* Center Stage Icon / Number */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">

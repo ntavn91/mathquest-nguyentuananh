@@ -59,6 +59,7 @@ import { LevelUpModal } from './components/LevelUpModal';
 import { LeaderboardTab } from './components/LeaderboardTab';
 import { ResultReportModal } from './components/ResultReportModal';
 import { DailyQuestModal } from './components/DailyQuestModal';
+import { ChapterGalleryModal } from './components/ChapterGalleryModal';
 import { AestheticThemeMode } from './components/MysticalThemeToggle';
 import { Trophy } from 'lucide-react';
 import {
@@ -100,6 +101,7 @@ export default function App() {
   });
   const [showResultReport, setShowResultReport] = useState<boolean>(false);
   const [showDailyQuests, setShowDailyQuests] = useState<boolean>(false);
+  const [showRealmGallery, setShowRealmGallery] = useState<boolean>(false);
   const [toastMessage, setToastMessage] = useState<{ text: string; tone: 'success' | 'error' } | null>(null);
   const [achievementToast, setAchievementToast] = useState<AchievementDefinition | null>(null);
 
@@ -1785,6 +1787,7 @@ export default function App() {
             onToggleTheme={handleToggleTheme}
             onExportSave={handleExportSave}
             onOpenResultReport={() => setShowResultReport(true)}
+            onOpenRealmGallery={() => setShowRealmGallery(true)}
             onSwitchProfile={() => setCurrentScreen('PROFILE')}
           />
 
@@ -1865,6 +1868,7 @@ export default function App() {
                 onAddNewCustomTitle={handleAddNewCustomTitle}
                 onSelectCustomTitle={handleSelectCustomTitle}
                 onOpenResultReport={() => setShowResultReport(true)}
+                onOpenRealmGallery={() => setShowRealmGallery(true)}
                 onUpgradeTalent={handleUpgradeTalent}
                 onResetTalents={handleResetTalents}
               />
@@ -2072,6 +2076,39 @@ export default function App() {
               };
             });
             setShowDailyQuests(false);
+          }}
+        />
+      )}
+
+      {/* Modal: Chapter Background Gallery */}
+      {showRealmGallery && activeChar && (
+        <ChapterGalleryModal
+          character={activeChar}
+          initialChapterId={activeChapterId}
+          onClose={() => setShowRealmGallery(false)}
+          onJumpToChapter={(chId) => {
+            setActiveChapterId(chId);
+            setActiveHubTab('map');
+            sound.startChapterBGM(chId, true);
+            setSaveData((prev) => {
+              if (!prev.activeCharacterId) return prev;
+              const char = prev.characters[prev.activeCharacterId];
+              if (!char) return prev;
+              return {
+                ...prev,
+                characters: {
+                  ...prev.characters,
+                  [char.profile.characterId]: {
+                    ...char,
+                    journey: {
+                      ...char.journey,
+                      chapterId: chId,
+                    },
+                  },
+                },
+              };
+            });
+            setShowRealmGallery(false);
           }}
         />
       )}

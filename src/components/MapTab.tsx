@@ -26,10 +26,17 @@ import {
   Zap,
   Swords,
   Shield,
+  ArrowUpDown,
+  Globe,
+  Layers,
+  Clock,
+  CheckCircle2,
+  RotateCcw,
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 import { WeatherOverlay } from './WeatherOverlay';
 import { ChapterStageMap } from './ChapterStageMap';
+import { StageQuickLaunchModal } from './StageQuickLaunchModal';
 import { countClaimableDailyRewards } from '../data/dailyQuests';
 import { formatSpeedrunTime } from '../data/speedrun';
 
@@ -126,6 +133,12 @@ export const MapTab: React.FC<MapTabProps> = ({
     activeChapterId || character.journey.chapterId || 1
   );
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
+  const [filterScope, setFilterScope] = useState<'chapter' | 'all'>('chapter');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'completed' | 'boss'>('all');
+  const [sortBy, setSortBy] = useState<
+    'stage-asc' | 'stage-desc' | 'status-ready' | 'level-asc' | 'level-desc'
+  >('stage-asc');
+  const [quickLaunchStage, setQuickLaunchStage] = useState<StageDefinition | null>(null);
   const [hoveredTooltip, setHoveredTooltip] = useState<{
     stage: StageDefinition;
     rect: DOMRect;
@@ -188,6 +201,11 @@ export const MapTab: React.FC<MapTabProps> = ({
     return 'locked';
   };
 
+  const allStagesAcrossChapters = useMemo<StageDefinition[]>(
+    () => CHAPTERS.flatMap((ch) => STAGES_BY_CHAPTER[ch.chapterId] || []),
+    []
+  );
+
   // Optional topic filters for chapters with many stages (e.g. Chapter 1's 42 Grade 6 lessons)
   const categoryOptions = useMemo(() => {
     const seen = new Map<string, string>();
@@ -199,27 +217,122 @@ export const MapTab: React.FC<MapTabProps> = ({
     return Array.from(seen.entries()).map(([key, label]) => ({ key, label }));
   }, [stages]);
 
-  const filteredStages = useMemo(() => {
-    if (selectedCategory === 'ALL' || categoryOptions.length === 0) return stages;
+  // Base stages pool for current scope (this chapter vs. all 4 chapters)
+  const scopedBaseStages = useMemo(() => {
+    if (filterScope === 'all') {
+      return allStagesAcrossChapters;
+    }
+    if (selectedCategory === 'ALL' || categoryOptions.length === 0) {
+      return stages;
+    }
     return stages.filter((s) => s.category === selectedCategory);
-  }, [stages, selectedCategory, categoryOptions.length]);
+  }, [filterScope, allStagesAcrossChapters, stages, selectedCategory, categoryOptions.length]);
+
+  // Live filter pill counts for the active scope
+  const filterCounts = useMemo(() => {
+    let completed = 0;
+    let pending = 0;
+    let boss = 0;
+    for (const stg of scopedBaseStages) {
+      const st = getStageStatus(stg);
+      if (st === 'completed') completed += 1;
+      else pending += 1;
+      if (stg.isBoss) boss += 1;
+    }
+    return {
+      all: scopedBaseStages.length,
+      completed,
+      pending,
+      boss,
+    };
+  }, [scopedBaseStages, character.journey.completedStages]);
+
+  // Filtered + sorted stages list
+  const filteredStages = useMemo(() => {
+    let list = scopedBaseStages;
+    if (statusFilter === 'completed') {
+      list = list.filter((s) => getStageStatus(s) === 'completed');
+    } else if (statusFilter === 'pending') {
+      list = list.filter((s) => getStageStatus(s) !== 'completed');
+    } else if (statusFilter === 'boss') {
+      list = list.filter((s) => s.isBoss);
+    }
+
+    const sorted = [...list];
+    const statusPriority: Record<'current' | 'locked' | 'completed', number> = {
+      current: 0,
+      locked: 1,
+      completed: 2,
+    };
+
+    sorted.sort((a, b) => {
+      if (sortBy === 'stage-asc') {
+        return a.chapterId !== b.chapterId ? a.chapterId - b.chapterId : a.stageId - b.stageId;
+      }
+      if (sortBy === 'stage-desc') {
+        return a.chapterId !== b.chapterId ? b.chapterId - a.chapterId : b.stageId - a.stageId;
+      }
+      if (sortBy === 'status-ready') {
+        const pa = statusPriority[getStageStatus(a)];
+        const pb = statusPriority[getStageStatus(b)];
+        if (pa !== pb) return pa - pb;
+        return a.chapterId !== b.chapterId ? a.chapterId - b.chapterId : a.stageId - b.stageId;
+      }
+      const totalA = (STAGES_BY_CHAPTER[a.chapterId] || []).length;
+      const totalB = (STAGES_BY_CHAPTER[b.chapterId] || []).length;
+      const lvlA = getStageCombatMeta(a, totalA).recommendedLevel;
+      const lvlB = getStageCombatMeta(b, totalB).recommendedLevel;
+      if (lvlA !== lvlB) {
+        return sortBy === 'level-asc' ? lvlA - lvlB : lvlB - lvlA;
+      }
+      return a.chapterId !== b.chapterId ? a.chapterId - b.chapterId : a.stageId - b.stageId;
+    });
+
+    return sorted;
+  }, [scopedBaseStages, statusFilter, sortBy, character.journey.completedStages]);
+
+  const isUsingFilteredCardView =
+    filterScope === 'all' || statusFilter !== 'all' || sortBy !== 'stage-asc';
 
   const handleSelectStage = (stage: StageDefinition) => {
     sound.playClick();
+    setHoveredTooltip(null);
     setSelectedStage(stage);
+    setQuickLaunchStage(stage);
   };
 
-  const handleStartStage = () => {
-    if (!selectedStage) return;
-    const status = getStageStatus(selectedStage);
+  const launchStageImmediately = (stage: StageDefinition) => {
+    const status = getStageStatus(stage);
     if (status === 'locked') return;
 
-    if (selectedStage.isBoss) {
+    setQuickLaunchStage(null);
+    setHoveredTooltip(null);
+    setSelectedStage(stage);
+
+    if (stage.chapterId !== selectedChapterId) {
+      setSelectedChapterId(stage.chapterId);
+      onSelectChapter?.(stage.chapterId);
+    }
+
+    if (stage.isBoss) {
       sound.playBoss();
     } else {
       sound.playClick();
     }
-    onEnterStage(selectedStage.chapterId, selectedStage.stageId);
+    onEnterStage(stage.chapterId, stage.stageId);
+  };
+
+  const handleStartStage = () => {
+    if (!selectedStage) return;
+    launchStageImmediately(selectedStage);
+  };
+
+  const handleResetFilters = () => {
+    sound.playClick('soft');
+    setFilterScope('chapter');
+    setStatusFilter('all');
+    setSortBy('stage-asc');
+    setSelectedCategory('ALL');
   };
 
   // Reset category filter, clear hover tooltip, and auto-select current stage on chapter switch
@@ -552,23 +665,30 @@ export const MapTab: React.FC<MapTabProps> = ({
                 key={ch.chapterId}
                 onClick={() => {
                   sound.playClick();
+                  setFilterScope('chapter');
                   setSelectedChapterId(ch.chapterId);
                   onSelectChapter?.(ch.chapterId);
                 }}
                 className={`p-3 rounded-xl border text-left transition-all relative overflow-hidden cursor-pointer backdrop-blur-md ${
-                  isSelected
+                  isSelected && filterScope === 'chapter'
                     ? theme.tabSelectedBg
                     : 'bg-slate-900/75 dawn:bg-[#fffaf0]/88 border-slate-700/80 dawn:border-amber-300/75 hover:border-slate-500 dawn:hover:border-amber-500 hover:bg-slate-800/75 dawn:hover:bg-[#fffaf0]'
                 }`}
               >
                 <div className="flex items-center justify-between text-xs mb-1">
-                  <span className={`font-bold ${isSelected ? theme.tabText : 'text-slate-400 dawn:text-stone-500'}`}>
+                  <span
+                    className={`font-bold ${
+                      isSelected && filterScope === 'chapter'
+                        ? theme.tabText
+                        : 'text-slate-400 dawn:text-stone-500'
+                    }`}
+                  >
                     CHAPTER 0{ch.chapterId}
                   </span>
                   {completedCount >= chTotal && chTotal > 0 ? (
                     <Check className="w-3.5 h-3.5 text-emerald-400 dawn:text-emerald-700" />
                   ) : (
-                    <span className="text-[10px] text-teal-400 dawn:text-teal-700 font-mono font-bold">
+                    <span className="text-[10px] text-teal-400 dawn:text-teal-700 font-mono font-bold tabular-nums">
                       {completedCount}/{chTotal}
                     </span>
                   )}
@@ -582,79 +702,391 @@ export const MapTab: React.FC<MapTabProps> = ({
 
       {/* Stage Nodes Pathway & Selected Stage Details Container */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start my-auto">
-        {/* Left Column: Transparent Connected Expedition Map over 4K 3D Chapter Backdrop */}
+        {/* Left Column: Transparent Connected Expedition Map / Cross-Chapter Directory */}
         <div
           className={`lg:col-span-8 bg-slate-950/15 dawn:bg-[#fffaf0]/12 backdrop-blur-[1.5px] border ${theme.panelBorder} rounded-3xl overflow-hidden shadow-[0_20px_55px_rgba(2,6,23,0.55)] dawn:shadow-[0_20px_50px_rgba(68,40,12,0.22)] transition-all duration-500`}
         >
           {/* Compact Frosted Map Header Bar */}
-          <div className="px-4 sm:px-6 py-3.5 bg-slate-950/60 dawn:bg-[#fffaf0]/90 backdrop-blur-md border-b border-white/10 dawn:border-amber-300/70">
+          <div className="px-4 sm:px-6 py-3.5 bg-slate-950/70 dawn:bg-[#fffaf0]/92 backdrop-blur-md border-b border-white/10 dawn:border-amber-300/70 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2">
               <span className="text-xs uppercase tracking-wider font-bold text-slate-200 dawn:text-stone-900 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-amber-400 dawn:text-amber-600" />
-                EXPEDITION MAP ({filteredStages.length} STAGES)
+                {filterScope === 'all'
+                  ? `ALL CHAPTERS DIRECTORY (${filteredStages.length} STAGES)`
+                  : `EXPEDITION MAP (${filteredStages.length} STAGES)`}
               </span>
               <div className="flex items-center gap-3 text-xs">
                 <span className="flex items-center gap-1.5 text-teal-300 dawn:text-teal-800 font-mono text-[11px] font-semibold">
                   <Compass className="w-3.5 h-3.5 text-teal-300 dawn:text-teal-700" />
                   {currentMode === 'challenge'
                     ? 'Challenge Mode: 2x EXP & Gold'
-                    : 'Connected Expedition Trail'}
+                    : 'Click any stage to enter'}
                 </span>
-                <span className="text-amber-300 dawn:text-amber-800 font-bold flex items-center gap-1">
-                  <Crown className="w-3.5 h-3.5" /> Stage {stages.length} Boss
-                </span>
+                {filterScope === 'chapter' && (
+                  <span className="text-amber-300 dawn:text-amber-800 font-bold flex items-center gap-1">
+                    <Crown className="w-3.5 h-3.5" /> Stage {stages.length} Boss
+                  </span>
+                )}
               </div>
             </div>
 
-            {/* Topic Filter Bar for Chapters with Multiple Topics */}
-            {categoryOptions.length > 1 && (
-              <div className="mt-3 pt-2.5 border-t border-white/10 dawn:border-amber-200/80 flex items-center gap-1.5 flex-wrap">
+            {/* Stage Scope, Status Filters (Completed / Pending / Boss), and Sort Controls */}
+            <div className="pt-2.5 border-t border-white/10 dawn:border-amber-200/80 flex flex-wrap items-center justify-between gap-2.5">
+              {/* Scope Toggle: Current Chapter vs. All 4 Chapters */}
+              <div className="inline-flex items-center p-0.5 rounded-xl bg-slate-900/90 dawn:bg-[#f3e7d3] border border-slate-700/80 dawn:border-amber-300/80">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick('soft');
+                    setFilterScope('chapter');
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition cursor-pointer whitespace-nowrap ${
+                    filterScope === 'chapter'
+                      ? 'bg-slate-700 dawn:bg-white text-white dawn:text-stone-900 shadow-sm'
+                      : 'text-slate-400 dawn:text-stone-600 hover:text-slate-200 dawn:hover:text-stone-900'
+                  }`}
+                >
+                  <Layers className="w-3 h-3" />
+                  <span>Ch.{selectedChapterId}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sound.playClick('soft');
+                    setFilterScope('all');
+                  }}
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold flex items-center gap-1 transition cursor-pointer whitespace-nowrap ${
+                    filterScope === 'all'
+                      ? 'bg-gradient-to-r from-amber-500 to-yellow-500 text-slate-950 shadow-sm'
+                      : 'text-slate-400 dawn:text-stone-600 hover:text-amber-200 dawn:hover:text-amber-900'
+                  }`}
+                >
+                  <Globe className="w-3 h-3" />
+                  <span>All Chapters</span>
+                </button>
+              </div>
+
+              {/* Status Filter Controls: All / Completed / Pending / Boss Stages */}
+              <div
+                key={`status-filters-${filterScope}-${selectedChapterId}`}
+                role="group"
+                aria-label="Filter stages by status"
+                className="flex items-center gap-1.5 flex-wrap"
+              >
+                {(
+                  [
+                    {
+                      id: 'all',
+                      label: 'All',
+                      count: filterCounts.all,
+                      icon: <Filter className="w-3 h-3" />,
+                      activeClass:
+                        'bg-cyan-500/25 dawn:bg-cyan-100 border-cyan-300 dawn:border-cyan-500 text-cyan-100 dawn:text-cyan-900',
+                      glow: 'rgba(34, 211, 238, 0.62)',
+                      glowSoft: 'rgba(34, 211, 238, 0.32)',
+                    },
+                    {
+                      id: 'completed',
+                      label: 'Completed',
+                      count: filterCounts.completed,
+                      icon: <CheckCircle2 className="w-3 h-3" />,
+                      activeClass:
+                        'bg-emerald-500/25 dawn:bg-emerald-100 border-emerald-300 dawn:border-emerald-500 text-emerald-100 dawn:text-emerald-900',
+                      glow: 'rgba(52, 211, 153, 0.62)',
+                      glowSoft: 'rgba(52, 211, 153, 0.32)',
+                    },
+                    {
+                      id: 'pending',
+                      label: 'Pending',
+                      count: filterCounts.pending,
+                      icon: <Clock className="w-3 h-3" />,
+                      activeClass:
+                        'bg-sky-500/25 dawn:bg-sky-100 border-sky-300 dawn:border-sky-500 text-sky-100 dawn:text-sky-900',
+                      glow: 'rgba(56, 189, 248, 0.62)',
+                      glowSoft: 'rgba(56, 189, 248, 0.32)',
+                    },
+                    {
+                      id: 'boss',
+                      label: 'Boss Stages',
+                      count: filterCounts.boss,
+                      icon: <Crown className="w-3 h-3" />,
+                      activeClass:
+                        'bg-amber-500/30 dawn:bg-amber-100 border-amber-300 dawn:border-amber-500 text-amber-100 dawn:text-amber-900',
+                      glow: 'rgba(251, 191, 36, 0.7)',
+                      glowSoft: 'rgba(251, 191, 36, 0.36)',
+                    },
+                  ] as const
+                ).map((item, idx) => {
+                  const active = statusFilter === item.id;
+                  return (
+                    <button
+                      key={item.id}
+                      type="button"
+                      aria-pressed={active}
+                      onClick={() => {
+                        sound.playClick('soft');
+                        setStatusFilter(item.id);
+                      }}
+                      style={
+                        {
+                          animationDelay: `${idx * 45}ms`,
+                          '--filter-glow': item.glow,
+                          '--filter-glow-soft': item.glowSoft,
+                        } as React.CSSProperties
+                      }
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-200 cursor-pointer flex items-center gap-1 whitespace-nowrap active:scale-95 ${
+                        active
+                          ? `${item.activeClass} map-filter-btn-active`
+                          : 'map-filter-btn-enter bg-slate-950/70 dawn:bg-[#f3e7d3] border-slate-700/80 dawn:border-amber-300/75 text-slate-300 dawn:text-stone-700 hover:text-white dawn:hover:text-stone-950 hover:border-slate-500 dawn:hover:border-amber-400 hover:-translate-y-px'
+                      }`}
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                      <span className="font-mono tabular-nums text-[10px] opacity-85">
+                        ({item.count})
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Sort Dropdown */}
+              <label className="map-filter-btn-enter flex items-center gap-1.5 text-[11px] font-bold text-slate-300 dawn:text-stone-700" style={{ animationDelay: '180ms' }}>
+                <ArrowUpDown className="w-3.5 h-3.5 text-amber-300 dawn:text-amber-700 shrink-0" />
+                <select
+                  aria-label="Sort stages"
+                  value={sortBy}
+                  onChange={(e) => {
+                    sound.playClick('soft');
+                    setSortBy(e.target.value as typeof sortBy);
+                  }}
+                  className="px-2.5 py-1 rounded-lg bg-slate-900/95 dawn:bg-[#fffaf0] border border-slate-700/90 dawn:border-amber-300/90 text-[11px] font-bold text-slate-100 dawn:text-stone-900 cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-400/70"
+                >
+                  <option value="stage-asc">Stage: 1 → End</option>
+                  <option value="stage-desc">Stage: End → 1</option>
+                  <option value="status-ready">Ready First</option>
+                  <option value="level-asc">Level: Low → High</option>
+                  <option value="level-desc">Level: High → Low</option>
+                </select>
+              </label>
+            </div>
+
+            {/* Topic Filter Bar for Single Chapter with Multiple Topics */}
+            {filterScope === 'chapter' && categoryOptions.length > 1 && (
+              <div
+                key={`topic-filters-${selectedChapterId}`}
+                className="pt-2.5 border-t border-white/10 dawn:border-amber-200/80 flex items-center gap-1.5 flex-wrap"
+              >
                 <span className="text-[11px] font-bold text-slate-300 dawn:text-stone-700 mr-1 flex items-center gap-1">
                   <Filter className="w-3 h-3" /> Topic:
                 </span>
                 <button
+                  type="button"
+                  aria-pressed={selectedCategory === 'ALL'}
                   onClick={() => {
                     sound.playClick();
                     setSelectedCategory('ALL');
                   }}
-                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                  style={
+                    {
+                      animationDelay: '0ms',
+                      '--filter-glow': 'rgba(34, 211, 238, 0.58)',
+                      '--filter-glow-soft': 'rgba(34, 211, 238, 0.28)',
+                    } as React.CSSProperties
+                  }
+                  className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all duration-200 cursor-pointer active:scale-95 ${
                     selectedCategory === 'ALL'
-                      ? 'bg-cyan-500/30 dawn:bg-cyan-100 border-cyan-300 dawn:border-cyan-500 text-cyan-100 dawn:text-cyan-900'
-                      : 'bg-slate-950/70 dawn:bg-[#f3e7d3] border-slate-700/80 dawn:border-amber-300/70 text-slate-300 dawn:text-stone-700 hover:text-white dawn:hover:text-stone-950'
+                      ? 'bg-cyan-500/30 dawn:bg-cyan-100 border-cyan-300 dawn:border-cyan-500 text-cyan-100 dawn:text-cyan-900 map-filter-btn-active'
+                      : 'map-filter-btn-enter bg-slate-950/70 dawn:bg-[#f3e7d3] border-slate-700/80 dawn:border-amber-300/70 text-slate-300 dawn:text-stone-700 hover:text-white dawn:hover:text-stone-950'
                   }`}
                 >
                   All ({stages.length})
                 </button>
-                {categoryOptions.map((cat) => (
-                  <button
-                    key={cat.key}
-                    onClick={() => {
-                      sound.playClick();
-                      setSelectedCategory(cat.key);
-                    }}
-                    className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all cursor-pointer ${
-                      selectedCategory === cat.key
-                        ? 'bg-cyan-500/30 dawn:bg-cyan-100 border-cyan-300 dawn:border-cyan-500 text-cyan-100 dawn:text-cyan-900'
-                        : 'bg-slate-950/70 dawn:bg-[#f3e7d3] border-slate-700/80 dawn:border-amber-300/70 text-slate-300 dawn:text-stone-700 hover:text-white dawn:hover:text-stone-950'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
+                {categoryOptions.map((cat, idx) => {
+                  const isTopicActive = selectedCategory === cat.key;
+                  return (
+                    <button
+                      key={cat.key}
+                      type="button"
+                      aria-pressed={isTopicActive}
+                      onClick={() => {
+                        sound.playClick();
+                        setSelectedCategory(cat.key);
+                      }}
+                      style={
+                        {
+                          animationDelay: `${Math.min(idx + 1, 8) * 35}ms`,
+                          '--filter-glow': 'rgba(34, 211, 238, 0.58)',
+                          '--filter-glow-soft': 'rgba(34, 211, 238, 0.28)',
+                        } as React.CSSProperties
+                      }
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-semibold border transition-all duration-200 cursor-pointer active:scale-95 ${
+                        isTopicActive
+                          ? 'bg-cyan-500/30 dawn:bg-cyan-100 border-cyan-300 dawn:border-cyan-500 text-cyan-100 dawn:text-cyan-900 map-filter-btn-active'
+                          : 'map-filter-btn-enter bg-slate-950/70 dawn:bg-[#f3e7d3] border-slate-700/80 dawn:border-amber-300/70 text-slate-300 dawn:text-stone-700 hover:text-white dawn:hover:text-stone-950'
+                      }`}
+                    >
+                      {cat.label}
+                    </button>
+                  );
+                })}
               </div>
             )}
           </div>
 
-          {/* Transparent Winding Map Surface with Connected SVG Paths & Themed Stage Frames */}
+          {/* Transparent Winding Map Surface OR Filtered/Sorted Cross-Chapter Directory */}
           <div className="p-3 sm:p-5 max-h-[580px] overflow-y-auto">
-            <ChapterStageMap
-              chapterId={selectedChapterId}
-              stages={filteredStages}
-              selectedStageId={selectedStage?.stageId ?? null}
-              getStageStatus={getStageStatus}
-              onSelectStage={handleSelectStage}
-              onHoverStage={handleNodeHover}
-            />
+            {filteredStages.length === 0 ? (
+              <div className="py-14 px-6 text-center rounded-2xl bg-slate-950/70 dawn:bg-[#fffaf0]/92 border border-slate-700/80 dawn:border-amber-300/80">
+                <Sparkles className="w-8 h-8 text-amber-300 dawn:text-amber-700 mx-auto mb-3 opacity-80" />
+                <h4 className="text-base font-bold font-rpg text-white dawn:text-stone-900 mb-1">
+                  No Stages Match This Filter
+                </h4>
+                <p className="text-xs text-slate-400 dawn:text-stone-600 mb-4 max-w-sm mx-auto">
+                  {statusFilter === 'completed'
+                    ? 'You have not completed any stages in this view yet. Clear a stage to see it here.'
+                    : statusFilter === 'pending'
+                    ? 'Every stage in this view is already completed! Amazing mastery.'
+                    : 'Try adjusting your chapter scope or status filters.'}
+                </p>
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset Filters</span>
+                </button>
+              </div>
+            ) : !isUsingFilteredCardView ? (
+              <ChapterStageMap
+                chapterId={selectedChapterId}
+                stages={filteredStages}
+                selectedStageId={selectedStage?.stageId ?? null}
+                getStageStatus={getStageStatus}
+                onSelectStage={handleSelectStage}
+                onHoverStage={handleNodeHover}
+              />
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {filteredStages.map((stg) => {
+                  const status = getStageStatus(stg);
+                  const chInfo = CHAPTERS.find((c) => c.chapterId === stg.chapterId) || CHAPTERS[0];
+                  const chTotal = (STAGES_BY_CHAPTER[stg.chapterId] || []).length;
+                  const meta = getStageCombatMeta(stg, chTotal);
+                  const stgKey = `${stg.chapterId}-${stg.stageId}`;
+                  const bestTimeMs = character.records?.stageHistory?.[stgKey]?.bestTimeMs;
+                  const isSelected =
+                    selectedStage?.chapterId === stg.chapterId &&
+                    selectedStage?.stageId === stg.stageId;
+
+                  const chapterTagClass: Record<number, string> = {
+                    1: 'text-cyan-300 dawn:text-cyan-800',
+                    2: 'text-sky-300 dawn:text-sky-800',
+                    3: 'text-purple-300 dawn:text-purple-800',
+                    4: 'text-amber-300 dawn:text-amber-800',
+                  };
+
+                  const chapterGlowVar: Record<number, { strong: string; soft: string }> = {
+                    1: { strong: 'rgba(34, 211, 238, 0.45)', soft: 'rgba(34, 211, 238, 0.22)' },
+                    2: { strong: 'rgba(56, 189, 248, 0.45)', soft: 'rgba(56, 189, 248, 0.22)' },
+                    3: { strong: 'rgba(192, 132, 252, 0.45)', soft: 'rgba(192, 132, 252, 0.22)' },
+                    4: { strong: 'rgba(251, 191, 36, 0.48)', soft: 'rgba(251, 191, 36, 0.24)' },
+                  };
+                  const cardGlow = chapterGlowVar[stg.chapterId] || chapterGlowVar[1];
+
+                  return (
+                    <button
+                      key={stgKey}
+                      type="button"
+                      onClick={() => handleSelectStage(stg)}
+                      style={
+                        {
+                          '--node-glow': stg.isBoss ? 'rgba(251, 191, 36, 0.55)' : cardGlow.strong,
+                          '--node-glow-soft': stg.isBoss ? 'rgba(251, 191, 36, 0.26)' : cardGlow.soft,
+                          animationDelay: status === 'locked' ? `${(stg.stageId % 6) * 0.35}s` : undefined,
+                        } as React.CSSProperties
+                      }
+                      className={`group text-left p-3.5 rounded-2xl border backdrop-blur-md transition-all cursor-pointer relative overflow-hidden ${
+                        status === 'current'
+                          ? 'map-card-active-glow'
+                          : status === 'locked'
+                          ? 'map-card-uncompleted-pulse'
+                          : ''
+                      } ${
+                        isSelected
+                          ? 'bg-slate-900/95 dawn:bg-[#fffaf0] border-amber-400 dawn:border-amber-500 shadow-lg ring-2 ring-amber-400/40'
+                          : stg.isBoss
+                          ? 'bg-gradient-to-br from-amber-950/75 via-purple-950/70 to-slate-950/85 dawn:from-amber-50 dawn:via-orange-50 dawn:to-[#fffaf0] border-amber-400/55 dawn:border-amber-400 hover:border-amber-300 hover:-translate-y-0.5'
+                          : status === 'locked'
+                          ? 'bg-slate-950/75 dawn:bg-[#f6ede0]/90 border-slate-800/90 dawn:border-amber-200/80 opacity-85 hover:opacity-100 hover:border-slate-600'
+                          : 'bg-slate-900/85 dawn:bg-[#fffaf0]/95 border-slate-700/85 dawn:border-amber-300/80 hover:border-cyan-400/70 dawn:hover:border-amber-500 hover:-translate-y-0.5'
+                      }`}
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-1.5 text-[11px]">
+                        <span className="font-mono font-bold truncate">
+                          <span className={chapterTagClass[stg.chapterId] || chapterTagClass[1]}>
+                            Ch.{stg.chapterId}
+                          </span>
+                          <span className="mx-1.5 text-slate-500">·</span>
+                          <span className="text-slate-200 dawn:text-stone-800">
+                            {stg.isBoss ? `Stage ${stg.stageId} Boss` : `Stage ${stg.stageId}`}
+                          </span>
+                        </span>
+
+                        {status === 'completed' ? (
+                          <span className="text-[11px] font-bold text-emerald-300 dawn:text-emerald-700 flex items-center gap-1 shrink-0">
+                            <Check className="w-3.5 h-3.5" /> Cleared
+                          </span>
+                        ) : status === 'current' ? (
+                          <span className="text-[11px] font-bold text-cyan-300 dawn:text-teal-700 flex items-center gap-1 shrink-0">
+                            <Sparkles className="w-3.5 h-3.5 text-amber-300 dawn:text-amber-600" /> Ready
+                          </span>
+                        ) : (
+                          <span className="text-[11px] font-bold text-slate-400 dawn:text-stone-500 flex items-center gap-1 shrink-0">
+                            <Lock className="w-3 h-3" /> Locked
+                          </span>
+                        )}
+                      </div>
+
+                      <div className="flex items-start justify-between gap-2">
+                        <div className="min-w-0">
+                          <h4 className="text-sm font-extrabold font-rpg text-white dawn:text-stone-900 truncate flex items-center gap-1.5">
+                            {stg.isBoss && (
+                              <Crown className="w-3.5 h-3.5 text-amber-400 dawn:text-amber-600 shrink-0" />
+                            )}
+                            <span className="truncate">{stg.title}</span>
+                          </h4>
+                          <p className="text-[11px] text-amber-300/90 dawn:text-amber-800 font-semibold truncate mt-0.5">
+                            {chInfo.shortName} · {stg.subtitle}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-2.5 pt-2 border-t border-white/10 dawn:border-amber-200/80 flex items-center justify-between gap-2 text-[11px] text-slate-300 dawn:text-stone-700">
+                        <span className="font-mono tabular-nums flex items-center gap-2 truncate">
+                          <span>Lv.{meta.recommendedLevel}</span>
+                          <span className="text-slate-600 dawn:text-stone-400">·</span>
+                          <span className="font-sans truncate">{meta.enemyName}</span>
+                        </span>
+
+                        {bestTimeMs ? (
+                          <span className="font-mono font-bold tabular-nums text-amber-300 dawn:text-amber-800 flex items-center gap-1 shrink-0">
+                            <Timer className="w-3 h-3" />
+                            {formatSpeedrunTime(bestTimeMs)}
+                          </span>
+                        ) : status !== 'locked' ? (
+                          <span className="text-teal-300 dawn:text-teal-800 font-bold flex items-center gap-1 shrink-0 group-hover:translate-x-0.5 transition-transform">
+                            <Play className="w-3 h-3 fill-current" />
+                            <span>{status === 'completed' ? 'Replay' : 'Enter'}</span>
+                          </span>
+                        ) : null}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+            )}
           </div>
         </div>
 
@@ -696,7 +1128,8 @@ export const MapTab: React.FC<MapTabProps> = ({
 
               {/* Recommended Level & Enemy Type Row */}
               {(() => {
-                const meta = getStageCombatMeta(selectedStage, stages.length);
+                const selectedChapterTotal = (STAGES_BY_CHAPTER[selectedStage.chapterId] || []).length;
+                const meta = getStageCombatMeta(selectedStage, selectedChapterTotal);
                 const levelDelta = character.stats.level - meta.recommendedLevel;
                 const levelTone =
                   levelDelta >= 0
@@ -995,15 +1428,7 @@ export const MapTab: React.FC<MapTabProps> = ({
                   </button>
                   <button
                     type="button"
-                    onClick={() => {
-                      setHoveredTooltip(null);
-                      if (stage.isBoss) {
-                        sound.playBoss();
-                      } else {
-                        sound.playClick();
-                      }
-                      onEnterStage(stage.chapterId, stage.stageId);
-                    }}
+                    onClick={() => launchStageImmediately(stage)}
                     className={`flex-1 py-1.5 px-3 rounded-lg text-[11px] font-black flex items-center justify-center gap-1 transition cursor-pointer active:scale-95 ${
                       stage.isBoss
                         ? 'bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 hover:from-amber-400 hover:to-orange-400'
@@ -1021,6 +1446,34 @@ export const MapTab: React.FC<MapTabProps> = ({
               )}
             </div>
           </div>
+        );
+      })()}
+
+      {/* Quick-Launch Stage Popup Modal (Click any stage -> instant Enter Stage without scrolling) */}
+      {quickLaunchStage && (() => {
+        const chStages = STAGES_BY_CHAPTER[quickLaunchStage.chapterId] || [];
+        const modalStatus = getStageStatus(quickLaunchStage);
+        const modalMeta = getStageCombatMeta(quickLaunchStage, chStages.length);
+        const nextPlayableInChapter =
+          chStages.find((s) => getStageStatus(s) === 'current') || null;
+
+        return (
+          <StageQuickLaunchModal
+            stage={quickLaunchStage}
+            status={modalStatus}
+            combatMeta={modalMeta}
+            character={character}
+            currentMode={currentMode}
+            recommendedNextStage={
+              modalStatus === 'locked' ? nextPlayableInChapter : null
+            }
+            onClose={() => setQuickLaunchStage(null)}
+            onEnterStage={launchStageImmediately}
+            onJumpToRecommendedStage={(nextStage) => {
+              setSelectedStage(nextStage);
+              setQuickLaunchStage(nextStage);
+            }}
+          />
         );
       })()}
     </div>

@@ -19,11 +19,13 @@ import {
   CheckCircle2,
   Flame,
   Compass,
+  Images,
 } from 'lucide-react';
 import { sound } from '../utils/sound';
 import { HERO_PORTRAITS } from '../utils/heroAssets';
 import { AestheticThemeMode, MysticalThemeToggle } from './MysticalThemeToggle';
 import { ModalBackdrop, ModalSpringDialog } from './ModalSpringMotion';
+import { ChapterGalleryModal } from './ChapterGalleryModal';
 
 interface ProfileScreenProps {
   activeCharacter: CharacterData | null;
@@ -56,6 +58,7 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
   const [selectedClass, setSelectedClass] = useState<HeroClass>('knight');
   const [selectedGameMode, setSelectedGameMode] = useState<GameMode>('normal');
   const [showReplaceWarning, setShowReplaceWarning] = useState(false);
+  const [showGallery, setShowGallery] = useState(false);
 
   const canContinue = activeCharacter && activeCharacter.stats.hp > 0;
   const isDead = activeCharacter && activeCharacter.stats.hp <= 0;
@@ -104,6 +107,19 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
 
         <div className="flex items-center gap-2">
           <MysticalThemeToggle theme={themeMode} onToggle={onToggleTheme} compact />
+
+          <button
+            type="button"
+            onClick={() => {
+              sound.playClick();
+              setShowGallery(true);
+            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800/80 dawn:bg-teal-50 hover:bg-slate-700 dawn:hover:bg-teal-100 text-teal-300 dawn:text-teal-800 border border-teal-500/35 dawn:border-teal-300 text-xs font-medium transition-all cursor-pointer whitespace-nowrap"
+            title="Preview unlocked mystical realm artworks"
+          >
+            <Images className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">Realm Gallery</span>
+          </button>
 
           {activeCharacter && (
             <button
@@ -639,6 +655,14 @@ export const ProfileScreen: React.FC<ProfileScreenProps> = ({
       <footer className="text-center text-xs text-slate-600 dawn:text-stone-500 pt-6">
         Math Quest: Odyssey of Knowledge · Progress is automatically saved on your device
       </footer>
+
+      {/* Modal: Chapter Background Gallery */}
+      {showGallery && (
+        <ChapterGalleryModal
+          character={activeCharacter || backupCharacter}
+          onClose={() => setShowGallery(false)}
+        />
+      )}
     </div>
   );
 };
